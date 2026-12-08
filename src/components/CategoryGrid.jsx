@@ -1,30 +1,7 @@
 import React from 'react';
-import {
-  Home,
-  Car,
-  HeartPulse,
-  GraduationCap,
-  Briefcase,
-  TrendingUp,
-  FileText,
-  Compass,
-  Sparkles,
-  ArrowLeft,
-  ArrowRight,
-} from 'lucide-react';
+import { Sparkles, ArrowLeft, ArrowRight } from 'lucide-react';
 import { CATEGORIES } from '../data/categories';
 import { UI_TEXT } from '../data/translations';
-
-const ICON_MAP = {
-  Home,
-  Car,
-  HeartPulse,
-  GraduationCap,
-  Briefcase,
-  TrendingUp,
-  FileText,
-  Compass,
-};
 
 export default function CategoryGrid({ lang, selectedCategoryId, onSelectCategory, onUseSample }) {
   const t = UI_TEXT[lang];
@@ -43,7 +20,6 @@ export default function CategoryGrid({ lang, selectedCategoryId, onSelectCategor
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {CATEGORIES.map((cat) => {
-          const IconComponent = ICON_MAP[cat.icon] || Compass;
           const isSelected = selectedCategoryId === cat.id;
 
           return (
@@ -58,7 +34,7 @@ export default function CategoryGrid({ lang, selectedCategoryId, onSelectCategor
                   onSelectCategory(cat.id);
                 }
               }}
-              className={`group relative flex cursor-pointer flex-col justify-between rounded-2xl border p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${
+              className={`group relative flex cursor-pointer flex-col justify-between rounded-2xl border p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg ${
                 cat.pastelClass
               } ${
                 isSelected
@@ -67,13 +43,16 @@ export default function CategoryGrid({ lang, selectedCategoryId, onSelectCategor
               }`}
             >
               <div>
-                <div className="mb-3.5 flex items-center justify-between">
-                  <div
-                    className={`flex h-11 w-11 items-center justify-center rounded-xl ${cat.iconBg} transition-transform duration-200 group-hover:scale-105`}
-                  >
-                    <IconComponent className="h-5 w-5" />
+                <div className="mb-3 flex items-start justify-between gap-2">
+                  <div className="flex h-[74px] w-[74px] items-center justify-center rounded-2xl border border-white/80 bg-white/75 p-1.5 shadow-sm backdrop-blur-xs transition-transform duration-200 group-hover:scale-105">
+                    <img
+                      src={`./icons/cat-${cat.id}.png`}
+                      alt={cat.title[lang]}
+                      loading="lazy"
+                      className="h-full w-full object-contain drop-shadow-[0_4px_6px_rgba(15,23,42,0.14)]"
+                    />
                   </div>
-                  <ArrowIcon className="h-4 w-4 text-slate-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-slate-700 rtl:group-hover:-translate-x-0.5" />
+                  <ArrowIcon className="mt-1 h-4 w-4 text-slate-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-slate-800 rtl:group-hover:-translate-x-0.5" />
                 </div>
 
                 <h3 className="mb-1.5 text-base font-bold text-slate-900">
@@ -84,14 +63,14 @@ export default function CategoryGrid({ lang, selectedCategoryId, onSelectCategor
                 </p>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-slate-900/5 flex items-center justify-between gap-2">
+              <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-900/5 pt-3">
                 <button
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     onUseSample(cat);
                   }}
-                  className="inline-flex items-center gap-1 rounded-lg bg-white/80 px-2.5 py-1 text-[11px] font-semibold text-slate-700 transition hover:bg-white hover:text-sky-800"
+                  className="inline-flex items-center gap-1 rounded-lg bg-white/85 px-2.5 py-1 text-[11px] font-semibold text-slate-700 shadow-2xs transition hover:bg-white hover:text-sky-800"
                 >
                   <Sparkles className="h-3 w-3 text-amber-500" />
                   {t.trySample}

@@ -67,17 +67,24 @@ export default function ContextScanner({
 
       {/* Summary Banner */}
       <div className={`mb-6 rounded-3xl border p-6 shadow-xs ${category.pastelClass}`}>
-        <div className="mb-3 flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-slate-800 shadow-2xs">
-            <Sparkles className="h-3.5 w-3.5 text-sky-600" />
-            {t.scannerBadge}
-          </span>
-          <span className="rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-slate-700">
-            {category.title[lang]}
-          </span>
-          <span className="rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-slate-700">
-            {jurisdiction.flag} {jurisdiction[lang]}
-          </span>
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-slate-800 shadow-2xs">
+              <Sparkles className="h-3.5 w-3.5 text-sky-600" />
+              {t.scannerBadge}
+            </span>
+            <span className="rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-slate-700">
+              {category.title[lang]}
+            </span>
+            <span className="rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-slate-700">
+              {jurisdiction.flag} {jurisdiction[lang]}
+            </span>
+          </div>
+          <img
+            src={`./icons/cat-${category.id}.png`}
+            alt={category.title[lang]}
+            className="hidden h-16 w-16 shrink-0 rounded-2xl border border-white/80 bg-white/75 p-1.5 object-contain shadow-xs sm:block"
+          />
         </div>
 
         <h2 className="mb-1.5 text-xl font-extrabold text-slate-900 sm:text-2xl">
