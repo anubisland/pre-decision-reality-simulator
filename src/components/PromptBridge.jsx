@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -17,21 +17,62 @@ import {
   parseExternalAiResponse,
 } from '../services/simulatorEngine';
 
+const PREFERRED_AI_KEY = 'anubisland_pdrs_preferred_ai';
+
 const AI_PROVIDERS = [
   {
+    id: 'chatgpt',
     name: 'ChatGPT',
+    tag: { ar: 'الأشهر والأسرع', en: 'Most Popular' },
     url: 'https://chatgpt.com/',
-    bg: 'bg-emerald-600 hover:bg-emerald-700 text-white',
+    dot: 'bg-emerald-500',
+    activeRing: 'border-emerald-500 bg-emerald-50/90 text-emerald-950 ring-1 ring-emerald-400',
+    btnBg: 'bg-emerald-600 hover:bg-emerald-700',
   },
   {
+    id: 'gemini',
     name: 'Google Gemini',
+    tag: { ar: 'قوي جداً بالعربية', en: 'Great in Arabic' },
     url: 'https://gemini.google.com/',
-    bg: 'bg-sky-600 hover:bg-sky-700 text-white',
+    dot: 'bg-sky-500',
+    activeRing: 'border-sky-500 bg-sky-50/90 text-sky-950 ring-1 ring-sky-400',
+    btnBg: 'bg-sky-600 hover:bg-sky-700',
   },
   {
+    id: 'claude',
     name: 'Claude',
+    tag: { ar: 'تحليل عميق ودقيق', en: 'Deep Reasoning' },
     url: 'https://claude.ai/',
-    bg: 'bg-amber-600 hover:bg-amber-700 text-white',
+    dot: 'bg-amber-500',
+    activeRing: 'border-amber-500 bg-amber-50/90 text-amber-950 ring-1 ring-amber-400',
+    btnBg: 'bg-amber-600 hover:bg-amber-700',
+  },
+  {
+    id: 'deepseek',
+    name: 'DeepSeek',
+    tag: { ar: 'مجاني وتفكير عميق', en: 'Free Deep Think' },
+    url: 'https://chat.deepseek.com/',
+    dot: 'bg-indigo-500',
+    activeRing: 'border-indigo-500 bg-indigo-50/90 text-indigo-950 ring-1 ring-indigo-400',
+    btnBg: 'bg-indigo-600 hover:bg-indigo-700',
+  },
+  {
+    id: 'perplexity',
+    name: 'Perplexity',
+    tag: { ar: 'بحث بالإنترنت والمصادر', en: 'Live Web Research' },
+    url: 'https://www.perplexity.ai/',
+    dot: 'bg-teal-500',
+    activeRing: 'border-teal-500 bg-teal-50/90 text-teal-950 ring-1 ring-teal-400',
+    btnBg: 'bg-teal-600 hover:bg-teal-700',
+  },
+  {
+    id: 'copilot',
+    name: 'Microsoft Copilot',
+    tag: { ar: 'مدمج مع Bing', en: 'Web-Connected' },
+    url: 'https://copilot.microsoft.com/',
+    dot: 'bg-blue-600',
+    activeRing: 'border-blue-500 bg-blue-50/90 text-blue-950 ring-1 ring-blue-400',
+    btnBg: 'bg-blue-600 hover:bg-blue-700',
   },
 ];
 
@@ -50,9 +91,27 @@ export default function PromptBridge({
   const jurisdiction =
     JURISDICTIONS.find((j) => j.id === jurisdictionId) || JURISDICTIONS[0];
 
+  const [selectedAiId, setSelectedAiId] = useState(() => {
+    try {
+      return localStorage.getItem(PREFERRED_AI_KEY) || 'chatgpt';
+    } catch {
+      return 'chatgpt';
+    }
+  });
   const [copied, setCopied] = useState(false);
   const [rawResponse, setRawResponse] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(PREFERRED_AI_KEY, selectedAiId);
+    } catch {
+      // ignore
+    }
+  }, [selectedAiId]);
+
+  const selectedAi =
+    AI_PROVIDERS.find((p) => p.id === selectedAiId) || AI_PROVIDERS[0];
 
   const generatedPrompt = useMemo(
     () =>
@@ -66,13 +125,12 @@ export default function PromptBridge({
     [scenario, categoryId, jurisdictionId, scannerAnswers, lang]
   );
 
-  const handleCopyPrompt = async () => {
+  const copyPromptText = async () => {
     try {
       await navigator.clipboard.writeText(generatedPrompt);
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
-      // Fallback selection copy
       const el = document.getElementById('smart-prompt-preview');
       if (el) {
         el.select();
@@ -83,13 +141,18 @@ export default function PromptBridge({
     }
   };
 
+  const handleCopyAndOpen = async () => {
+    await copyPromptText();
+    window.open(selectedAi.url, '_blank', 'noopener,noreferrer');
+  };
+
   const handlePasteFromClipboard = async () => {
     setErrorMsg('');
     try {
       const text = await navigator.clipboard.readText();
       if (text) setRawResponse(text);
     } catch {
-      // Browser may block programmatic paste without permission; user can Ctrl+V directly
+      // User can paste manually with Ctrl+V
     }
   };
 
@@ -143,9 +206,9 @@ export default function PromptBridge({
         </p>
       </div>
 
-      {/* STEP 1: Copy Generated Prompt & Launch AI */}
+      {/* STEP 1: Choose Preferred AI + Copy & Launch */}
       <section className="pastel-slate rounded-3xl border p-5 shadow-xs sm:p-6">
-        <div className="mb-3 flex items-center gap-2.5">
+        <div className="mb-4 flex items-center gap-2.5">
           <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-600 text-xs font-extrabold text-white">
             1
           </span>
@@ -154,45 +217,66 @@ export default function PromptBridge({
           </h3>
         </div>
 
+        {/* AI Model Picker */}
+        <p className="mb-2.5 text-xs font-bold text-slate-600">{t.bridgeChooseAi}</p>
+        <div className="mb-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+          {AI_PROVIDERS.map((ai) => {
+            const isSelected = ai.id === selectedAiId;
+            return (
+              <button
+                key={ai.id}
+                type="button"
+                onClick={() => setSelectedAiId(ai.id)}
+                className={`flex flex-col items-start rounded-2xl border p-3 text-start transition ${
+                  isSelected
+                    ? ai.activeRing
+                    : 'border-slate-200/90 bg-white/85 text-slate-700 hover:border-sky-300 hover:bg-white'
+                }`}
+              >
+                <div className="flex items-center gap-2">
+                  <span className={`h-2.5 w-2.5 rounded-full ${ai.dot}`} />
+                  <span className="text-xs font-extrabold sm:text-sm">{ai.name}</span>
+                </div>
+                <span className="mt-1 text-[11px] opacity-80">{ai.tag[lang]}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Prompt Preview */}
         <textarea
           id="smart-prompt-preview"
           readOnly
-          rows={7}
+          rows={6}
           value={generatedPrompt}
           className="w-full rounded-2xl border border-sky-200 bg-white/95 p-3.5 text-xs leading-relaxed text-slate-700 focus:outline-none"
         />
 
-        <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        {/* 1-Click Copy & Open Action */}
+        <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:items-center">
           <button
             type="button"
-            onClick={handleCopyPrompt}
-            className={`inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-xs font-bold shadow-xs transition sm:text-sm ${
+            onClick={handleCopyAndOpen}
+            className={`inline-flex flex-1 items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-xs font-bold text-white shadow-sm transition sm:text-sm ${selectedAi.btnBg}`}
+          >
+            <ExternalLink className="h-4 w-4" />
+            <span>
+              {t.bridgeCopyAndOpen} {selectedAi.name}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={copyPromptText}
+            className={`inline-flex items-center justify-center gap-2 rounded-2xl border px-4 py-3.5 text-xs font-bold transition sm:text-sm ${
               copied
-                ? 'bg-emerald-600 text-white'
-                : 'bg-slate-900 text-white hover:bg-sky-800'
+                ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
+                : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-50'
             }`}
           >
             {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
             <span>{copied ? t.bridgeCopied : t.bridgeCopyBtn}</span>
           </button>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold text-slate-600">
-              {t.bridgeOpenIn}
-            </span>
-            {AI_PROVIDERS.map((ai) => (
-              <a
-                key={ai.name}
-                href={ai.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`inline-flex items-center gap-1 rounded-xl px-3 py-2 text-xs font-bold shadow-2xs transition ${ai.bg}`}
-              >
-                <span>{ai.name}</span>
-                <ExternalLink className="h-3 w-3" />
-              </a>
-            ))}
-          </div>
         </div>
       </section>
 

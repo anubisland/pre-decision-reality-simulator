@@ -423,6 +423,10 @@ export default function RealityDashboard({
               ))}
             </div>
           </section>
+
+          <p className="text-center text-xs font-medium text-slate-500">
+            {t.advisoryNote}
+          </p>
         </div>
       )}
 
