@@ -1,10 +1,11 @@
-const CACHE_NAME = 'pdrs-anubisland-v1';
+const CACHE_NAME = 'pdrs-anubisland-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icons/app-icon-192.png',
   './icons/app-icon-512.png',
+  './icons/header-logo.png',
   './icons/header-logo-sm.png',
   './icons/favicon-64.png',
 ];

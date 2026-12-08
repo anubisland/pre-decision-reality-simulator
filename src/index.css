@@ -15,6 +15,15 @@
   }
 }
 
+/* Deep navy & gold header frame matching the custom app branding */
+.header-royal-navy {
+  background: linear-gradient(135deg, #071936 0%, #0d2b57 52%, #12396e 100%);
+  border-bottom: 3px solid #d4a23a;
+  box-shadow:
+    0 10px 28px -8px rgba(7, 25, 54, 0.45),
+    inset 0 -1px 0 rgba(247, 219, 136, 0.55);
+}
+
 /* Soft pastel design tokens & utility helpers */
 .pastel-slate {
   background: linear-gradient(145deg, #f1f6fb 0%, #e7f0f9 100%);

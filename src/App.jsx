@@ -238,10 +238,10 @@ export default function App() {
                   <span>{t.heroBadge}</span>
                 </div>
 
-                <h1 className="text-2xl font-extrabold leading-tight text-slate-900 sm:text-4xl">
+                <h1 className="text-lg font-extrabold leading-snug text-slate-900 sm:text-2xl">
                   {t.heroTitle}
                 </h1>
-                <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+                <p className="mx-auto mt-2 max-w-2xl text-xs leading-relaxed text-slate-600 sm:text-sm">
                   {t.heroSubtitle}
                 </p>
               </div>
