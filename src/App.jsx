@@ -11,6 +11,7 @@ import {
 import Header from './components/Header';
 import CategoryGrid from './components/CategoryGrid';
 import ContextScanner from './components/ContextScanner';
+import PromptBridge from './components/PromptBridge';
 import RealityDashboard from './components/RealityDashboard';
 import DecisionCompare from './components/DecisionCompare';
 import { JURISDICTIONS, UI_TEXT } from './data/translations';
@@ -42,10 +43,11 @@ function inferCategoryFromText(text = '') {
 
 export default function App() {
   const [lang, setLang] = useState('ar');
-  const [view, setView] = useState('hub'); // 'hub' | 'scanner' | 'dashboard' | 'archive'
+  const [view, setView] = useState('hub'); // 'hub' | 'scanner' | 'bridge' | 'dashboard' | 'archive'
   const [jurisdictionId, setJurisdictionId] = useState('EG');
   const [scenario, setScenario] = useState('');
   const [selectedCategoryId, setSelectedCategoryId] = useState('real_estate');
+  const [scannerAnswers, setScannerAnswers] = useState([]);
   const [isSimulating, setIsSimulating] = useState(false);
   const [currentSimulation, setCurrentSimulation] = useState(null);
 
@@ -144,14 +146,15 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleCompleteScanner = async (scannerAnswers) => {
+  const handleCompleteScanner = async (answers) => {
+    setScannerAnswers(answers || []);
     setIsSimulating(true);
     try {
       const result = await runRealitySimulation({
         scenario: scenario.trim(),
         categoryId: selectedCategoryId,
         jurisdictionId,
-        scannerAnswers,
+        scannerAnswers: answers || [],
         lang,
       });
       setCurrentSimulation(result);
@@ -160,6 +163,20 @@ export default function App() {
     } finally {
       setIsSimulating(false);
     }
+  };
+
+  const handleOpenPromptBridge = (answers) => {
+    if (Array.isArray(answers)) {
+      setScannerAnswers(answers);
+    }
+    setView('bridge');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleImportedSimulation = (simulation) => {
+    setCurrentSimulation(simulation);
+    setView('dashboard');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const isCurrentSaved = Boolean(
@@ -338,6 +355,20 @@ export default function App() {
             isSimulating={isSimulating}
             onBack={() => setView('hub')}
             onComplete={handleCompleteScanner}
+            onOpenPromptBridge={handleOpenPromptBridge}
+          />
+        )}
+
+        {/* VIEW 2B: SMART PROMPT BRIDGE (FREE EXTERNAL AI) */}
+        {view === 'bridge' && (
+          <PromptBridge
+            lang={lang}
+            categoryId={selectedCategoryId}
+            jurisdictionId={jurisdictionId}
+            scenario={scenario}
+            scannerAnswers={scannerAnswers}
+            onBack={() => setView('scanner')}
+            onImportedSimulation={handleImportedSimulation}
           />
         )}
 
@@ -350,6 +381,7 @@ export default function App() {
             onSave={handleSaveCurrent}
             onNewDecision={handleNewDecision}
             onUpdateSimulation={handleUpdateSimulation}
+            onOpenPromptBridge={() => handleOpenPromptBridge()}
           />
         )}
 

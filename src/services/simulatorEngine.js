@@ -467,3 +467,215 @@ export async function analyzeNegotiationNotes({ notes, currentRiskScore, categor
     advice,
   };
 }
+
+/**
+ * Generates an engineered, copy-ready prompt for external AI tools (ChatGPT / Gemini / Claude)
+ * tailored to the user's exact scenario, jurisdiction, and context scanner answers.
+ */
+export function buildExternalAiPrompt({
+  scenario,
+  categoryId,
+  jurisdictionId = 'EG',
+  scannerAnswers = [],
+  lang = 'ar',
+}) {
+  const category = getCategoryById(categoryId);
+  const jurisdiction = JURISDICTIONS.find((j) => j.id === jurisdictionId) || JURISDICTIONS[0];
+  const scenarioText = scenario?.trim() || category.sampleScenario[lang];
+
+  const formattedAnswers =
+    scannerAnswers.length > 0
+      ? scannerAnswers
+          .map((a, idx) => {
+            const qText = a.questionText || `#${idx + 1}`;
+            const aText = a.label?.[lang] || a.answerText || '';
+            return `- ${qText}: ${aText}`;
+          })
+          .join('\n')
+      : lang === 'ar'
+      ? '- لم يتم إدخال إجابات تشخيصية إضافية'
+      : '- No extra diagnostic answers provided';
+
+  if (lang === 'ar') {
+    return `تصرّف بصفتك «محاكي ما قبل القرار» (مستشار متخصص في كشف المخاطر الخفية، النقاط العمياء، وأسئلة الاستجواب قبل التوقيع أو الدفع أو الالتزام).
+
+بيانات الحالة:
+- المجال: ${category.title.ar}
+- الدولة / النطاق القانوني: ${jurisdiction.ar}
+- وصف القرار أو المشكلة بالتفصيل:
+"${scenarioText}"
+
+- إجابات الفحص السريع:
+${formattedAnswers}
+
+المطلوب بدقة:
+1. حلّل هذه الحالة تحديداً (وليس كلاماً عاماً) مع مراعاة قوانين وظروف السوق في (${jurisdiction.ar}).
+2. لا تُصدر أمراً قاطعاً بـ "افعل/لا تفعل" في المسائل الطبية أو القانونية، بل قدّم حكماً تنفيذياً متوازناً يوضح ما يجب التحقق منه قبل القرار.
+3. أعد النتيجة **بصيغة JSON صالحة فقط** بدون أي نص خارج كود JSON، وبنفس البنية التالية بالضبط وباللغة العربية الواضحة:
+
+\`\`\`json
+{
+  "riskScore": 65,
+  "verdict": "حكم تنفيذي موجز من جملتين يلخص مستوى المخاطرة وأهم خطوة فورية قبل الالتزام.",
+  "blackHoles": [
+    {
+      "title": "عنوان الثقب الأسود أو المخاطرة الخفية الأولى الخاصة بهذه الحالة",
+      "detail": "شرح واقعي محدد لما قد يحدث أو التكلفة/المضاعفة الخفية.",
+      "impact": "الأثر المتوقع بإيجاز"
+    }
+  ],
+  "interrogation": [
+    {
+      "question": "سؤال استجواب حاد ومباشر يطرحه المستخدم على الطرف الآخر (الطبيب/البائع/الشريك/المطور)",
+      "greenFlag": "الإجابة المطمئنة التي تدل على الشفافية والأمان",
+      "redFlag": "الإجابة التي تعني التوقف فوراً والحذر"
+    }
+  ],
+  "alternatives": [
+    {
+      "title": "عنوان البديل الذكي أو بند الأمان الأول",
+      "detail": "خطوة عملية واقعية لتقليل المخاطرة قبل الالتزام."
+    }
+  ]
+}
+\`\`\`
+
+ملاحظة هامة: يجب أن تحتوي مصفوفة blackHoles على 5 عناصر بالضبط، و interrogation على 5 أسئلة بالضبط، و alternatives على 3 بدائل بالضبط، و riskScore رقم صحيح بين 5 و 98.`;
+  }
+
+  return `Act as the "Pre-Decision Reality Simulator" — an expert risk analyst specializing in uncovering hidden blind spots, real-world failure modes, and sharp interrogation questions BEFORE someone signs, pays, or commits.
+
+Case Details:
+- Category: ${category.title.en}
+- Country / Jurisdiction: ${jurisdiction.en}
+- User's Decision / Situation:
+"${scenarioText}"
+
+- Rapid Context Scanner Answers:
+${formattedAnswers}
+
+Instructions:
+1. Tailor EVERY point specifically to this exact scenario and ${jurisdiction.en} laws, fees, and norms (avoid generic filler).
+2. For medical or legal matters, do not give a rigid "do it / don't do it" command—provide a sharp, balanced executive verdict on what must be verified before committing.
+3. Return **ONLY valid JSON** matching this exact schema (no extra commentary outside the JSON block):
+
+\`\`\`json
+{
+  "riskScore": 65,
+  "verdict": "A concise 2-sentence executive verdict summarizing the real risk and the #1 immediate safeguard.",
+  "blackHoles": [
+    {
+      "title": "Specific hidden risk or worst-case scenario #1",
+      "detail": "Concrete real-world explanation of what goes wrong or what hidden cost appears.",
+      "impact": "Short impact summary"
+    }
+  ],
+  "interrogation": [
+    {
+      "question": "Sharp, unexpected question the user must ask the other party verbatim",
+      "greenFlag": "Reassuring answer showing transparency and safety",
+      "redFlag": "Walk-away / pause answer signaling hidden danger"
+    }
+  ],
+  "alternatives": [
+    {
+      "title": "Practical safety clause or smart alternative #1",
+      "detail": "Actionable step to de-risk the decision before committing."
+    }
+  ]
+}
+\`\`\`
+
+Important: Include exactly 5 items in blackHoles, exactly 5 items in interrogation, exactly 3 items in alternatives, and an integer riskScore from 5 to 98.`;
+}
+
+/**
+ * Robustly extracts and validates JSON pasted back from ChatGPT, Gemini, or Claude
+ * and converts it into a full RealityDashboard simulation object.
+ */
+export function parseExternalAiResponse({
+  rawText,
+  scenario,
+  categoryId,
+  jurisdictionId = 'EG',
+}) {
+  if (!rawText || typeof rawText !== 'string') {
+    throw new Error('EMPTY_INPUT');
+  }
+
+  // Strip markdown code fences if present
+  let cleaned = rawText
+    .replace(/```json\s*/gi, '')
+    .replace(/```\s*/g, '')
+    .trim();
+
+  // Extract outermost JSON object { ... }
+  const firstBrace = cleaned.indexOf('{');
+  const lastBrace = cleaned.lastIndexOf('}');
+  if (firstBrace === -1 || lastBrace === -1 || lastBrace <= firstBrace) {
+    throw new Error('NO_JSON_FOUND');
+  }
+  cleaned = cleaned.slice(firstBrace, lastBrace + 1);
+
+  // Clean common trailing commas before } or ]
+  cleaned = cleaned.replace(/,\s*([}\]])/g, '$1');
+
+  let parsed;
+  try {
+    parsed = JSON.parse(cleaned);
+  } catch {
+    throw new Error('INVALID_JSON');
+  }
+
+  if (
+    !parsed ||
+    !Array.isArray(parsed.blackHoles) ||
+    parsed.blackHoles.length === 0 ||
+    !Array.isArray(parsed.interrogation) ||
+    parsed.interrogation.length === 0
+  ) {
+    throw new Error('INCOMPLETE_SCHEMA');
+  }
+
+  const score = clamp(Number(parsed.riskScore) || 55, 5, 98);
+  const verdictText = String(parsed.verdict || '').trim();
+  const jurisdictionNote = getJurisdictionNote(jurisdictionId, categoryId);
+  const template = SIMULATION_TEMPLATES[categoryId] || SIMULATION_TEMPLATES.real_estate;
+
+  const toBi = (val) => {
+    const str = String(val || '').trim();
+    return { ar: str, en: str };
+  };
+
+  return {
+    id: `sim_ai_${Date.now()}`,
+    createdAt: new Date().toISOString(),
+    engineMode: 'external_ai',
+    categoryId,
+    jurisdictionId,
+    scenario: scenario || '',
+    riskScore: score,
+    initialRiskScore: score,
+    verdict: verdictText ? toBi(verdictText) : template.verdicts.medium,
+    jurisdictionNote,
+    detectedTriggers: [],
+    blackHoles: parsed.blackHoles.slice(0, 6).map((b) => ({
+      title: toBi(b.title),
+      detail: toBi(b.detail),
+      impact: b.impact ? toBi(b.impact) : null,
+    })),
+    interrogation: parsed.interrogation.slice(0, 6).map((q) => ({
+      question: toBi(q.question),
+      greenFlag: toBi(q.greenFlag),
+      redFlag: toBi(q.redFlag),
+    })),
+    alternatives:
+      Array.isArray(parsed.alternatives) && parsed.alternatives.length > 0
+        ? parsed.alternatives.slice(0, 5).map((a) => ({
+            title: toBi(a.title),
+            detail: toBi(a.detail),
+          }))
+        : template.alternatives,
+    copilotAnalysis: null,
+  };
+}

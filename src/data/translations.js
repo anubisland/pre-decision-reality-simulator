@@ -125,7 +125,30 @@ export const UI_TEXT = {
     savedInArchive: 'محفوظ في الأرشيف',
     newDecision: 'قرار جديد',
     engineModeLive: 'محرك الذكاء الاصطناعي المباشر',
-    engineModeLocal: 'المحرك الذكي المدمج (جاهز فوراً)',
+    engineModeExternal: 'تحليل عميق بالذكاء الاصطناعي',
+    engineModeLocal: 'المحرك الذكي المدمج (سريع)',
+    // Smart Prompt Bridge
+    runDeepAiBridge: 'تحليل عميق بالذكاء الاصطناعي (مجاني)',
+    runQuickLocal: 'تحليل فوري سريع',
+    upgradeToDeepAi: 'تعميق التقرير عبر ChatGPT / Gemini (مجاني)',
+    bridgeBadge: 'جسر الذكاء الاصطناعي المجاني (مخصص 100% لحالتك)',
+    bridgeTitle: 'احصل على تحليل عميق مخصص لحالتك مجاناً',
+    bridgeSubtitle:
+      'انسخ البرومبت الهندسي الجاهز أدناه، الصقه في ChatGPT أو Gemini أو Claude، ثم أعد لصق الرد هنا ليحوّله البرنامج تلقائياً إلى لوحة الواقع الكاملة.',
+    bridgeStep1: 'الخطوة 1: انسخ البرومبت الجاهز وافتح أي ذكاء اصطناعي',
+    bridgeCopyBtn: 'نسخ البرومبت الجاهز',
+    bridgeCopied: 'تم نسخ البرومبت!',
+    bridgeOpenIn: 'أو افتح مباشرة في:',
+    bridgeStep2: 'الخطوة 2: الصق رد الذكاء الاصطناعي هنا',
+    bridgePastePlaceholder:
+      'الصق كامل الرد الذي أعطاه لك ChatGPT أو Gemini أو Claude هنا (حتى لو كان بداخله علامات ```json)...',
+    bridgePasteFromClip: 'لصق من الحافظة',
+    bridgeBuildBtn: 'تحويل الرد إلى لوحة الواقع',
+    bridgeParseError:
+      'تعذّر قراءة الرد تلقائياً. تأكد من نسخ كامل الرد الذي يحتوي على كود JSON (الذي يبدأ بـ { وينتهي بـ }) من الذكاء الاصطناعي ثم أعد المحاولة.',
+    bridgeBackToScanner: 'العودة للأسئلة',
+    advisoryNote:
+      'ملاحظة: هذا البرنامج مستشار ذكي لكشف المخاطر وتجهيز الأسئلة الحرجة وليس بديلاً عن قرارك أو استشارة المختص.',
     medicalDisclaimerTitle: 'تنويه طبي مهم',
     medicalDisclaimerBody:
       'هذا المحاكي أداة مساعدة لتنظيم أسئلتك وفهم المخاطر الإجرائية والمالية فقط، ولا يُعد بديلاً عن التشخيص الطبي أو استشارة طبيب مختص مرخّص.',
@@ -233,7 +256,30 @@ export const UI_TEXT = {
     savedInArchive: 'Saved in Archive',
     newDecision: 'New Decision',
     engineModeLive: 'Live AI Engine',
-    engineModeLocal: 'Built-In Smart Engine (Ready)',
+    engineModeExternal: 'Custom Deep AI Analysis',
+    engineModeLocal: 'Built-In Smart Engine (Fast)',
+    // Smart Prompt Bridge
+    runDeepAiBridge: 'Deep Custom AI Analysis (Free)',
+    runQuickLocal: 'Instant Quick Check',
+    upgradeToDeepAi: 'Deepen with ChatGPT / Gemini (Free)',
+    bridgeBadge: 'Free AI Prompt Bridge (100% Tailored)',
+    bridgeTitle: 'Get a Deep, Case-Specific AI Analysis for Free',
+    bridgeSubtitle:
+      'Copy the engineered prompt below, paste it into ChatGPT, Gemini, or Claude, then paste the response back here to transform it into your visual Reality Dashboard.',
+    bridgeStep1: 'Step 1: Copy your custom prompt & open any AI',
+    bridgeCopyBtn: 'Copy Smart Prompt',
+    bridgeCopied: 'Prompt Copied!',
+    bridgeOpenIn: 'Or open directly in:',
+    bridgeStep2: 'Step 2: Paste the AI response back here',
+    bridgePastePlaceholder:
+      'Paste the full response from ChatGPT, Gemini, or Claude here (even if wrapped in ```json code blocks)...',
+    bridgePasteFromClip: 'Paste from Clipboard',
+    bridgeBuildBtn: 'Build Reality Dashboard',
+    bridgeParseError:
+      'Could not parse the response automatically. Make sure you copied the full JSON block (starting with { and ending with }) from the AI and try again.',
+    bridgeBackToScanner: 'Back to Questions',
+    advisoryNote:
+      'Note: This simulator is a decision-protection & questioning tool, not a replacement for licensed medical or legal advice.',
     medicalDisclaimerTitle: 'Important Medical Disclaimer',
     medicalDisclaimerBody:
       'This simulator helps organize questions and surface procedural/financial risks only. It is not medical advice and does not replace a licensed physician or formal second opinion.',

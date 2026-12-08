@@ -14,6 +14,7 @@ import {
   ShieldAlert,
   Sparkles,
   Scale,
+  Wand2,
 } from 'lucide-react';
 import { getCategoryById } from '../data/categories';
 import { JURISDICTIONS, UI_TEXT } from '../data/translations';
@@ -92,6 +93,7 @@ export default function RealityDashboard({
   onSave,
   onNewDecision,
   onUpdateSimulation,
+  onOpenPromptBridge,
 }) {
   const t = UI_TEXT[lang];
   const [activeTab, setActiveTab] = useState('dashboard');
@@ -119,11 +121,25 @@ export default function RealityDashboard({
           </span>
           <span className="inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-1 text-[11px] font-semibold text-sky-800">
             <Sparkles className="h-3 w-3" />
-            {simulation.engineMode === 'live' ? t.engineModeLive : t.engineModeLocal}
+            {simulation.engineMode === 'live'
+              ? t.engineModeLive
+              : simulation.engineMode === 'external_ai'
+              ? t.engineModeExternal
+              : t.engineModeLocal}
           </span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {simulation.engineMode === 'local' && onOpenPromptBridge && (
+            <button
+              type="button"
+              onClick={onOpenPromptBridge}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0d2b57] to-[#1a4b8c] px-3.5 py-2 text-xs font-bold text-white shadow-2xs transition hover:brightness-110"
+            >
+              <Wand2 className="h-3.5 w-3.5 text-amber-300" />
+              <span>{t.upgradeToDeepAi}</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={onSave}

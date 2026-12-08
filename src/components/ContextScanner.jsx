@@ -6,6 +6,7 @@ import {
   ShieldAlert,
   Sparkles,
   Loader2,
+  Wand2,
 } from 'lucide-react';
 import { getCategoryById } from '../data/categories';
 import { JURISDICTIONS, UI_TEXT } from '../data/translations';
@@ -18,6 +19,7 @@ export default function ContextScanner({
   isSimulating,
   onBack,
   onComplete,
+  onOpenPromptBridge,
 }) {
   const t = UI_TEXT[lang];
   const category = getCategoryById(categoryId);
@@ -33,11 +35,20 @@ export default function ContextScanner({
     setAnswers((prev) => ({ ...prev, [questionId]: option }));
   };
 
+  const collectOrderedAnswers = () =>
+    category.questions
+      .filter((q) => answers[q.id])
+      .map((q) => ({
+        ...answers[q.id],
+        questionText: q.question[lang],
+      }));
+
   const handleSubmit = () => {
-    const ordered = category.questions
-      .map((q) => answers[q.id])
-      .filter(Boolean);
-    onComplete(ordered);
+    onComplete(collectOrderedAnswers());
+  };
+
+  const handleOpenBridge = () => {
+    onOpenPromptBridge(collectOrderedAnswers());
   };
 
   if (isSimulating) {
@@ -172,7 +183,7 @@ export default function ContextScanner({
       </div>
 
       {/* Actions */}
-      <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
+      <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="button"
           onClick={() => onComplete([])}
@@ -181,14 +192,25 @@ export default function ContextScanner({
           {t.skipScanner}
         </button>
 
-        <button
-          type="button"
-          onClick={handleSubmit}
-          className="inline-flex items-center gap-2 rounded-2xl bg-slate-900 px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-sky-800 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2"
-        >
-          <Sparkles className="h-4 w-4 text-amber-300" />
-          {t.runAnalysis}
-        </button>
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+          <button
+            type="button"
+            onClick={handleSubmit}
+            className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-300 bg-white px-5 py-3 text-xs font-bold text-slate-800 shadow-2xs transition hover:bg-slate-50 sm:text-sm"
+          >
+            <Sparkles className="h-4 w-4 text-sky-600" />
+            {t.runQuickLocal}
+          </button>
+
+          <button
+            type="button"
+            onClick={handleOpenBridge}
+            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#0d2b57] to-[#1a4b8c] px-5 py-3 text-xs font-bold text-white shadow-sm transition hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2 sm:text-sm"
+          >
+            <Wand2 className="h-4 w-4 text-amber-300" />
+            {t.runDeepAiBridge}
+          </button>
+        </div>
       </div>
     </div>
   );
