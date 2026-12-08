@@ -364,17 +364,17 @@ export default function App() {
         )}
       </main>
 
-      <footer className="no-print mt-12 border-t border-slate-200/80 bg-white/80 py-5">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 text-center text-xs text-slate-500 sm:flex-row sm:px-6 sm:text-start">
+      <footer className="no-print mt-12 px-0 sm:px-3">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 rounded-t-[24px] border-x-2 border-t-2 border-sky-300/90 bg-gradient-to-r from-[#d8ecfe] via-[#e2f1ff] to-[#d8ecfe] px-5 py-4 text-center text-xs font-medium text-black shadow-xs sm:flex-row sm:px-6 sm:text-start">
           <div className="flex items-center gap-2">
             <img
               src="./icons/favicon-32.png"
               alt={t.appName}
               className="h-6 w-6 rounded-md"
             />
-            <span className="font-semibold text-slate-700">{t.byCompany}</span>
+            <span className="font-bold text-black">{t.byCompany}</span>
           </div>
-          <p>{t.footerRights}</p>
+          <p className="text-black">{t.footerRights}</p>
         </div>
       </footer>
     </div>
