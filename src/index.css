@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-ar: 'Cairo', system-ui, -apple-system, sans-serif;
+    --font-en: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  html[dir='rtl'] body {
+    font-family: var(--font-ar);
+  }
+
+  html[dir='ltr'] body {
+    font-family: var(--font-en);
+  }
+}
+
+/* Soft pastel design tokens & utility helpers */
+.pastel-slate {
+  background: linear-gradient(145deg, #f1f6fb 0%, #e7f0f9 100%);
+  border-color: #c8dced;
+}
+
+.pastel-coral {
+  background: linear-gradient(145deg, #fff6f2 0%, #feeae3 100%);
+  border-color: #f9cbb9;
+}
+
+.pastel-amber {
+  background: linear-gradient(145deg, #fffbeb 0%, #fef3d4 100%);
+  border-color: #f6dc9b;
+}
+
+.pastel-lavender {
+  background: linear-gradient(145deg, #f6f4ff 0%, #ece7fe 100%);
+  border-color: #d6cbfe;
+}
+
+.pastel-mint {
+  background: linear-gradient(145deg, #f0fbf6 0%, #e1f7ed 100%);
+  border-color: #b7e8d1;
+}
+
+.pastel-sky {
+  background: linear-gradient(145deg, #f0f9ff 0%, #e2f2fe 100%);
+  border-color: #bae0fd;
+}
+
+/* Smooth subtle animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.35s ease-out both;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
