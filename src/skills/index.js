@@ -16,6 +16,9 @@ import { toSimulation as vehiclesSimulation, buildVehiclesPrompt } from './vehic
 import * as businessQ from './business/questions.js';
 import { evaluateBusiness } from './business/verdict.js';
 import { toSimulation as businessSimulation, buildBusinessPrompt } from './business/report.js';
+import * as careerQ from './career/questions.js';
+import { evaluateCareer } from './career/verdict.js';
+import { toSimulation as careerSimulation, buildCareerPrompt } from './career/report.js';
 import { readSecondOpinion, mergeSecondOpinion } from './shared/aiResponse.js';
 
 const SKILLS = {
@@ -54,6 +57,15 @@ const SKILLS = {
     evaluate: evaluateBusiness,
     toSimulation: businessSimulation,
     buildPrompt: buildBusinessPrompt,
+  },
+  career: {
+    casePrefix: 'CR',
+    title: { ar: 'فحص القرار المهني', en: 'Career decision check' },
+    groups: careerQ.GROUPS,
+    visibleQuestions: careerQ.visibleQuestions,
+    evaluate: evaluateCareer,
+    toSimulation: careerSimulation,
+    buildPrompt: buildCareerPrompt,
   },
 };
 
