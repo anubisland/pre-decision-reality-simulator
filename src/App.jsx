@@ -293,13 +293,14 @@ export default function App() {
                   value={scenario}
                   onChange={(e) => setScenario(e.target.value)}
                   placeholder={t.inputPlaceholder}
-                  className="w-full resize-none rounded-xl border border-slate-100 bg-slate-50/70 p-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-100 sm:text-base"
+                  className="w-full resize-none rounded-xl border border-slate-200 bg-white p-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-100 sm:text-base"
                 />
 
-                <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                {/* Soft-tinted controls under a divider, so the white writing area stands apart */}
+                <div className="mt-3 flex flex-col gap-3 border-t border-sky-100 pt-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex flex-wrap items-center gap-2">
                     {/* Country / Jurisdiction Selector */}
-                    <div className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
+                    <div className="inline-flex items-center gap-1.5 rounded-xl border border-sky-200 bg-sky-50 px-3 py-2">
                       <MapPin className="h-4 w-4 shrink-0 text-sky-600" />
                       <label htmlFor="jurisdiction-select" className="sr-only">
                         {t.jurisdictionLabel}
@@ -326,7 +327,7 @@ export default function App() {
                         className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold transition sm:text-sm ${
                           isListening
                             ? 'animate-pulse border-rose-300 bg-rose-50 text-rose-700'
-                            : 'border-slate-200 bg-white text-slate-700 hover:border-sky-300 hover:bg-sky-50'
+                            : 'border-sky-200 bg-sky-50 text-sky-900 hover:border-sky-300 hover:bg-sky-100'
                         }`}
                       >
                         {isListening ? (
