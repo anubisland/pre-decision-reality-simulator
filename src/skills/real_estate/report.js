@@ -57,7 +57,11 @@ const INTERROGATION = [
 
 export function metricLines(m) {
   const lines = [];
-  if (m.dti !== null) lines.push(bi(`الأقساط من الدخل: ${pct(m.dti)} (الحد ${pct(m.dtiCap.value)})`, `Payments to income: ${pct(m.dti)} (cap ${pct(m.dtiCap.value)})`));
+  if (m.dti !== null) {
+    // An unverified country cap is labelled as an estimate, never shown as settled fact.
+    const est = m.dtiCap.verified ? bi('', '') : bi(' تقديري', ' estimate');
+    lines.push(bi(`الأقساط من الدخل: ${Number.isFinite(m.dti) ? pct(m.dti) : 'لا يوجد دخل'} (الحد ${pct(m.dtiCap.value)}${est.ar})`, `Payments to income: ${Number.isFinite(m.dti) ? pct(m.dti) : 'no income'} (cap ${pct(m.dtiCap.value)}${est.en})`));
+  }
   if (m.runwayMonths !== null) lines.push(bi(`الاحتياطي بعد الصفقة: ${months(m.runwayMonths)} شهر`, `Reserves after deal: ${months(m.runwayMonths)} months`));
   if (m.cashShortfall > 0) lines.push(bi(`عجز في السيولة المطلوبة الآن: ${Math.round(m.cashShortfall).toLocaleString()}`, `Cash shortfall now: ${Math.round(m.cashShortfall).toLocaleString()}`));
   if (m.effectiveRate !== null) lines.push(bi(`الفائدة المخفية في التقسيط: ${pct(m.effectiveRate)} سنوياً`, `Hidden installment rate: ${pct(m.effectiveRate)} a year`));
