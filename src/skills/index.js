@@ -13,6 +13,9 @@ import { toSimulation as contractsSimulation, buildContractsPrompt } from './con
 import * as vehiclesQ from './vehicles/questions.js';
 import { evaluateVehicles } from './vehicles/verdict.js';
 import { toSimulation as vehiclesSimulation, buildVehiclesPrompt } from './vehicles/report.js';
+import * as businessQ from './business/questions.js';
+import { evaluateBusiness } from './business/verdict.js';
+import { toSimulation as businessSimulation, buildBusinessPrompt } from './business/report.js';
 import { readSecondOpinion, mergeSecondOpinion } from './shared/aiResponse.js';
 
 const SKILLS = {
@@ -42,6 +45,15 @@ const SKILLS = {
     evaluate: evaluateVehicles,
     toSimulation: vehiclesSimulation,
     buildPrompt: buildVehiclesPrompt,
+  },
+  business: {
+    casePrefix: 'BZ',
+    title: { ar: 'فحص قرار المشروع أو الاستثمار', en: 'Business or investment check' },
+    groups: businessQ.GROUPS,
+    visibleQuestions: businessQ.visibleQuestions,
+    evaluate: evaluateBusiness,
+    toSimulation: businessSimulation,
+    buildPrompt: buildBusinessPrompt,
   },
 };
 
