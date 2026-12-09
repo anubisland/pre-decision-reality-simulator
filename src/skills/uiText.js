@@ -2,6 +2,8 @@
 
 export const SKILL_TEXT = {
   ar: {
+    smartBadge: 'فحص ذكي',
+    smartBadgeHint: 'أسئلة متخصصة وحسابات بأرقامك وحكم واضح',
     intakeTitle: 'فحص القرار العقاري',
     intakeSub: 'أجب بالأرقام الحقيقية قدر الإمكان. الأسئلة تتغير حسب نوع قرارك. الأسئلة المعلّمة بـ * أساسية للحكم.',
     required: '*',
@@ -37,6 +39,8 @@ export const SKILL_TEXT = {
     },
   },
   en: {
+    smartBadge: 'Smart check',
+    smartBadgeHint: 'Expert questions, calculations from your numbers, a clear verdict',
     intakeTitle: 'Property decision check',
     intakeSub: 'Use real numbers where you can. Questions adapt to your decision type. Questions marked * are essential for a verdict.',
     required: '*',
