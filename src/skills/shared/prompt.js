@@ -37,7 +37,7 @@ function answerLines(questions, answers, lang) {
 const bullets = (items, pick, lang) => items.map((x) => `- ${pick(x)[lang]}`).join('\n') || '-';
 
 /**
- * @param skill { visibleQuestions, metricLines, intro: {ar,en}, tasks: (portals) => {ar,en}, portals: string[] }
+ * @param skill { visibleQuestions, metricLines, intro: {ar,en}, tasks: (portals) => {ar,en}, portals: string[], wording? }
  */
 export function buildPromptText(skill, { caseId, answers, evaluation, jurisdiction, scenario, lang }) {
   const ar = lang === 'ar';
@@ -56,7 +56,7 @@ ${answerLines(questions, answers, lang)}
 ${ar ? 'نتائج الحاسبات' : 'Calculator results'}:
 ${bullets(skill.metricLines(evaluation.metrics), (l) => l, lang)}
 
-${ar ? 'حكم البرنامج' : "App's verdict"}: ${STATUS_LABEL[evaluation.status][lang]}
+${ar ? 'حكم البرنامج' : "App's verdict"}: ${(skill.wording?.(evaluation.status, evaluation.answers)?.label ?? STATUS_LABEL[evaluation.status])[lang]}
 ${ar ? 'الخطوط الحمراء' : 'Red lines'}:
 ${bullets(evaluation.redLines, (r) => r.title, lang)}
 ${ar ? 'الشروط' : 'Conditions'}:
