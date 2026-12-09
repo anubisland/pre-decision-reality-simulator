@@ -16,7 +16,9 @@ import RealityDashboard from './components/RealityDashboard';
 import DecisionCompare from './components/DecisionCompare';
 import { JURISDICTIONS, UI_TEXT } from './data/translations';
 import { useVoiceInput } from './hooks/useVoiceInput';
-import { runRealitySimulation } from './services/simulatorEngine';
+import { runRealitySimulation, getJurisdictionNote } from './services/simulatorEngine';
+import SkillIntake from './components/skills/SkillIntake';
+import { hasSkill, runSkill } from './skills';
 
 const ARCHIVE_STORAGE_KEY = 'anubisland_pdrs_archive_v1';
 
@@ -165,6 +167,18 @@ export default function App() {
     }
   };
 
+  // Skill-based cards: structured intake → rule-based verdict, no network call.
+  const handleCompleteSkill = (answers) => {
+    const result = runSkill(selectedCategoryId, answers, {
+      scenario: scenario.trim(),
+      jurisdictionId,
+      jurisdictionNote: getJurisdictionNote(jurisdictionId, selectedCategoryId),
+    });
+    setCurrentSimulation(result);
+    setView('dashboard');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleOpenPromptBridge = (answers) => {
     if (Array.isArray(answers)) {
       setScannerAnswers(answers);
@@ -174,7 +188,7 @@ export default function App() {
   };
 
   const handleImportedSimulation = (simulation) => {
-    setCurrentSimulation(simulation);
+    handleUpdateSimulation(simulation);
     setView('dashboard');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -225,6 +239,12 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  // The bridge works on the open skill result only if it belongs to the selected card.
+  const bridgeSkillSimulation =
+    currentSimulation?.skillReport && currentSimulation.categoryId === selectedCategoryId
+      ? currentSimulation
+      : null;
+
   const activeJurisdiction =
     JURISDICTIONS.find((j) => j.id === jurisdictionId) || JURISDICTIONS[0];
 
@@ -248,17 +268,17 @@ export default function App() {
         {/* VIEW 1: QUICK-START DECISION HUB */}
         {view === 'hub' && (
           <>
-            <section className="pastel-slate animate-fade-up relative overflow-hidden rounded-3xl border p-6 shadow-xs sm:p-9">
+            <section className="hero-royal-blue animate-fade-up relative overflow-hidden rounded-3xl border p-6 shadow-sm sm:p-9">
               <div className="mx-auto max-w-3xl text-center">
                 <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-white/90 px-3.5 py-1 text-xs font-bold text-sky-800 shadow-2xs">
                   <ShieldCheck className="h-4 w-4 text-sky-600" />
                   <span>{t.heroBadge}</span>
                 </div>
 
-                <h1 className="text-lg font-extrabold leading-snug text-slate-900 sm:text-2xl">
+                <h1 className="text-lg font-extrabold leading-snug text-white sm:text-2xl">
                   {t.heroTitle}
                 </h1>
-                <p className="mx-auto mt-2 max-w-2xl text-xs leading-relaxed text-slate-600 sm:text-sm">
+                <p className="mx-auto mt-2 max-w-2xl text-xs leading-relaxed text-sky-100 sm:text-sm">
                   {t.heroSubtitle}
                 </p>
               </div>
@@ -273,13 +293,14 @@ export default function App() {
                   value={scenario}
                   onChange={(e) => setScenario(e.target.value)}
                   placeholder={t.inputPlaceholder}
-                  className="w-full resize-none rounded-xl border border-slate-100 bg-slate-50/70 p-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-100 sm:text-base"
+                  className="w-full resize-none rounded-xl border border-slate-200 bg-white p-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-100 sm:text-base"
                 />
 
-                <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                {/* Soft-tinted controls under a divider, so the white writing area stands apart */}
+                <div className="mt-3 flex flex-col gap-3 border-t border-sky-100 pt-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex flex-wrap items-center gap-2">
                     {/* Country / Jurisdiction Selector */}
-                    <div className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
+                    <div className="inline-flex items-center gap-1.5 rounded-xl border border-sky-300 bg-sky-100 px-3 py-2">
                       <MapPin className="h-4 w-4 shrink-0 text-sky-600" />
                       <label htmlFor="jurisdiction-select" className="sr-only">
                         {t.jurisdictionLabel}
@@ -306,7 +327,7 @@ export default function App() {
                         className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold transition sm:text-sm ${
                           isListening
                             ? 'animate-pulse border-rose-300 bg-rose-50 text-rose-700'
-                            : 'border-slate-200 bg-white text-slate-700 hover:border-sky-300 hover:bg-sky-50'
+                            : 'border-sky-300 bg-sky-100 text-sky-900 hover:border-sky-400 hover:bg-sky-200'
                         }`}
                       >
                         {isListening ? (
@@ -346,7 +367,18 @@ export default function App() {
         )}
 
         {/* VIEW 2: RAPID CONTEXT SCANNER */}
-        {view === 'scanner' && (
+        {view === 'scanner' && hasSkill(selectedCategoryId) && (
+          <SkillIntake
+            lang={lang}
+            categoryId={selectedCategoryId}
+            jurisdictionId={jurisdictionId}
+            scenario={scenario}
+            onBack={() => setView('hub')}
+            onComplete={handleCompleteSkill}
+          />
+        )}
+
+        {view === 'scanner' && !hasSkill(selectedCategoryId) && (
           <ContextScanner
             lang={lang}
             categoryId={selectedCategoryId}
@@ -367,7 +399,8 @@ export default function App() {
             jurisdictionId={jurisdictionId}
             scenario={scenario}
             scannerAnswers={scannerAnswers}
-            onBack={() => setView('scanner')}
+            skillSimulation={bridgeSkillSimulation}
+            onBack={() => setView(bridgeSkillSimulation ? 'dashboard' : 'scanner')}
             onImportedSimulation={handleImportedSimulation}
           />
         )}

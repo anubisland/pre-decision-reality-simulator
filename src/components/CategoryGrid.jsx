@@ -1,7 +1,9 @@
 import React from 'react';
-import { Sparkles, ArrowLeft, ArrowRight } from 'lucide-react';
+import { Sparkles, ArrowLeft, ArrowRight, ShieldCheck } from 'lucide-react';
 import { CATEGORIES } from '../data/categories';
 import { UI_TEXT } from '../data/translations';
+import { hasSkill } from '../skills';
+import { SKILL_TEXT } from '../skills/uiText';
 
 export default function CategoryGrid({ lang, selectedCategoryId, onSelectCategory, onUseSample }) {
   const t = UI_TEXT[lang];
@@ -54,6 +56,17 @@ export default function CategoryGrid({ lang, selectedCategoryId, onSelectCategor
                   </div>
                   <ArrowIcon className="mt-1 h-4 w-4 text-slate-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-slate-800 rtl:group-hover:-translate-x-0.5" />
                 </div>
+
+                {/* Cards rebuilt as a skill get the "smart check" badge */}
+                {hasSkill(cat.id) && (
+                  <span
+                    title={SKILL_TEXT[lang].smartBadgeHint}
+                    className="mb-2 inline-flex items-center gap-1 rounded-full border border-[#d4a23a]/70 bg-[#0d2b57] px-2.5 py-0.5 text-[11px] font-bold text-amber-200 shadow-2xs"
+                  >
+                    <ShieldCheck className="h-3 w-3" />
+                    {SKILL_TEXT[lang].smartBadge}
+                  </span>
+                )}
 
                 <h3 className="mb-1.5 text-base font-bold text-slate-900">
                   {cat.title[lang]}

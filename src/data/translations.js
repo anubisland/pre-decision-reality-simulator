@@ -55,6 +55,72 @@ export const JURISDICTIONS = [
     },
   },
   {
+    id: 'DE',
+    ar: 'ألمانيا',
+    en: 'Germany',
+    flag: '🇩🇪',
+    currency: { ar: 'يورو', en: 'EUR' },
+    localNote: {
+      ar: 'مراعاة التوثيق عند الكاتب العدل، السجل العقاري (Grundbuch)، وضريبة نقل الملكية حسب الولاية.',
+      en: 'Accounts for notarisation, the Grundbuch land register, and state-level transfer tax.',
+    },
+  },
+  {
+    id: 'FR',
+    ar: 'فرنسا',
+    en: 'France',
+    flag: '🇫🇷',
+    currency: { ar: 'يورو', en: 'EUR' },
+    localNote: {
+      ar: 'مراعاة حد 35% للأقساط، حق الانسحاب خلال 10 أيام، ورسوم الكاتب العدل.',
+      en: 'Accounts for the 35% debt-to-income cap, the 10-day withdrawal right, and notary fees.',
+    },
+  },
+  {
+    id: 'ES',
+    ar: 'إسبانيا',
+    en: 'Spain',
+    flag: '🇪🇸',
+    currency: { ar: 'يورو', en: 'EUR' },
+    localNote: {
+      ar: 'مراعاة مستخرج السجل (nota simple)، ديون العمارة والضريبة العقارية، وضريبة النقل حسب الإقليم.',
+      en: 'Accounts for the nota simple, community-fee and IBI debts, and regional transfer tax.',
+    },
+  },
+  {
+    id: 'IT',
+    ar: 'إيطاليا',
+    en: 'Italy',
+    flag: '🇮🇹',
+    currency: { ar: 'يورو', en: 'EUR' },
+    localNote: {
+      ar: 'مراعاة المطابقة العمرانية والمساحية، الرهون، ومتأخرات العمارة.',
+      en: 'Accounts for building/cadastral compliance, mortgages, and condominium arrears.',
+    },
+  },
+  {
+    id: 'NL',
+    ar: 'هولندا',
+    en: 'Netherlands',
+    flag: '🇳🇱',
+    currency: { ar: 'يورو', en: 'EUR' },
+    localNote: {
+      ar: 'مراعاة شرط التمويل، حق الانتفاع بالأرض (erfpacht)، وضريبة النقل 2%.',
+      en: 'Accounts for the financing condition, erfpacht ground leases, and 2% transfer tax.',
+    },
+  },
+  {
+    id: 'EU',
+    ar: 'أوروبا (دول أخرى)',
+    en: 'Europe (other)',
+    flag: '🇪🇺',
+    currency: { ar: 'يورو', en: 'EUR' },
+    localNote: {
+      ar: 'تقديرات عامة لأوروبا؛ الرسوم والقوانين تختلف حسب الدولة.',
+      en: 'General European estimates; fees and laws differ by country.',
+    },
+  },
+  {
     id: 'GENERAL',
     ar: 'عام / دولي',
     en: 'General / Global',
@@ -77,6 +143,7 @@ export const UI_TEXT = {
     installApp: 'تثبيت التطبيق',
     installedBadge: 'مثبّت',
     langSwitch: 'English',
+    versionLabel: 'الإصدار',
     heroBadge: 'درع الحماية الذكي قبل الالتزام',
     heroTitle: 'ما القرار أو الصفقة التي توشك على الإقدام عليها؟',
     heroSubtitle:
@@ -210,6 +277,7 @@ export const UI_TEXT = {
     installApp: 'Install App',
     installedBadge: 'Installed',
     langSwitch: 'العربية',
+    versionLabel: 'Version',
     heroBadge: 'Your Pre-Commitment Reality Shield',
     heroTitle: 'What decision or deal are you about to make?',
     heroSubtitle:

@@ -16,6 +16,9 @@ import {
   buildExternalAiPrompt,
   parseExternalAiResponse,
 } from '../services/simulatorEngine';
+import { buildSkillPrompt, importSkillReply } from '../skills';
+import { AiReplyError } from '../skills/shared/aiResponse';
+import { SKILL_TEXT } from '../skills/uiText';
 
 const PREFERRED_AI_KEY = 'anubisland_pdrs_preferred_ai';
 
@@ -82,6 +85,7 @@ export default function PromptBridge({
   jurisdictionId,
   scenario,
   scannerAnswers,
+  skillSimulation, // set for skill-based cards: prompt and import come from the skill
   onBack,
   onImportedSimulation,
 }) {
@@ -115,14 +119,16 @@ export default function PromptBridge({
 
   const generatedPrompt = useMemo(
     () =>
-      buildExternalAiPrompt({
-        scenario,
-        categoryId,
-        jurisdictionId,
-        scannerAnswers,
-        lang,
-      }),
-    [scenario, categoryId, jurisdictionId, scannerAnswers, lang]
+      skillSimulation
+        ? buildSkillPrompt(skillSimulation, jurisdiction, lang)
+        : buildExternalAiPrompt({
+            scenario,
+            categoryId,
+            jurisdictionId,
+            scannerAnswers,
+            lang,
+          }),
+    [skillSimulation, jurisdiction, scenario, categoryId, jurisdictionId, scannerAnswers, lang]
   );
 
   const copyPromptText = async () => {
@@ -159,6 +165,19 @@ export default function PromptBridge({
   const handleImport = (e) => {
     e.preventDefault();
     setErrorMsg('');
+    if (skillSimulation) {
+      // Only reply problems get the user-facing hints; anything else is our bug, so log it.
+      let merged;
+      try {
+        merged = importSkillReply(skillSimulation, rawResponse);
+      } catch (err) {
+        if (!(err instanceof AiReplyError)) console.error('Skill reply import failed', err);
+        setErrorMsg(SKILL_TEXT[lang].errors[err instanceof AiReplyError ? err.code : 'INTERNAL']);
+        return;
+      }
+      onImportedSimulation(merged);
+      return;
+    }
     try {
       const simulation = parseExternalAiResponse({
         rawText: rawResponse,
@@ -242,6 +261,12 @@ export default function PromptBridge({
             );
           })}
         </div>
+
+        {skillSimulation && (
+          <p className="mb-3 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
+            {SKILL_TEXT[lang].privacy}
+          </p>
+        )}
 
         {/* Prompt Preview */}
         <textarea

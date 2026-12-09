@@ -1,3 +1,4 @@
+// Ordered by stakes and frequency: money & assets first, then career, then health & life.
 export const CATEGORIES = [
   {
     id: 'real_estate',
@@ -66,6 +67,60 @@ export const CATEGORIES = [
     ],
   },
   {
+    id: 'contracts',
+    icon: 'FileText',
+    pastelClass: 'pastel-lavender',
+    badgeBg: 'bg-indigo-100 text-indigo-800 border-indigo-200',
+    iconBg: 'bg-indigo-200/70 text-indigo-800',
+    title: { ar: 'العقود والالتزامات المالية', en: 'Contracts & Financial Commitments' },
+    subtitle: {
+      ar: 'قروض بنكية، كفالات، شيكات ضمان، واتفاقيات قانونية',
+      en: 'Bank loans, personal guarantees, promissory notes, legal terms',
+    },
+    sampleScenario: {
+      ar: 'أوشك على التوقيع كضامن لقرض تجاري لقريب، كما طُلب مني توقيع شيكات ضمان على بياض كإجراء روتيني.',
+      en: 'About to co-sign a commercial loan as a personal guarantor, and was asked to sign undated security checks as a "routine formality".',
+    },
+    questions: [
+      {
+        id: 'con_penalties',
+        question: {
+          ar: 'هل قرأت كل بنود الشرط الجزائي، الفائدة المركبة، والفسخ المبكر؟',
+          en: 'Have you read every penalty, compound interest, and early termination clause?',
+        },
+        options: [
+          { label: { ar: 'نعم، وراجعتها مع مستشار قانوني/مالي', en: 'Yes, reviewed with legal/financial counsel' }, riskDelta: -14 },
+          { label: { ar: 'قرأت الملخص والصفحة الأولى فقط', en: 'Only read the summary / first page' }, riskDelta: 14 },
+          { label: { ar: 'لا، قيل لي إنها بنود نمطية روتينية', en: 'No, was told it is just standard boilerplate' }, riskDelta: 22 },
+        ],
+      },
+      {
+        id: 'con_blank',
+        question: {
+          ar: 'هل يتضمن الالتزام كفالة شخصية أو توقيع إيصالات/شيكات بدون سقف محدد؟',
+          en: 'Does it involve a personal guarantee or blank/uncapped security instruments?',
+        },
+        options: [
+          { label: { ar: 'لا، المسؤولية محدودة وواضحة تماماً', en: 'No, liability is strictly capped' }, riskDelta: -10 },
+          { label: { ar: 'كفالة محددة بمبلغ ومدة معينة', en: 'Capped guarantee with fixed duration' }, riskDelta: 10 },
+          { label: { ar: 'نعم، كفالة مطلقة أو شيكات/إيصالات على بياض', en: 'Yes, uncapped guarantee or blank checks' }, riskDelta: 28 },
+        ],
+      },
+      {
+        id: 'con_stress',
+        question: {
+          ar: 'هل تستطيع سداد الالتزام لو انخفض دخلك بنسبة 30% أو ارتفعت الفائدة؟',
+          en: 'Can you still service this obligation if income drops 30% or rates rise?',
+        },
+        options: [
+          { label: { ar: 'نعم، القسط أقل من 25% من دخلي الصافي', en: 'Yes, payments are under 25% of net income' }, riskDelta: -8 },
+          { label: { ar: 'سيكون صعباً لكنه ممكن بتقشف شديد', en: 'Tight, would require major cutbacks' }, riskDelta: 12 },
+          { label: { ar: 'لا، أي تعثر بسيط سيؤدي لأزمة قانونية', en: 'No, any dip would trigger default' }, riskDelta: 20 },
+        ],
+      },
+    ],
+  },
+  {
     id: 'vehicles',
     icon: 'Car',
     pastelClass: 'pastel-sky',
@@ -115,169 +170,6 @@ export const CATEGORIES = [
           { label: { ar: 'نعم، ضمن ميزانيتي الشهرية بأمان', en: 'Yes, comfortably within budget' }, riskDelta: -6 },
           { label: { ar: 'حسبت سعر الشراء فقط', en: 'Only budgeted the purchase price' }, riskDelta: 12 },
           { label: { ar: 'سأقترض معظم المبلغ بأقساط مرتفعة', en: 'Financing most of it with tight payments' }, riskDelta: 18 },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'medical',
-    icon: 'HeartPulse',
-    pastelClass: 'pastel-coral',
-    badgeBg: 'bg-rose-100 text-rose-800 border-rose-200',
-    iconBg: 'bg-rose-200/70 text-rose-800',
-    hasMedicalDisclaimer: true,
-    title: { ar: 'الصحة والعمليات الجراحية', en: 'Medical & Surgeries' },
-    subtitle: {
-      ar: 'عمليات اختيارية، اختيار مستشفى أو طبيب، وعلاجات طويلة',
-      en: 'Elective surgeries, choosing hospitals/doctors, long-term care',
-    },
-    sampleScenario: {
-      ar: 'نصحني طبيب بإجراء عملية جراحية اختيارية خلال أسبوعين في مركز خاص، وأشعر بالتردد حول المضاعفات والتكلفة النهائية.',
-      en: 'A doctor recommended an elective procedure within two weeks at a private clinic, and I am unsure about recovery risks and total billing.',
-    },
-    questions: [
-      {
-        id: 'med_second',
-        question: {
-          ar: 'هل حصلت على رأي طبي ثانٍ مستقل من استشاري غير مرتبط بنفس المركز؟',
-          en: 'Have you obtained an independent second medical opinion from another specialist?',
-        },
-        options: [
-          { label: { ar: 'نعم، استشاريان اتفقا على نفس الخطة', en: 'Yes, two independent specialists agreed' }, riskDelta: -15 },
-          { label: { ar: 'سألت طبيباً واحداً فقط حتى الآن', en: 'Only consulted one doctor so far' }, riskDelta: 14 },
-          { label: { ar: 'استشارة سريعة عبر الإنترنت / إعلان', en: 'Quick online consult or promotional clinic' }, riskDelta: 24 },
-        ],
-      },
-      {
-        id: 'med_cost',
-        question: {
-          ar: 'هل استلمت عرض سعر مكتوباً ومفصلاً يشمل التخدير، الرعاية، وأي مضاعفات؟',
-          en: 'Do you have an itemized written quote covering anesthesia, ICU, and follow-ups?',
-        },
-        options: [
-          { label: { ar: 'نعم، عرض مكتوب ومغطى بالتأمين/الميزانية', en: 'Yes, itemized quote & confirmed coverage' }, riskDelta: -8 },
-          { label: { ar: 'رقم تقريبي شفهي فقط', en: 'Only a verbal ballpark estimate' }, riskDelta: 14 },
-          { label: { ar: 'لا أعرف التكلفة النهائية بعد', en: 'Total cost is still unclear' }, riskDelta: 20 },
-        ],
-      },
-      {
-        id: 'med_facility',
-        question: {
-          ar: 'هل المركز/المستشفى مجهز بعناية مركزة وبنك دم لحالات الطوارئ؟',
-          en: 'Does the facility have an on-site ICU and emergency blood bank?',
-        },
-        options: [
-          { label: { ar: 'نعم، مستشفى معتمد كامل التجهيز', en: 'Yes, accredited full-service hospital' }, riskDelta: -10 },
-          { label: { ar: 'مركز جراحة يوم واحد بدون عناية مركزة', en: 'Outpatient clinic without on-site ICU' }, riskDelta: 15 },
-          { label: { ar: 'لم أسأل عن تجهيزات الطوارئ', en: 'Haven’t checked emergency readiness' }, riskDelta: 18 },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'education',
-    icon: 'GraduationCap',
-    pastelClass: 'pastel-lavender',
-    badgeBg: 'bg-violet-100 text-violet-800 border-violet-200',
-    iconBg: 'bg-violet-200/70 text-violet-800',
-    title: { ar: 'التعليم والمدارس والجامعات', en: 'Education, Schools & Universities' },
-    subtitle: {
-      ar: 'اختيار تخصص جامعي، مدرسة دولية، أو الدراسة بالخارج',
-      en: 'Choosing a major, private school, degree, or study abroad',
-    },
-    sampleScenario: {
-      ar: 'أفكر في التقديم لبرنامج ماجستير دولي خاص بتكلفة مرتفعة مع وعود بفرص توظيف سريعة بعد التخرج.',
-      en: 'Considering enrolling in a high-tuition private master’s program abroad with promises of fast post-graduation placement.',
-    },
-    questions: [
-      {
-        id: 'edu_accred',
-        question: {
-          ar: 'هل تحققت من اعتماد الشهادة رسمياً لدى وزارة التعليم والنقابات المهنية؟',
-          en: 'Is the degree officially accredited and recognized by regulators/employers?',
-        },
-        options: [
-          { label: { ar: 'نعم، تحقق رسمي موثق', en: 'Yes, officially verified' }, riskDelta: -12 },
-          { label: { ar: 'اعتمدت على كلام مكتب القبول فقط', en: 'Only relied on admissions office claims' }, riskDelta: 14 },
-          { label: { ar: 'البرنامج جديد ولم يتخرج منه دفعات بعد', en: 'New program with no graduating cohorts yet' }, riskDelta: 18 },
-        ],
-      },
-      {
-        id: 'edu_alumni',
-        question: {
-          ar: 'هل تواصلت مع خريجين حقيقيين (عبر LinkedIn مثلاً) لمعرفة واقع التوظيف؟',
-          en: 'Have you spoken with independent alumni about real job outcomes?',
-        },
-        options: [
-          { label: { ar: 'نعم، تواصلت مع 3 خريجين على الأقل', en: 'Yes, spoke with 3+ independent alumni' }, riskDelta: -10 },
-          { label: { ar: 'قرأت تقييمات عامة على الإنترنت فقط', en: 'Only read general online reviews' }, riskDelta: 7 },
-          { label: { ar: 'لا، لم أتحدث مع أي خريج', en: 'No, haven’t contacted any alumni' }, riskDelta: 14 },
-        ],
-      },
-      {
-        id: 'edu_tuition',
-        question: {
-          ar: 'هل حسبت الزيادات السنوية للمصروفات وتكاليف المعيشة والكتب؟',
-          en: 'Have you factored in annual tuition hikes, living costs, and hidden fees?',
-        },
-        options: [
-          { label: { ar: 'نعم، ومؤمّنة بالكامل بدون ديون خانقة', en: 'Yes, fully funded without heavy debt' }, riskDelta: -8 },
-          { label: { ar: 'حسبت السنة الأولى فقط', en: 'Only budgeted for Year 1' }, riskDelta: 12 },
-          { label: { ar: 'أعتمد على قرض كبير أو عمل جزئي غير مضمون', en: 'Relying on heavy debt or unguaranteed work' }, riskDelta: 20 },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'career',
-    icon: 'Briefcase',
-    pastelClass: 'pastel-mint',
-    badgeBg: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-    iconBg: 'bg-emerald-200/70 text-emerald-800',
-    title: { ar: 'المسار المهني والوظائف', en: 'Career & Job Offers' },
-    subtitle: {
-      ar: 'قبول عرض عمل، استقالة، أو انتقال وظيفي لبلد آخر',
-      en: 'Accepting a job offer, resigning, or relocating for work',
-    },
-    sampleScenario: {
-      ar: 'حصلت على عرض عمل براتب أعلى بنسبة 30% في شركة ناشئة، لكن الراتب الأساسي منخفض ومعظم الزيادة في صورة عمولات وأسهم غير واضحة.',
-      en: 'Received a startup offer with 30% higher headline pay, but low base salary and most upside tied to vague bonuses and unvested equity.',
-    },
-    questions: [
-      {
-        id: 'car_written',
-        question: {
-          ar: 'هل كل بنود الراتب والعمولات والبدلات وفترة التجربة مكتوبة بوضوح في العقد؟',
-          en: 'Are base salary, bonuses, probation, and benefits explicitly written in the contract?',
-        },
-        options: [
-          { label: { ar: 'نعم، كل شيء موثق وبأرقام واضحة', en: 'Yes, everything is clearly documented' }, riskDelta: -12 },
-          { label: { ar: 'بعض المزايا "وعود شفهية" بعد التجربة', en: 'Some perks are verbal promises post-probation' }, riskDelta: 14 },
-          { label: { ar: 'لم أستلم مسودة العقد النهائي بعد', en: 'Haven’t received the actual contract draft' }, riskDelta: 20 },
-        ],
-      },
-      {
-        id: 'car_turnover',
-        question: {
-          ar: 'هل بحثت عن معدل دوران الموظفين وسبب شغور هذا المنصب؟',
-          en: 'Have you researched team turnover and why this role is open?',
-        },
-        options: [
-          { label: { ar: 'نعم، منصب جديد للتوسع وسمعة الإدارة ممتازة', en: 'Yes, growth role with strong leadership reviews' }, riskDelta: -8 },
-          { label: { ar: 'لا أعرف سبب رحيل الشخص السابق', en: 'Don’t know why the previous person left' }, riskDelta: 10 },
-          { label: { ar: 'توجد شكاوى متكررة عن بيئة العمل/تأخر الرواتب', en: 'Multiple warnings about culture or late pay' }, riskDelta: 22 },
-        ],
-      },
-      {
-        id: 'car_safety',
-        question: {
-          ar: 'هل لديك صندوق طوارئ يكفي 4–6 أشهر لو لم تنجح فترة التجربة؟',
-          en: 'Do you have 4–6 months of emergency savings if probation doesn’t work out?',
-        },
-        options: [
-          { label: { ar: 'نعم، لدي أمان مالي كافٍ', en: 'Yes, solid financial runway' }, riskDelta: -8 },
-          { label: { ar: 'يكفي شهراً إلى شهرين فقط', en: 'Only 1–2 months of runway' }, riskDelta: 10 },
-          { label: { ar: 'لا، أعتمد كلياً على راتب الشهر الأول', en: 'No, relying completely on the first paycheck' }, riskDelta: 16 },
         ],
       },
     ],
@@ -337,55 +229,164 @@ export const CATEGORIES = [
     ],
   },
   {
-    id: 'contracts',
-    icon: 'FileText',
-    pastelClass: 'pastel-lavender',
-    badgeBg: 'bg-indigo-100 text-indigo-800 border-indigo-200',
-    iconBg: 'bg-indigo-200/70 text-indigo-800',
-    title: { ar: 'العقود والالتزامات المالية', en: 'Contracts & Loans' },
+    id: 'career',
+    icon: 'Briefcase',
+    pastelClass: 'pastel-mint',
+    badgeBg: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+    iconBg: 'bg-emerald-200/70 text-emerald-800',
+    title: { ar: 'المسار المهني والوظائف', en: 'Career & Job Offers' },
     subtitle: {
-      ar: 'قروض بنكية، كفالات، شيكات ضمان، واتفاقيات قانونية',
-      en: 'Bank loans, personal guarantees, promissory notes, legal terms',
+      ar: 'قبول عرض عمل، استقالة، أو انتقال وظيفي لبلد آخر',
+      en: 'Accepting a job offer, resigning, or relocating for work',
     },
     sampleScenario: {
-      ar: 'أوشك على التوقيع كضامن لقرض تجاري لقريب، كما طُلب مني توقيع شيكات ضمان على بياض كإجراء روتيني.',
-      en: 'About to co-sign a commercial loan as a personal guarantor, and was asked to sign undated security checks as a "routine formality".',
+      ar: 'حصلت على عرض عمل براتب أعلى بنسبة 30% في شركة ناشئة، لكن الراتب الأساسي منخفض ومعظم الزيادة في صورة عمولات وأسهم غير واضحة.',
+      en: 'Received a startup offer with 30% higher headline pay, but low base salary and most upside tied to vague bonuses and unvested equity.',
     },
     questions: [
       {
-        id: 'con_penalties',
+        id: 'car_written',
         question: {
-          ar: 'هل قرأت كل بنود الشرط الجزائي، الفائدة المركبة، والفسخ المبكر؟',
-          en: 'Have you read every penalty, compound interest, and early termination clause?',
+          ar: 'هل كل بنود الراتب والعمولات والبدلات وفترة التجربة مكتوبة بوضوح في العقد؟',
+          en: 'Are base salary, bonuses, probation, and benefits explicitly written in the contract?',
         },
         options: [
-          { label: { ar: 'نعم، وراجعتها مع مستشار قانوني/مالي', en: 'Yes, reviewed with legal/financial counsel' }, riskDelta: -14 },
-          { label: { ar: 'قرأت الملخص والصفحة الأولى فقط', en: 'Only read the summary / first page' }, riskDelta: 14 },
-          { label: { ar: 'لا، قيل لي إنها بنود نمطية روتينية', en: 'No, was told it is just standard boilerplate' }, riskDelta: 22 },
+          { label: { ar: 'نعم، كل شيء موثق وبأرقام واضحة', en: 'Yes, everything is clearly documented' }, riskDelta: -12 },
+          { label: { ar: 'بعض المزايا "وعود شفهية" بعد التجربة', en: 'Some perks are verbal promises post-probation' }, riskDelta: 14 },
+          { label: { ar: 'لم أستلم مسودة العقد النهائي بعد', en: 'Haven’t received the actual contract draft' }, riskDelta: 20 },
         ],
       },
       {
-        id: 'con_blank',
+        id: 'car_turnover',
         question: {
-          ar: 'هل يتضمن الالتزام كفالة شخصية أو توقيع إيصالات/شيكات بدون سقف محدد؟',
-          en: 'Does it involve a personal guarantee or blank/uncapped security instruments?',
+          ar: 'هل بحثت عن معدل دوران الموظفين وسبب شغور هذا المنصب؟',
+          en: 'Have you researched team turnover and why this role is open?',
         },
         options: [
-          { label: { ar: 'لا، المسؤولية محدودة وواضحة تماماً', en: 'No, liability is strictly capped' }, riskDelta: -10 },
-          { label: { ar: 'كفالة محددة بمبلغ ومدة معينة', en: 'Capped guarantee with fixed duration' }, riskDelta: 10 },
-          { label: { ar: 'نعم، كفالة مطلقة أو شيكات/إيصالات على بياض', en: 'Yes, uncapped guarantee or blank checks' }, riskDelta: 28 },
+          { label: { ar: 'نعم، منصب جديد للتوسع وسمعة الإدارة ممتازة', en: 'Yes, growth role with strong leadership reviews' }, riskDelta: -8 },
+          { label: { ar: 'لا أعرف سبب رحيل الشخص السابق', en: 'Don’t know why the previous person left' }, riskDelta: 10 },
+          { label: { ar: 'توجد شكاوى متكررة عن بيئة العمل/تأخر الرواتب', en: 'Multiple warnings about culture or late pay' }, riskDelta: 22 },
         ],
       },
       {
-        id: 'con_stress',
+        id: 'car_safety',
         question: {
-          ar: 'هل تستطيع سداد الالتزام لو انخفض دخلك بنسبة 30% أو ارتفعت الفائدة؟',
-          en: 'Can you still service this obligation if income drops 30% or rates rise?',
+          ar: 'هل لديك صندوق طوارئ يكفي 4–6 أشهر لو لم تنجح فترة التجربة؟',
+          en: 'Do you have 4–6 months of emergency savings if probation doesn’t work out?',
         },
         options: [
-          { label: { ar: 'نعم، القسط أقل من 25% من دخلي الصافي', en: 'Yes, payments are under 25% of net income' }, riskDelta: -8 },
-          { label: { ar: 'سيكون صعباً لكنه ممكن بتقشف شديد', en: 'Tight, would require major cutbacks' }, riskDelta: 12 },
-          { label: { ar: 'لا، أي تعثر بسيط سيؤدي لأزمة قانونية', en: 'No, any dip would trigger default' }, riskDelta: 20 },
+          { label: { ar: 'نعم، لدي أمان مالي كافٍ', en: 'Yes, solid financial runway' }, riskDelta: -8 },
+          { label: { ar: 'يكفي شهراً إلى شهرين فقط', en: 'Only 1–2 months of runway' }, riskDelta: 10 },
+          { label: { ar: 'لا، أعتمد كلياً على راتب الشهر الأول', en: 'No, relying completely on the first paycheck' }, riskDelta: 16 },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'education',
+    icon: 'GraduationCap',
+    pastelClass: 'pastel-lavender',
+    badgeBg: 'bg-violet-100 text-violet-800 border-violet-200',
+    iconBg: 'bg-violet-200/70 text-violet-800',
+    title: { ar: 'التعليم والمدارس والجامعات', en: 'Education, Schools & Universities' },
+    subtitle: {
+      ar: 'اختيار تخصص جامعي، مدرسة دولية، أو الدراسة بالخارج',
+      en: 'Choosing a major, private school, degree, or study abroad',
+    },
+    sampleScenario: {
+      ar: 'أفكر في التقديم لبرنامج ماجستير دولي خاص بتكلفة مرتفعة مع وعود بفرص توظيف سريعة بعد التخرج.',
+      en: 'Considering enrolling in a high-tuition private master’s program abroad with promises of fast post-graduation placement.',
+    },
+    questions: [
+      {
+        id: 'edu_accred',
+        question: {
+          ar: 'هل تحققت من اعتماد الشهادة رسمياً لدى وزارة التعليم والنقابات المهنية؟',
+          en: 'Is the degree officially accredited and recognized by regulators/employers?',
+        },
+        options: [
+          { label: { ar: 'نعم، تحقق رسمي موثق', en: 'Yes, officially verified' }, riskDelta: -12 },
+          { label: { ar: 'اعتمدت على كلام مكتب القبول فقط', en: 'Only relied on admissions office claims' }, riskDelta: 14 },
+          { label: { ar: 'البرنامج جديد ولم يتخرج منه دفعات بعد', en: 'New program with no graduating cohorts yet' }, riskDelta: 18 },
+        ],
+      },
+      {
+        id: 'edu_alumni',
+        question: {
+          ar: 'هل تواصلت مع خريجين حقيقيين (عبر LinkedIn مثلاً) لمعرفة واقع التوظيف؟',
+          en: 'Have you spoken with independent alumni about real job outcomes?',
+        },
+        options: [
+          { label: { ar: 'نعم، تواصلت مع 3 خريجين على الأقل', en: 'Yes, spoke with 3+ independent alumni' }, riskDelta: -10 },
+          { label: { ar: 'قرأت تقييمات عامة على الإنترنت فقط', en: 'Only read general online reviews' }, riskDelta: 7 },
+          { label: { ar: 'لا، لم أتحدث مع أي خريج', en: 'No, haven’t contacted any alumni' }, riskDelta: 14 },
+        ],
+      },
+      {
+        id: 'edu_tuition',
+        question: {
+          ar: 'هل حسبت الزيادات السنوية للمصروفات وتكاليف المعيشة والكتب؟',
+          en: 'Have you factored in annual tuition hikes, living costs, and hidden fees?',
+        },
+        options: [
+          { label: { ar: 'نعم، ومؤمّنة بالكامل بدون ديون خانقة', en: 'Yes, fully funded without heavy debt' }, riskDelta: -8 },
+          { label: { ar: 'حسبت السنة الأولى فقط', en: 'Only budgeted for Year 1' }, riskDelta: 12 },
+          { label: { ar: 'أعتمد على قرض كبير أو عمل جزئي غير مضمون', en: 'Relying on heavy debt or unguaranteed work' }, riskDelta: 20 },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'medical',
+    icon: 'HeartPulse',
+    pastelClass: 'pastel-coral',
+    badgeBg: 'bg-rose-100 text-rose-800 border-rose-200',
+    iconBg: 'bg-rose-200/70 text-rose-800',
+    hasMedicalDisclaimer: true,
+    title: { ar: 'الصحة والعمليات الجراحية', en: 'Medical & Surgeries' },
+    subtitle: {
+      ar: 'عمليات اختيارية، اختيار مستشفى أو طبيب، وعلاجات طويلة',
+      en: 'Elective surgeries, choosing hospitals/doctors, long-term care',
+    },
+    sampleScenario: {
+      ar: 'نصحني طبيب بإجراء عملية جراحية اختيارية خلال أسبوعين في مركز خاص، وأشعر بالتردد حول المضاعفات والتكلفة النهائية.',
+      en: 'A doctor recommended an elective procedure within two weeks at a private clinic, and I am unsure about recovery risks and total billing.',
+    },
+    questions: [
+      {
+        id: 'med_second',
+        question: {
+          ar: 'هل حصلت على رأي طبي ثانٍ مستقل من استشاري غير مرتبط بنفس المركز؟',
+          en: 'Have you obtained an independent second medical opinion from another specialist?',
+        },
+        options: [
+          { label: { ar: 'نعم، استشاريان اتفقا على نفس الخطة', en: 'Yes, two independent specialists agreed' }, riskDelta: -15 },
+          { label: { ar: 'سألت طبيباً واحداً فقط حتى الآن', en: 'Only consulted one doctor so far' }, riskDelta: 14 },
+          { label: { ar: 'استشارة سريعة عبر الإنترنت / إعلان', en: 'Quick online consult or promotional clinic' }, riskDelta: 24 },
+        ],
+      },
+      {
+        id: 'med_cost',
+        question: {
+          ar: 'هل استلمت عرض سعر مكتوباً ومفصلاً يشمل التخدير، الرعاية، وأي مضاعفات؟',
+          en: 'Do you have an itemized written quote covering anesthesia, ICU, and follow-ups?',
+        },
+        options: [
+          { label: { ar: 'نعم، عرض مكتوب ومغطى بالتأمين/الميزانية', en: 'Yes, itemized quote & confirmed coverage' }, riskDelta: -8 },
+          { label: { ar: 'رقم تقريبي شفهي فقط', en: 'Only a verbal ballpark estimate' }, riskDelta: 14 },
+          { label: { ar: 'لا أعرف التكلفة النهائية بعد', en: 'Total cost is still unclear' }, riskDelta: 20 },
+        ],
+      },
+      {
+        id: 'med_facility',
+        question: {
+          ar: 'هل المركز/المستشفى مجهز بعناية مركزة وبنك دم لحالات الطوارئ؟',
+          en: 'Does the facility have an on-site ICU and emergency blood bank?',
+        },
+        options: [
+          { label: { ar: 'نعم، مستشفى معتمد كامل التجهيز', en: 'Yes, accredited full-service hospital' }, riskDelta: -10 },
+          { label: { ar: 'مركز جراحة يوم واحد بدون عناية مركزة', en: 'Outpatient clinic without on-site ICU' }, riskDelta: 15 },
+          { label: { ar: 'لم أسأل عن تجهيزات الطوارئ', en: 'Haven’t checked emergency readiness' }, riskDelta: 18 },
         ],
       },
     ],

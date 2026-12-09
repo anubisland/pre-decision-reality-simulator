@@ -1,6 +1,7 @@
 import { SIMULATION_TEMPLATES } from '../data/simulationTemplates';
 import { getCategoryById } from '../data/categories';
 import { JURISDICTIONS } from '../data/translations';
+import { WEST_JURISDICTION_INSIGHTS } from '../data/jurisdictionNotesWest';
 
 const AI_PROVIDER = import.meta.env.VITE_AI_PROVIDER || 'gemini';
 const GEMINI_API_KEY = import.meta.env.VITE_GEMINI_API_KEY || '';
@@ -73,6 +74,7 @@ const JURISDICTION_INSIGHTS = {
       en: 'UK Context: Verify FCA or statutory registration and check statutory cooling-off rights.',
     },
   },
+  ...WEST_JURISDICTION_INSIGHTS,
   GENERAL: {
     default: {
       ar: 'سياق دولي عام: طبّق قاعدة "كل وعد شفهي غير مكتوب يُعامل كأنه غير موجود" واحتفظ بمسودة مراجعة قانونية.',
@@ -154,7 +156,7 @@ function detectScenarioRiskModifiers(scenarioText = '') {
   return { delta, triggers };
 }
 
-function getJurisdictionNote(jurisdictionId, categoryId) {
+export function getJurisdictionNote(jurisdictionId, categoryId) {
   const j = JURISDICTION_INSIGHTS[jurisdictionId] || JURISDICTION_INSIGHTS.GENERAL;
   return j[categoryId] || j.default;
 }

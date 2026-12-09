@@ -1,0 +1,63 @@
+// Prompt bridge: prompt content, reply parsing, and the "AI never upgrades a STOP" rule.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { evaluateRealEstate } from '../src/skills/real_estate/verdict.js';
+import { toSimulation } from '../src/skills/real_estate/report.js';
+import { buildRealEstatePrompt } from '../src/skills/real_estate/prompt.js';
+import { readSecondOpinion, mergeSecondOpinion, AiReplyError } from '../src/skills/shared/aiResponse.js';
+
+const answers = {
+  subtype: 'offplan', financing: 'installments', price: 3_000_000, down_payment: 300_000,
+  installment_monthly: 14_000, installment_years: 8, annual_payment: 0, handover_payment: 0,
+  net_income_monthly: 40_000, income_stability: 'stable', monthly_expenses: 15_000, liquid_savings: 600_000,
+  seller_is_owner: 'yes', payment_to: 'company', deposit_before_docs: 'yes', permit_verified: 'told',
+};
+const evaluation = evaluateRealEstate(answers, 'EG');
+const caseId = 'RE-TEST1';
+const sim = toSimulation(evaluation, { caseId, scenario: '', jurisdictionId: 'EG', jurisdictionNote: null });
+
+const reply = (obj) => `Sure! Here it is:\n\`\`\`json\n${JSON.stringify(obj)}\n\`\`\`\nHope this helps {not json}`;
+
+test('prompt carries case id, computed numbers, verdict and red lines', () => {
+  const p = buildRealEstatePrompt({ caseId, answers, evaluation, jurisdiction: { id: 'EG', ar: 'مصر', en: 'Egypt' }, scenario: 'x', lang: 'ar' });
+  assert.match(p, /RE-TEST1/);
+  assert.match(p, /35%/);
+  assert.match(p, /توقف/);
+  assert.match(p, /عربون مطلوب قبل رؤية الأوراق/);
+});
+
+test('reply wrapped in chatter and braces inside strings parses', () => {
+  const op = readSecondOpinion(reply({ caseId, agreesWithVerdict: false, challenge: 'a {brace} inside', extraRisks: [{ title: 't', detail: 'd' }] }), caseId);
+  assert.equal(op.challenge, 'a {brace} inside');
+  assert.equal(op.extraRisks.length, 1);
+});
+
+test('distinct error codes', () => {
+  const code = (fn) => { try { fn(); } catch (e) { return e instanceof AiReplyError ? e.code : 'OTHER'; } return 'NONE'; };
+  assert.equal(code(() => readSecondOpinion('', caseId)), 'EMPTY_INPUT');
+  assert.equal(code(() => readSecondOpinion('no json here', caseId)), 'NO_JSON_FOUND');
+  assert.equal(code(() => readSecondOpinion('{"caseId": oops}', caseId)), 'INVALID_JSON');
+  assert.equal(code(() => readSecondOpinion(reply({ caseId: 'RE-OTHER', challenge: 'x' }), caseId)), 'CASE_MISMATCH');
+  assert.equal(code(() => readSecondOpinion(reply({ caseId }), caseId)), 'NOTHING_USABLE');
+});
+
+test('non-string fields are dropped, not shown as [object Object]', () => {
+  const op = readSecondOpinion(reply({ caseId, extraRisks: [{ title: { nested: 1 }, detail: 'd' }, { title: 'ok', detail: 'd' }] }), caseId);
+  assert.deepEqual(op.extraRisks.map((r) => r.title), ['ok']);
+});
+
+test('AI saying "low risk" cannot upgrade a STOP', () => {
+  const op = readSecondOpinion(reply({ caseId, agreesWithVerdict: false, challenge: 'looks fine to me', riskScore: 10 }), caseId);
+  const merged = mergeSecondOpinion(sim, op);
+  assert.equal(merged.riskScore, sim.riskScore);
+  assert.deepEqual(merged.verdict, sim.verdict);
+  assert.equal(merged.skillReport.status, 'stop');
+  assert.equal(merged.skillReport.aiOpinion.agreesWithVerdict, false);
+});
+
+test('Reviewer finding — "false" as a string or a missing field is not shown as agreement', () => {
+  for (const v of ['false', 'no', null, undefined]) {
+    const op = readSecondOpinion(reply({ caseId, agreesWithVerdict: v, challenge: 'price 40% above market' }), caseId);
+    assert.equal(op.agreesWithVerdict, null, String(v));
+  }
+});
