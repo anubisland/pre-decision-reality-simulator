@@ -268,17 +268,17 @@ export default function App() {
         {/* VIEW 1: QUICK-START DECISION HUB */}
         {view === 'hub' && (
           <>
-            <section className="pastel-slate animate-fade-up relative overflow-hidden rounded-3xl border p-6 shadow-xs sm:p-9">
+            <section className="hero-royal-blue animate-fade-up relative overflow-hidden rounded-3xl border p-6 shadow-sm sm:p-9">
               <div className="mx-auto max-w-3xl text-center">
                 <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-white/90 px-3.5 py-1 text-xs font-bold text-sky-800 shadow-2xs">
                   <ShieldCheck className="h-4 w-4 text-sky-600" />
                   <span>{t.heroBadge}</span>
                 </div>
 
-                <h1 className="text-lg font-extrabold leading-snug text-slate-900 sm:text-2xl">
+                <h1 className="text-lg font-extrabold leading-snug text-white sm:text-2xl">
                   {t.heroTitle}
                 </h1>
-                <p className="mx-auto mt-2 max-w-2xl text-xs leading-relaxed text-slate-600 sm:text-sm">
+                <p className="mx-auto mt-2 max-w-2xl text-xs leading-relaxed text-sky-100 sm:text-sm">
                   {t.heroSubtitle}
                 </p>
               </div>

@@ -143,6 +143,7 @@ export const UI_TEXT = {
     installApp: 'تثبيت التطبيق',
     installedBadge: 'مثبّت',
     langSwitch: 'English',
+    versionLabel: 'الإصدار',
     heroBadge: 'درع الحماية الذكي قبل الالتزام',
     heroTitle: 'ما القرار أو الصفقة التي توشك على الإقدام عليها؟',
     heroSubtitle:
@@ -276,6 +277,7 @@ export const UI_TEXT = {
     installApp: 'Install App',
     installedBadge: 'Installed',
     langSwitch: 'العربية',
+    versionLabel: 'Version',
     heroBadge: 'Your Pre-Commitment Reality Shield',
     heroTitle: 'What decision or deal are you about to make?',
     heroSubtitle:

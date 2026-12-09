@@ -87,6 +87,15 @@ export default function Header({
               </span>
             )}
 
+            {/* App version: package.json version + commit, so each deploy is recognisable */}
+            <span
+              dir="ltr"
+              title={`${t.versionLabel} ${__APP_VERSION__} · ${__APP_COMMIT__} · ${__APP_BUILT_AT__} UTC`}
+              className="inline-flex items-center rounded-xl border border-amber-300/40 bg-white/10 px-2.5 py-1.5 font-mono text-[11px] font-bold text-amber-100 sm:text-xs"
+            >
+              v{__APP_VERSION__} · {__APP_COMMIT__}
+            </span>
+
             {/* Instant Bilingual AR/EN Toggle */}
             <button
               type="button"

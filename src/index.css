@@ -24,6 +24,13 @@
     inset 0 -1px 0 rgba(247, 219, 136, 0.55);
 }
 
+/* Second step of the blue scale: one shade lighter than the navy header,
+   still a full blue. Footer (light blue) is the last step. */
+.hero-royal-blue {
+  background: linear-gradient(135deg, #1a4b8c 0%, #2160ad 55%, #2a72c4 100%);
+  border-color: #3d82cf;
+}
+
 /* Soft pastel design tokens & utility helpers */
 .pastel-slate {
   background: linear-gradient(145deg, #f1f6fb 0%, #e7f0f9 100%);
