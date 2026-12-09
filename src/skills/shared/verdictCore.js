@@ -12,14 +12,16 @@ export const STATUS = {
 
 const FLAG_WEIGHT = { financial: 12, legal: 10, property: 6, behaviour: 4 };
 
-export const isEmpty = (v) => v === undefined || v === null || v === '';
+// Blank or whitespace-only counts as empty (Number(' ') would otherwise read as 0).
+export const isEmpty = (v) => v === undefined || v === null || String(v).trim() === '';
 
 /** A number answer that cannot be right: negative, not a number, zero where it must be
- *  positive, or above another answer it must not exceed (`notAbove`). Counts as missing. */
+ *  positive, above a fixed `max`, or above another answer it must not exceed (`notAbove`).
+ *  Counts as missing. */
 function isInvalidNumber(q, answers) {
   if (q.type !== 'number' || isEmpty(answers[q.id])) return false;
   const v = Number(answers[q.id]);
-  if (Number.isNaN(v) || v < 0 || (q.positive && v === 0)) return true;
+  if (Number.isNaN(v) || v < 0 || (q.positive && v === 0) || (q.max !== undefined && v > q.max)) return true;
   const limit = q.notAbove ? Number(answers[q.notAbove]) : NaN;
   return limit > 0 && v > limit;
 }
