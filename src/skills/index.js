@@ -19,6 +19,9 @@ import { toSimulation as businessSimulation, buildBusinessPrompt } from './busin
 import * as careerQ from './career/questions.js';
 import { evaluateCareer } from './career/verdict.js';
 import { toSimulation as careerSimulation, buildCareerPrompt } from './career/report.js';
+import * as educationQ from './education/questions.js';
+import { evaluateEducation } from './education/verdict.js';
+import { toSimulation as educationSimulation, buildEducationPrompt } from './education/report.js';
 import { readSecondOpinion, mergeSecondOpinion } from './shared/aiResponse.js';
 
 const SKILLS = {
@@ -66,6 +69,15 @@ const SKILLS = {
     evaluate: evaluateCareer,
     toSimulation: careerSimulation,
     buildPrompt: buildCareerPrompt,
+  },
+  education: {
+    casePrefix: 'ED',
+    title: { ar: 'فحص القرار التعليمي', en: 'Education decision check' },
+    groups: educationQ.GROUPS,
+    visibleQuestions: educationQ.visibleQuestions,
+    evaluate: evaluateEducation,
+    toSimulation: educationSimulation,
+    buildPrompt: buildEducationPrompt,
   },
 };
 
