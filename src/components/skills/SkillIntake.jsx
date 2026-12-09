@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { ArrowLeft, ArrowRight, CheckCircle2, Scale } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Scale, ShieldAlert } from 'lucide-react';
 import { getCategoryById } from '../../data/categories';
 import { JURISDICTIONS, UI_TEXT } from '../../data/translations';
 import { getSkill } from '../../skills';
@@ -83,6 +83,16 @@ export default function SkillIntake({ lang, categoryId, jurisdictionId, scenario
         )}
       </div>
 
+      {category.hasMedicalDisclaimer && (
+        <div className="mb-6 flex items-start gap-3 rounded-2xl border border-rose-200 bg-rose-50/90 p-4 text-xs text-rose-900">
+          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" />
+          <div>
+            <p className="font-bold">{t.medicalDisclaimerTitle}</p>
+            <p className="mt-0.5 leading-relaxed text-rose-800">{t.medicalDisclaimerBody}</p>
+          </div>
+        </div>
+      )}
+
       <div className="space-y-6">
         {Object.entries(skill.groups).map(([groupId, groupTitle]) => {
           const qs = visible.filter((q) => q.group === groupId);
@@ -96,7 +106,15 @@ export default function SkillIntake({ lang, categoryId, jurisdictionId, scenario
                     {q.question[lang]} {q.blocking && <span className="text-rose-600">{s.required}</span>}
                   </p>
                   {q.type === 'choice' ? (
-                    <ChoiceInput q={q} value={answers[q.id]} lang={lang} onChange={(v) => setAnswer(q.id, v)} />
+                    <>
+                      <ChoiceInput q={q} value={answers[q.id]} lang={lang} onChange={(v) => setAnswer(q.id, v)} />
+                      {/* An option may carry an urgent alert (e.g. go to emergency now), shown immediately */}
+                      {q.options.find((o) => o.value === answers[q.id])?.alert && (
+                        <div role="alert" className="mt-3 rounded-2xl border-2 border-rose-400 bg-rose-50 p-4 text-sm font-bold leading-relaxed text-rose-900">
+                          {q.options.find((o) => o.value === answers[q.id]).alert[lang]}
+                        </div>
+                      )}
+                    </>
                   ) : (
                     <NumberInput value={answers[q.id]} placeholder={s.numberPlaceholder} onChange={(v) => setAnswer(q.id, v)} />
                   )}
