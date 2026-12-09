@@ -10,6 +10,9 @@ import { buildRealEstatePrompt } from './real_estate/prompt.js';
 import * as contractsQ from './contracts/questions.js';
 import { evaluateContracts } from './contracts/verdict.js';
 import { toSimulation as contractsSimulation, buildContractsPrompt } from './contracts/report.js';
+import * as vehiclesQ from './vehicles/questions.js';
+import { evaluateVehicles } from './vehicles/verdict.js';
+import { toSimulation as vehiclesSimulation, buildVehiclesPrompt } from './vehicles/report.js';
 import { readSecondOpinion, mergeSecondOpinion } from './shared/aiResponse.js';
 
 const SKILLS = {
@@ -30,6 +33,15 @@ const SKILLS = {
     evaluate: evaluateContracts,
     toSimulation: contractsSimulation,
     buildPrompt: buildContractsPrompt,
+  },
+  vehicles: {
+    casePrefix: 'VE',
+    title: { ar: 'فحص قرار المركبة', en: 'Vehicle decision check' },
+    groups: vehiclesQ.GROUPS,
+    visibleQuestions: vehiclesQ.visibleQuestions,
+    evaluate: evaluateVehicles,
+    toSimulation: vehiclesSimulation,
+    buildPrompt: buildVehiclesPrompt,
   },
 };
 
