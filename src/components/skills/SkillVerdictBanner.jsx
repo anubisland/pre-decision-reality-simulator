@@ -11,7 +11,7 @@ export default function SkillVerdictBanner({ lang, report, onAskSecondOpinion })
     <section className="space-y-3">
       <div className={`flex flex-col gap-3 rounded-3xl border-2 p-5 sm:flex-row sm:items-center sm:justify-between ${STATUS_STYLE[report.status]}`}>
         <div>
-          <p className="text-2xl font-extrabold sm:text-3xl">{s.status[report.status]}</p>
+          <p className="text-2xl font-extrabold sm:text-3xl">{report.statusLabel?.[lang] ?? s.status[report.status]}</p>
           <p className="mt-1 text-xs font-semibold opacity-80">#{report.caseId}</p>
         </div>
         {!ai && onAskSecondOpinion && (

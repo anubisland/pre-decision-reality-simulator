@@ -22,6 +22,9 @@ import { toSimulation as careerSimulation, buildCareerPrompt } from './career/re
 import * as educationQ from './education/questions.js';
 import { evaluateEducation } from './education/verdict.js';
 import { toSimulation as educationSimulation, buildEducationPrompt } from './education/report.js';
+import * as lifeMovesQ from './life_moves/questions.js';
+import { evaluateLifeMoves } from './life_moves/verdict.js';
+import { toSimulation as lifeMovesSimulation, buildLifeMovesPrompt } from './life_moves/report.js';
 import { readSecondOpinion, mergeSecondOpinion } from './shared/aiResponse.js';
 
 const SKILLS = {
@@ -78,6 +81,15 @@ const SKILLS = {
     evaluate: evaluateEducation,
     toSimulation: educationSimulation,
     buildPrompt: buildEducationPrompt,
+  },
+  life_moves: {
+    casePrefix: 'LM',
+    title: { ar: 'فحص الاستعداد للقرار الحياتي', en: 'Life decision readiness check' },
+    groups: lifeMovesQ.GROUPS,
+    visibleQuestions: lifeMovesQ.visibleQuestions,
+    evaluate: evaluateLifeMoves,
+    toSimulation: lifeMovesSimulation,
+    buildPrompt: buildLifeMovesPrompt,
   },
 };
 
