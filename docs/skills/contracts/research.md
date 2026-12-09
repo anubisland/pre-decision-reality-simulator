@@ -98,8 +98,9 @@ Flat: `interest = P × r_flat × years`; `payment = (P + interest) / n`.
 Effective monthly rate `i` solves the annuity equation `payment = P·i / (1 − (1+i)^−n)` (Newton/bisection);
 `APR = 12·i` (nominal), `EAR = (1+i)^12 − 1`. Include upfront fees by using `P_net = P − fees` as the
 present value (true cost of what you actually receive).
-Rule of thumb for display: APR ≈ `2n/(n+1) × flat` (e.g. 12% flat over 60 months → ≈21.6% APR,
-≈ exact 21.5%). Flat rates being quoted for personal and car loans in Egypt/Gulf is a well-known practice;
+Rule of thumb: APR ≈ `2n/(n+1) × flat` overestimates for long terms. **Corrected 2026-12-09:** 12% flat
+over 60 months is exactly 20.31% nominal APR (22.3% effective annual), verified with an independent
+Newton solver; the earlier "≈21.5%" figure was wrong. The app uses the exact annuity solver. Flat rates being quoted for personal and car loans in Egypt/Gulf is a well-known practice;
 EU and UK law require the APR/APRC to be disclosed (CCD 2023/2225 [V]
 https://eur-lex.europa.eu/eli/dir/2023/2225/oj ; UK CONC 3.5 representative APR [U]
 https://www.handbook.fca.org.uk/handbook/CONC/). US TILA requires APR disclosure (Reg Z §1026.18 [U]

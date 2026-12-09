@@ -76,7 +76,7 @@ export default function SkillIntake({ lang, categoryId, jurisdictionId, scenario
             {jurisdiction.flag} {jurisdiction[lang]}
           </span>
         </div>
-        <h2 className="mb-1.5 text-xl font-extrabold text-slate-900 sm:text-2xl">{s.intakeTitle}</h2>
+        <h2 className="mb-1.5 text-xl font-extrabold text-slate-900 sm:text-2xl">{skill.title[lang]}</h2>
         <p className="text-sm text-slate-700">{s.intakeSub}</p>
         {scenario && (
           <div className="mt-4 rounded-2xl border border-slate-900/10 bg-white/80 p-3.5 text-sm text-slate-800">“{scenario}”</div>

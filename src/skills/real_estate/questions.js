@@ -50,7 +50,7 @@ export const QUESTIONS = [
 
   // ── Money ──
   q('price', 'money', 'number', 'السعر الإجمالي للعقار', 'Total price', { blocking: true, positive: true, when: (a) => isBuy(a) }),
-  q('down_payment', 'money', 'number', 'المقدم', 'Down payment', { blocking: true, when: financed }),
+  q('down_payment', 'money', 'number', 'المقدم', 'Down payment', { blocking: true, notAbove: 'price', when: financed }),
   q('installment_monthly', 'money', 'number', 'القسط الشهري', 'Monthly installment', {
     blocking: true, when: (a) => isBuy(a) && a.financing === 'installments',
   }),

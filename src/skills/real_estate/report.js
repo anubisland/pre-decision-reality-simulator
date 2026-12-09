@@ -1,34 +1,11 @@
-// Turns a real-estate evaluation into the simulation object the dashboard,
-// archive and compare views already understand, plus a `skillReport` block.
+// Real-estate report content: metric lines, interrogation questions and condition
+// titles. The simulation object itself is built by shared/simulation.js.
 
-import { STATUS } from './verdict.js';
+import { bi, buildSimulation } from '../shared/simulation.js';
 
-const bi = (ar, en) => ({ ar, en });
 const pct = (x) => `${Math.round(x * 100)}%`;
 const months = (x) => x.toFixed(1);
 
-const VERDICTS = {
-  [STATUS.STOP]: bi(
-    'توقف: يوجد خط أحمر لا تعوّضه أي ميزة أخرى. لا تدفع ولا توقّع حتى يُحل كل بند بالأسفل.',
-    'STOP: a red line is triggered that no other strength can offset. Do not pay or sign until each item below is resolved.'
-  ),
-  [STATUS.STOP_FOR_NOW]: bi(
-    'توقف مؤقتاً: لا يوجد خط أحمر، لكن الإشارات التحذيرية كثيرة. عالج الشروط أولاً ثم أعد التقييم.',
-    'STOP FOR NOW: no red line, but too many warning signs. Clear the conditions first, then re-run the check.'
-  ),
-  [STATUS.INCOMPLETE]: bi(
-    'لا يمكن الحكم بعد: معلومات أساسية ناقصة. "لا أعرف" في الأوراق القانونية تُعتبر معلومة ناقصة وليست إجابة مطمئنة.',
-    'CANNOT JUDGE YET: key information is missing. "I don\'t know" on legal papers counts as missing, not as reassuring.'
-  ),
-  [STATUS.GO_WITH_CONDITIONS]: bi(
-    'امضِ بشروط: الصفقة ممكنة، بشرط إتمام كل شرط بالأسفل قبل التوقيع.',
-    'GO WITH CONDITIONS: the deal can work, provided every condition below is met before signing.'
-  ),
-  [STATUS.GO]: bi(
-    'امضِ: الأرقام والأوراق سليمة حسب ما أدخلته. راجع العقد النهائي مع محاميك قبل التوقيع.',
-    'GO: the numbers and papers look sound based on your inputs. Have your lawyer check the final contract before signing.'
-  ),
-};
 
 const CATEGORY_TITLE = {
   financial: bi('شرط مالي', 'Financial condition'),
@@ -71,47 +48,13 @@ export function metricLines(m) {
   return lines;
 }
 
-export function toSimulation(evaluation, { caseId, scenario, jurisdictionId, jurisdictionNote }) {
-  const { status, riskScore, redLines, yellowFlags, missing, metrics } = evaluation;
+const SKILL = {
+  categoryId: 'real_estate',
+  idPrefix: 're',
+  categoryTitles: CATEGORY_TITLE,
+  interrogation: INTERROGATION,
+  metricLines,
+  finalStep: bi('راجع العقد النهائي مع محامٍ مستقل قبل التوقيع.', 'Have an independent lawyer check the final contract before signing.'),
+};
 
-  const blackHoles = [
-    ...redLines.map((r) => ({ title: r.title, detail: r.detail ? r.detail(metrics) : r.unlock, impact: bi('خط أحمر: توقف', 'Red line: stop') })),
-    ...missing.map((q) => ({ title: q.question, detail: bi('معلومة أساسية ناقصة؛ احصل عليها قبل القرار.', 'Key information missing; get it before deciding.'), impact: bi('ناقص', 'Missing') })),
-    ...yellowFlags.map((f) => ({ title: CATEGORY_TITLE[f.category], detail: f.condition, impact: bi('امضِ بشرط', 'Condition') })),
-  ];
-
-  // What to do next: unlock steps for red lines, otherwise the conditions to meet.
-  const alternatives = redLines.length
-    ? redLines.map((r) => ({ title: r.title, detail: r.unlock }))
-    : yellowFlags.map((f) => ({ title: CATEGORY_TITLE[f.category], detail: f.condition }));
-  if (!alternatives.length) {
-    alternatives.push({ title: bi('الخطوة الأخيرة', 'Final step'), detail: bi('راجع العقد النهائي مع محامٍ مستقل قبل التوقيع.', 'Have an independent lawyer check the final contract before signing.') });
-  }
-
-  return {
-    id: `sim_re_${caseId}`,
-    createdAt: new Date().toISOString(),
-    engineMode: 'skill',
-    categoryId: 'real_estate',
-    jurisdictionId,
-    scenario: scenario || '',
-    riskScore,
-    initialRiskScore: riskScore,
-    verdict: VERDICTS[status],
-    jurisdictionNote,
-    detectedTriggers: metricLines(metrics),
-    blackHoles: blackHoles.length ? blackHoles : [{ title: bi('لا توجد مخاطر مكتشفة من إجاباتك', 'No risks detected from your answers'), detail: VERDICTS[STATUS.GO], impact: null }],
-    interrogation: INTERROGATION.map(({ q, g, r }) => ({ question: q, greenFlag: g, redFlag: r })),
-    alternatives,
-    copilotAnalysis: null,
-    skillReport: {
-      caseId,
-      status,
-      redLineIds: redLines.map((r) => r.id),
-      yellowFlagIds: yellowFlags.map((f) => f.id),
-      missingIds: missing.map((q) => q.id),
-      metricLines: metricLines(metrics),
-      aiOpinion: null,
-    },
-  };
-}
+export const toSimulation = (evaluation, ctx) => buildSimulation(evaluation, SKILL, ctx);

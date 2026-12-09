@@ -1,33 +1,49 @@
 // Registry of decision skills, one per card. A card with a skill uses the
 // structured intake + rule-based verdict; other cards keep the classic scanner.
-// To add a card: create src/skills/<card_id>/ with the same five pieces.
+// To add a card: create src/skills/<card_id>/ with questions, calculators, rules,
+// verdict and report, then add one entry below.
 
-import { visibleQuestions, GROUPS } from './real_estate/questions.js';
+import * as realEstateQ from './real_estate/questions.js';
 import { evaluateRealEstate } from './real_estate/verdict.js';
-import { toSimulation } from './real_estate/report.js';
+import { toSimulation as realEstateSimulation } from './real_estate/report.js';
 import { buildRealEstatePrompt } from './real_estate/prompt.js';
+import * as contractsQ from './contracts/questions.js';
+import { evaluateContracts } from './contracts/verdict.js';
+import { toSimulation as contractsSimulation, buildContractsPrompt } from './contracts/report.js';
 import { readSecondOpinion, mergeSecondOpinion } from './shared/aiResponse.js';
 
 const SKILLS = {
   real_estate: {
-    groups: GROUPS,
-    visibleQuestions,
+    casePrefix: 'RE',
+    title: { ar: 'فحص القرار العقاري', en: 'Property decision check' },
+    groups: realEstateQ.GROUPS,
+    visibleQuestions: realEstateQ.visibleQuestions,
     evaluate: evaluateRealEstate,
-    toSimulation,
+    toSimulation: realEstateSimulation,
     buildPrompt: buildRealEstatePrompt,
+  },
+  contracts: {
+    casePrefix: 'CT',
+    title: { ar: 'فحص الالتزام المالي', en: 'Financial commitment check' },
+    groups: contractsQ.GROUPS,
+    visibleQuestions: contractsQ.visibleQuestions,
+    evaluate: evaluateContracts,
+    toSimulation: contractsSimulation,
+    buildPrompt: buildContractsPrompt,
   },
 };
 
 export const hasSkill = (categoryId) => Boolean(SKILLS[categoryId]);
 export const getSkill = (categoryId) => SKILLS[categoryId];
 
-const newCaseId = () => `RE-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+const newCaseId = (prefix) => `${prefix}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
 
 /** Runs the skill and returns a dashboard-ready simulation; answers are kept for the bridge. */
 export function runSkill(categoryId, answers, { scenario, jurisdictionId, jurisdictionNote }) {
   const skill = SKILLS[categoryId];
   const evaluation = skill.evaluate(answers, jurisdictionId);
-  const sim = skill.toSimulation(evaluation, { caseId: newCaseId(), scenario, jurisdictionId, jurisdictionNote });
+  const caseId = newCaseId(skill.casePrefix);
+  const sim = skill.toSimulation(evaluation, { caseId, scenario, jurisdictionId, jurisdictionNote });
   return { ...sim, skillReport: { ...sim.skillReport, answers } };
 }
 
