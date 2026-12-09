@@ -20,6 +20,8 @@ import { getCategoryById } from '../data/categories';
 import { JURISDICTIONS, UI_TEXT } from '../data/translations';
 import NegotiationCopilot from './NegotiationCopilot';
 import ShareableRiskCard from './ShareableRiskCard';
+import SkillVerdictBanner from './skills/SkillVerdictBanner';
+import { SKILL_TEXT } from '../skills/uiText';
 
 function getRiskMeta(score, t) {
   if (score < 38) {
@@ -121,7 +123,11 @@ export default function RealityDashboard({
           </span>
           <span className="inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-1 text-[11px] font-semibold text-sky-800">
             <Sparkles className="h-3 w-3" />
-            {simulation.engineMode === 'live'
+            {simulation.engineMode === 'skill'
+              ? SKILL_TEXT[lang].engineSkill
+              : simulation.engineMode === 'skill_ai'
+              ? SKILL_TEXT[lang].engineSkillAi
+              : simulation.engineMode === 'live'
               ? t.engineModeLive
               : simulation.engineMode === 'external_ai'
               ? t.engineModeExternal
@@ -227,6 +233,14 @@ export default function RealityDashboard({
       {/* TAB 1: REALITY DASHBOARD (4 Distinct Pastel Cards) */}
       {activeTab === 'dashboard' && (
         <div className="space-y-6">
+          {simulation.skillReport && (
+            <SkillVerdictBanner
+              lang={lang}
+              report={simulation.skillReport}
+              onAskSecondOpinion={onOpenPromptBridge}
+            />
+          )}
+
           {/* CARD 1: Soft Slate/Blue — Risk Score & Reality Meter */}
           <section className="pastel-slate rounded-3xl border p-6 shadow-xs sm:p-7">
             <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-12">

@@ -154,7 +154,7 @@ function detectScenarioRiskModifiers(scenarioText = '') {
   return { delta, triggers };
 }
 
-function getJurisdictionNote(jurisdictionId, categoryId) {
+export function getJurisdictionNote(jurisdictionId, categoryId) {
   const j = JURISDICTION_INSIGHTS[jurisdictionId] || JURISDICTION_INSIGHTS.GENERAL;
   return j[categoryId] || j.default;
 }
