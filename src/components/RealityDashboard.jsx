@@ -252,7 +252,8 @@ export default function RealityDashboard({
                 <span
                   className={`mt-3 rounded-full border px-3.5 py-1 text-xs font-bold ${riskMeta.badge}`}
                 >
-                  {riskMeta.label}
+                  {/* Readiness-worded skills (personal and medical decisions) replace the go/stop meter label */}
+                  {simulation.skillReport?.statusLabel?.[lang] ?? riskMeta.label}
                 </span>
               </div>
 

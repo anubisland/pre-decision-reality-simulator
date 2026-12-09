@@ -25,6 +25,9 @@ import { toSimulation as educationSimulation, buildEducationPrompt } from './edu
 import * as lifeMovesQ from './life_moves/questions.js';
 import { evaluateLifeMoves } from './life_moves/verdict.js';
 import { toSimulation as lifeMovesSimulation, buildLifeMovesPrompt } from './life_moves/report.js';
+import * as medicalQ from './medical/questions.js';
+import { evaluateMedical } from './medical/verdict.js';
+import { toSimulation as medicalSimulation, buildMedicalPrompt } from './medical/report.js';
 import { readSecondOpinion, mergeSecondOpinion } from './shared/aiResponse.js';
 
 const SKILLS = {
@@ -90,6 +93,15 @@ const SKILLS = {
     evaluate: evaluateLifeMoves,
     toSimulation: lifeMovesSimulation,
     buildPrompt: buildLifeMovesPrompt,
+  },
+  medical: {
+    casePrefix: 'MD',
+    title: { ar: 'فحص الاستعداد للقرار الصحي', en: 'Health decision readiness check' },
+    groups: medicalQ.GROUPS,
+    visibleQuestions: medicalQ.visibleQuestions,
+    evaluate: evaluateMedical,
+    toSimulation: medicalSimulation,
+    buildPrompt: buildMedicalPrompt,
   },
 };
 
