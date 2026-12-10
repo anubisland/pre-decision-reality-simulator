@@ -69,13 +69,7 @@ To connect a live LLM (Gemini or Claude via proxy):
    ```bash
    cp .env.example .env
    ```
-2. Add either:
-   - **Direct Gemini API key** (for local testing):
-     ```env
-     VITE_AI_PROVIDER=gemini
-     VITE_GEMINI_API_KEY=your_gemini_api_key_here
-     ```
-   - **Recommended for production (GitHub Pages):** Point `VITE_AI_PROXY_URL` to your secure backend/Cloudflare Worker proxy so API keys are never exposed in client-side bundles:
+2. Point `VITE_AI_PROXY_URL` to your secure backend/Cloudflare Worker proxy, which holds the API key server-side. **Never put an API key in a `VITE_` variable**: Vite bundles every `VITE_` value into the public JavaScript.
      ```env
      VITE_AI_PROVIDER=claude
      VITE_AI_PROXY_URL=https://your-proxy.example.com/api/simulate

@@ -4,11 +4,11 @@ import { JURISDICTIONS } from '../data/translations';
 import { WEST_JURISDICTION_INSIGHTS } from '../data/jurisdictionNotesWest';
 
 const AI_PROVIDER = import.meta.env.VITE_AI_PROVIDER || 'gemini';
-const GEMINI_API_KEY = import.meta.env.VITE_GEMINI_API_KEY || '';
 const AI_PROXY_URL = import.meta.env.VITE_AI_PROXY_URL || '';
 
 export function isLiveAiConfigured() {
-  return Boolean(AI_PROXY_URL || GEMINI_API_KEY);
+  // Only a server-side proxy: any VITE_ variable is bundled into the public page, so no key may live here.
+  return Boolean(AI_PROXY_URL);
 }
 
 const JURISDICTION_INSIGHTS = {
@@ -162,8 +162,8 @@ export function getJurisdictionNote(jurisdictionId, categoryId) {
 }
 
 /**
- * Optional live LLM integration via Gemini REST API or custom secure proxy.
- * Falls back transparently to the built-in bilingual simulation engine if no key/proxy is set or on network error.
+ * Optional live LLM integration through a server-side proxy only (keys stay on the server).
+ * Falls back transparently to the built-in bilingual simulation engine if no proxy is set or on network error.
  */
 async function callLiveAiSimulation({ scenario, categoryId, jurisdictionId, scannerAnswers, lang }) {
   const category = getCategoryById(categoryId);
@@ -195,31 +195,12 @@ Language: ${lang === 'ar' ? 'Arabic (Natural Modern Standard Arabic)' : 'English
     return typeof data.result === 'string' ? JSON.parse(data.result) : data.result || data;
   }
 
-  if (GEMINI_API_KEY) {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(
-      GEMINI_API_KEY
-    )}`;
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { responseMimeType: 'application/json', temperature: 0.4 },
-      }),
-    });
-    if (!res.ok) throw new Error('Gemini API request failed');
-    const payload = await res.json();
-    const raw = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!raw) throw new Error('Empty Gemini response');
-    return JSON.parse(raw);
-  }
-
   return null;
 }
 
 /**
  * Primary simulation entry point.
- * Produces bilingual-ready structured simulation output (works offline out-of-the-box and upgrades automatically when API key/proxy is configured).
+ * Produces bilingual-ready structured simulation output (works offline out-of-the-box and upgrades automatically when a server-side proxy is configured).
  */
 export async function runRealitySimulation({
   scenario,
