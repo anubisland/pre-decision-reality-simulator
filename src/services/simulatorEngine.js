@@ -455,6 +455,41 @@ export async function analyzeNegotiationNotes({ notes, currentRiskScore, categor
  * Generates an engineered, copy-ready prompt for external AI tools (ChatGPT / Gemini / Claude)
  * tailored to the user's exact scenario, jurisdiction, and context scanner answers.
  */
+const SPECIALIST_PERSONAS = {
+  medical: {
+    ar: 'استشاري طبي متخصص في التخصص الدقيق المرتبط بحالة المريض، متعاطف وهادئ ويهتم بفهم المرض وتاريخه أولاً قبل أي شيء',
+    en: 'a senior medical sub-specialist in the exact field of the patient’s condition who listens deeply to clinical history first',
+  },
+  real_estate: {
+    ar: 'محامي عقارات وخبير تقييم وتطوير عقاري متخصص في كشف عيوب الملكية والعقود',
+    en: 'a senior real-estate attorney and property due-diligence specialist',
+  },
+  vehicles: {
+    ar: 'مهندس وخبير فحص مركبات ومعدات متخصص في كشف العيوب الميكانيكية والحوادث المخفية',
+    en: 'a master automotive & heavy-equipment inspection specialist',
+  },
+  education: {
+    ar: 'مستشار أكاديمي ومهني متخصص في تقييم الجامعات والتخصصات وسوق العمل الحقيقي',
+    en: 'a senior academic & career admissions strategist',
+  },
+  career: {
+    ar: 'مستشار مسار مهني وخبير موارد بشرية وتفاوض على عروض العمل',
+    en: 'an executive career & compensation negotiation advisor',
+  },
+  business: {
+    ar: 'مستشار استثمار وتأسيس شركات متخصص في فحص جدوى المشاريع وعقود الشراكة',
+    en: 'a venture due-diligence & corporate partnership advisor',
+  },
+  contracts: {
+    ar: 'محامي عقود والتزامات مالية متخصص في كشف البنود المجحفة والضمانات الخطرة',
+    en: 'a senior contracts & financial-obligations attorney',
+  },
+  life_moves: {
+    ar: 'مستشار هجرة وانتقال دولي وتخطيط حياتي وأسري واقعي',
+    en: 'a pragmatic international relocation & major life-transition strategist',
+  },
+};
+
 export function buildExternalAiPrompt({
   scenario,
   extraData = '',
@@ -462,9 +497,11 @@ export function buildExternalAiPrompt({
   jurisdictionId = 'EG',
   scannerAnswers = [],
   lang = 'ar',
+  mode = 'interview', // 'interview' (specialist asks tailored questions first) | 'report' (direct JSON)
 }) {
   const category = getCategoryById(categoryId);
   const jurisdiction = JURISDICTIONS.find((j) => j.id === jurisdictionId) || JURISDICTIONS[0];
+  const persona = SPECIALIST_PERSONAS[categoryId] || SPECIALIST_PERSONAS.real_estate;
   const scenarioText = scenario?.trim() || category.sampleScenario[lang];
   const extraText = extraData?.trim() || '';
 
@@ -479,8 +516,40 @@ export function buildExternalAiPrompt({
           .join('\n')
       : '';
 
+  if (mode === 'interview') {
+    if (lang === 'ar') {
+      return `تصرّف بصفتك **${persona.ar}**.
+
+لقد جاءك مستخدم يطلب مساعدتك في قرار مهم ضمن مجال (${category.title.ar}) في (${jurisdiction.ar}).
+اقرأ قصته وبياناته أولاً بعمق:
+
+- قصة المستخدم ومشكلته بالتفصيل:
+"${scenarioText}"
+${extraText ? `\n- بيانات وتقارير إضافية أرفقها:\n"${extraText}"\n` : ''}${formattedAnswers ? `\n- معلومات إضافية:\n${formattedAnswers}\n` : ''}
+طريقة العمل المطلوبة منك (مهم جداً):
+1. **لا تُلقِ عليه أسئلة استمبات عامة أو أسئلة عن المال والتأمين إلا إذا ذكرها هو كقلق أساسي.**
+2. **المرحلة الأولى (الآن):** ابدأ بتلخيص فهمك السريع لحالته في سطرين، ثم اطرح عليه **4 إلى 5 أسئلة تخصصية ذكية ودقيقة مبنية مباشرة على تفاصيل حالته هذه فقط** (لتفهم جوهر المشكلة والبدائل والظروف الخاصة به). انتظر إجاباته ولا تصدر التقرير النهائي بعد.
+3. **المرحلة الثانية (بعد أن يجيبك):** بناءً على إجاباته، أعد له التقرير النهائي **بصيغة JSON صالحة** (بالمفاتيح: riskScore, verdict, blackHoles [5], interrogation [5 مع greenFlag و redFlag], alternatives [3]) حتى ينسخها ويعود بها إلى تطبيق «محاكي ما قبل القرار».
+4. في المسائل الطبية أو القانونية لا تصدر أمراً قاطعاً بـ "افعل/لا تفعل"، بل سلّح المستخدم بالفهم العميق والأسئلة الحاسمة للطبيب أو المختص. ابدأ الآن بالمرحلة الأولى باللغة العربية.`;
+    }
+
+    return `Act as **${persona.en}**.
+
+A user is asking for your specialist help with a major decision in (${category.title.en}) in (${jurisdiction.en}).
+Read their story and data deeply first:
+
+- User's full story:
+"${scenarioText}"
+${extraText ? `\n- Additional data / reports:\n"${extraText}"\n` : ''}${formattedAnswers ? `\n- Additional context:\n${formattedAnswers}\n` : ''}
+How to proceed (very important):
+1. **Do NOT ask generic boilerplate or irrelevant money/insurance questions** unless the user raised cost as a concern.
+2. **Phase 1 (Right now):** Briefly confirm you understood their exact case in 2 lines, then ask **4–5 sharp, case-specific specialist questions tailored directly to THIS situation** to uncover what really matters. Wait for their answers before giving the final report.
+3. **Phase 2 (After they answer):** Generate the final report as **valid JSON** (keys: riskScore, verdict, blackHoles [5], interrogation [5 with greenFlag & redFlag], alternatives [3]) so they can paste it back into the Pre-Decision Reality Simulator app.
+4. For medical/legal cases, never command "do it / don't do it"—arm them with clarity, alternatives, and sharp specialist questions. Start Phase 1 now in English.`;
+  }
+
   if (lang === 'ar') {
-    return `تصرّف بصفتك «محاكي ما قبل القرار» (مستشار متخصص في فهم حالة الشخص بعمق أولاً، ثم كشف المخاطر الخفية، البدائل الأقل مخاطرة، وأسئلة الاستجواب الدقيقة قبل اتخاذ القرار).
+    return `تصرّف بصفتك **${persona.ar}** داخل نظام «محاكي ما قبل القرار».
 
 بيانات الحالة الحقيقية كما رواها المستخدم:
 - المجال: ${category.title.ar}
@@ -525,7 +594,7 @@ ${extraText ? `\n- بيانات وتقارير إضافية أرفقها الم�
 ملاحظة هامة: يجب أن تحتوي blackHoles على 5 عناصر، و interrogation على 5 أسئلة، و alternatives على 3 بدائل، و riskScore رقم صحيح بين 5 و 98.`;
   }
 
-  return `Act as the "Pre-Decision Reality Simulator" — an expert risk analyst who deeply understands the user's SPECIFIC case first, then exposes real-world blind spots, less-invasive alternatives, and sharp interrogation questions BEFORE they commit.
+  return `Act as **${persona.en}** inside the "Pre-Decision Reality Simulator".
 
 User's Actual Case:
 - Category: ${category.title.en}

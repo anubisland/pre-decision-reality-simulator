@@ -40,7 +40,7 @@ export const QUESTIONS = [
   }),
 
   // ── Current job ──
-  q('cur_base', 'current', 'number', 'راتبك الأساسي الشهري الحالي', 'Your current monthly base salary', { blocking: true, positive: true, when: employed }),
+  q('cur_base', 'current', 'number', 'راتبك الأساسي الشهري الحالي (اكتب 0 إن كنت بلا عمل حالياً)', 'Your current monthly base salary (0 if currently unemployed)', { blocking: true, when: employed }),
   q('cur_allowances', 'current', 'number', 'بدلاتك الشهرية الحالية (سكن، مواصلات) — 0 إن لم توجد', 'Current monthly allowances (housing, transport), 0 if none', { when: employed }),
   q('cur_bonus_annual', 'current', 'number', 'مكافأتك السنوية الحالية — 0 إن لم توجد', 'Current yearly bonus, 0 if none', { when: hasOffer }),
   q('years_service', 'current', 'number', 'سنوات خدمتك في عملك الحالي', 'Years of service in your current job', {
@@ -95,7 +95,7 @@ export const QUESTIONS = [
     blocking: true, when: is('abroad'), options: NO_YES,
   }),
   q('salary_delays', 'legal', 'choice', 'هل لصاحب العمل سجل في تأخير الرواتب؟', 'Does the employer have a history of late salaries?', {
-    blocking: true, when: hasOffer, options: [...NO_YES, opt('unknown', 'لا أعرف', "I don't know")],
+    when: hasOffer, options: [...NO_YES, opt('unknown', 'لا أعرف', "I don't know")],
   }),
   q('pre_signed_resignation', 'legal', 'choice', 'هل يطلبون منك توقيع استقالة مسبقة أو التنازل عن حقوقك؟', 'Are you asked to sign an undated resignation or waive your rights?', {
     blocking: true, when: is('offer', 'abroad', 'startup', 'package'), options: NO_YES,
@@ -107,7 +107,7 @@ export const QUESTIONS = [
 
   // ── Safety net ──
   q('essential_spend_monthly', 'personal', 'number', 'مصاريف معيشتك الأساسية شهرياً', 'Your essential monthly living costs', { blocking: true, positive: true }),
-  q('debt_monthly', 'personal', 'number', 'أقساطك الشهرية — 0 إن لم توجد', 'Monthly debt payments, 0 if none', { blocking: true }),
+  q('debt_monthly', 'personal', 'number', 'أقساطك الشهرية — 0 إن لم توجد', 'Monthly debt payments, 0 if none'),
   q('liquid_savings', 'personal', 'number', 'مدخراتك السائلة الآن', 'Your cash savings now', { blocking: true }),
   q('dependants', 'personal', 'number', 'كم شخصاً تعول؟', 'How many people depend on you?', { blocking: true }),
 

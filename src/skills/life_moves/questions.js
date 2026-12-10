@@ -99,7 +99,7 @@ export const QUESTIONS = [
   q('destination_income', 'money', 'number', 'الدخل الشهري المتوقع في المكان الجديد (0 إن لم يوجد)', 'Expected monthly income at the destination (0 if none)', { blocking: true, when: isMove }),
   q('destination_cost', 'money', 'number', 'تكاليف معيشة الأسرة الشهرية في المكان الجديد', 'Monthly family living costs at the destination', { blocking: true, positive: true, when: isMove }),
   q('current_income', 'money', 'number', 'دخلك الشهري الحالي', 'Your current monthly income', { blocking: true, when: isMove }),
-  q('current_cost', 'money', 'number', 'تكاليف معيشتك الشهرية الحالية', 'Your current monthly living costs', { blocking: true, positive: true, when: isMove }),
+  q('current_cost', 'money', 'number', 'تكاليف معيشتك الشهرية الحالية (0 إن كنت تسكن مع الأسرة)', 'Your current monthly living costs (0 if living with family)', { blocking: true, when: isMove }),
   q('wedding_cost', 'money', 'number', 'التكلفة الكاملة للزواج (مهر، شبكة، تجهيز، حفل)', 'Full cost of the marriage (mahr, jewellery, furnishing, ceremony)', {
     blocking: true, positive: true, when: is('marriage'),
   }),
@@ -124,7 +124,7 @@ export const QUESTIONS = [
     options: [opt('all', 'نعم، الجميع', 'Yes, everyone'), opt('some', 'جزئياً', 'Partly'), opt('no', 'لا', 'No')],
   }),
   q('schooling_checked', 'family', 'choice', 'إن كان معك أطفال: هل رتّبت مدارسهم ولغتهم؟', 'If you have children: have you arranged their schooling and language?', {
-    when: isMove, options: [opt('na', 'لا يوجد أطفال', 'No children'), ...YES_NO],
+    when: (a) => isMove(a) && a.dependants !== 'none', options: [opt('na', 'لا يوجد أطفال', 'No children'), ...YES_NO],
   }),
   q('housing_settled', 'family', 'choice', 'هل حُسم مكان السكن بعد الزواج؟', 'Is the housing after the marriage settled?', { when: is('marriage'), options: YES_NO }),
   q('lawyer_consulted', 'family', 'choice', 'هل استشرت محامي أحوال شخصية؟', 'Have you consulted a family lawyer?', { blocking: true, when: is('divorce'), options: YES_NO }),

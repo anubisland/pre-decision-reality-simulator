@@ -58,10 +58,10 @@ export const QUESTIONS = [
     blocking: true, when: (a) => isBuy(a) && a.financing === 'installments',
   }),
   q('annual_payment', 'money', 'number', 'دفعة سنوية إضافية إن وجدت (اكتب 0 إن لم توجد)', 'Extra yearly payment, if any (0 if none)', {
-    blocking: true, when: (a) => isBuy(a) && a.financing === 'installments',
+    when: (a) => isBuy(a) && a.financing === 'installments',
   }),
   q('handover_payment', 'money', 'number', 'دفعة الاستلام إن وجدت (اكتب 0 إن لم توجد)', 'Payment due at handover (0 if none)', {
-    blocking: true, when: offplan,
+    when: offplan,
   }),
   q('handover_years', 'money', 'number', 'بعد كم سنة موعد الاستلام؟', 'Handover in how many years?', { blocking: true, when: offplan }),
   q('cash_price_offer', 'money', 'number', 'كم السعر لو دفعت كاش؟ (اسأل البائع)', 'Price if paid in cash? (ask the seller)', {

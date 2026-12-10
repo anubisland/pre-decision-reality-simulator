@@ -104,6 +104,7 @@ export default function PromptBridge({
     }
   });
   const [copied, setCopied] = useState(false);
+  const [promptMode, setPromptMode] = useState('interview'); // 'interview' | 'report'
   const [rawResponse, setRawResponse] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -129,8 +130,9 @@ export default function PromptBridge({
             jurisdictionId,
             scannerAnswers,
             lang,
+            mode: promptMode,
           }),
-    [skillSimulation, jurisdiction, scenario, extraData, categoryId, jurisdictionId, scannerAnswers, lang]
+    [skillSimulation, jurisdiction, scenario, extraData, categoryId, jurisdictionId, scannerAnswers, lang, promptMode]
   );
 
   const copyPromptText = async () => {
@@ -237,6 +239,51 @@ export default function PromptBridge({
             {t.bridgeStep1}
           </h3>
         </div>
+
+        {/* Specialist Mode Switcher (Interview First vs. Direct Report) */}
+        {!skillSimulation && (
+          <div className="mb-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <button
+              type="button"
+              onClick={() => setPromptMode('interview')}
+              className={`rounded-2xl border p-3 text-start transition ${
+                promptMode === 'interview'
+                  ? 'border-sky-500 bg-sky-50 text-sky-950 ring-1 ring-sky-400'
+                  : 'border-slate-200 bg-white/80 text-slate-700 hover:bg-white'
+              }`}
+            >
+              <p className="text-xs font-extrabold sm:text-sm">
+                {lang === 'ar'
+                  ? '1. حوار مع خبير متخصص أولاً (موصى به)'
+                  : '1. Specialist Interview First (Recommended)'}
+              </p>
+              <p className="mt-0.5 text-[11px] opacity-80">
+                {lang === 'ar'
+                  ? 'يقرأ قصتك ويسألك 4-5 أسئلة مخصصة لحالتك قبل التقرير'
+                  : 'Reads your case and asks 4-5 tailored questions before the report'}
+              </p>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setPromptMode('report')}
+              className={`rounded-2xl border p-3 text-start transition ${
+                promptMode === 'report'
+                  ? 'border-sky-500 bg-sky-50 text-sky-950 ring-1 ring-sky-400'
+                  : 'border-slate-200 bg-white/80 text-slate-700 hover:bg-white'
+              }`}
+            >
+              <p className="text-xs font-extrabold sm:text-sm">
+                {lang === 'ar' ? '2. تقرير لوحة الواقع الفوري (JSON)' : '2. Direct Reality Dashboard (JSON)'}
+              </p>
+              <p className="mt-0.5 text-[11px] opacity-80">
+                {lang === 'ar'
+                  ? 'يعطيك التقرير النهائي مباشرة للعرض في الكروت الملونة'
+                  : 'Outputs the final structured JSON report right away'}
+              </p>
+            </button>
+          </div>
+        )}
 
         {/* AI Model Picker */}
         <p className="mb-2.5 text-xs font-bold text-slate-600">{t.bridgeChooseAi}</p>

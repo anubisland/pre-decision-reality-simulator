@@ -10,6 +10,8 @@ import {
   Upload,
   Wand2,
   MessageSquarePlus,
+  ChevronDown,
+  ChevronUp,
 } from 'lucide-react';
 import { getCategoryById } from '../../data/categories';
 import { JURISDICTIONS, UI_TEXT } from '../../data/translations';
@@ -77,6 +79,7 @@ export default function SkillIntake({
     JURISDICTIONS.find((j) => j.id === jurisdictionId) || JURISDICTIONS[0];
   const BackIcon = lang === 'ar' ? ArrowRight : ArrowLeft;
   const [answers, setAnswers] = useState({});
+  const [showChecklist, setShowChecklist] = useState(false);
   const fileInputRef = useRef(null);
 
   const { isListening, isSupported, startListening } = useVoiceInput({
@@ -234,89 +237,120 @@ export default function SkillIntake({
             className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 p-3.5 text-xs leading-relaxed text-slate-800 placeholder:text-slate-400 focus:border-sky-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-100 sm:text-sm"
           />
         </div>
-      </section>
 
-      {/* Structured Diagnostic Questions */}
-      <div className="space-y-6">
-        {Object.entries(skill.groups).map(([groupId, groupTitle]) => {
-          const qs = visible.filter((q) => q.group === groupId);
-          if (!qs.length) return null;
-          return (
-            <section key={groupId} className="space-y-3">
-              <h3 className="text-sm font-extrabold text-slate-800">{groupTitle[lang]}</h3>
-              {qs.map((q) => (
-                <div
-                  key={q.id}
-                  className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs"
-                >
-                  <p className="mb-3 text-sm font-bold leading-snug text-slate-900">
-                    {q.question[lang]}{' '}
-                    {q.blocking && <span className="text-rose-600">{s.required}</span>}
-                  </p>
-                  {q.type === 'choice' ? (
-                    <>
-                      <ChoiceInput
-                        q={q}
-                        value={answers[q.id]}
-                        lang={lang}
-                        onChange={(v) => setAnswer(q.id, v)}
-                      />
-                      {q.options.find((o) => o.value === answers[q.id])?.alert && (
-                        <div
-                          role="alert"
-                          className="mt-3 rounded-2xl border-2 border-rose-400 bg-rose-50 p-4 text-sm font-bold leading-relaxed text-rose-900"
-                        >
-                          {q.options.find((o) => o.value === answers[q.id]).alert[lang]}
-                        </div>
-                      )}
-                    </>
-                  ) : (
-                    <NumberInput
-                      value={answers[q.id]}
-                      placeholder={s.numberPlaceholder}
-                      onChange={(v) => setAnswer(q.id, v)}
-                    />
-                  )}
-                </div>
-              ))}
-            </section>
-          );
-        })}
-      </div>
-
-      {/* Sticky Action Bar: Direct Deep AI Bridge OR Structured Verdict */}
-      <div className="sticky bottom-3 mt-7 flex flex-col items-stretch justify-between gap-3 rounded-2xl border border-slate-200 bg-white/95 p-3.5 shadow-md backdrop-blur sm:flex-row sm:items-center">
-        <span
-          className={`text-xs font-bold ${
-            missingEssential ? 'text-amber-700' : 'text-emerald-700'
-          }`}
-        >
-          {missingEssential ? s.missingCount(missingEssential) : s.allEssentialDone}
-        </span>
-
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-          {onDirectPromptBridge && (
+        {/* Immediate Specialist AI Action right under the story box */}
+        {onDirectPromptBridge && (
+          <div className="mt-5 flex flex-col items-stretch justify-between gap-3 rounded-2xl border border-sky-200/80 bg-sky-50/70 p-4 sm:flex-row sm:items-center">
+            <p className="text-xs font-semibold text-sky-950">
+              {lang === 'ar'
+                ? 'هل كتبت حالتك؟ ابدأ الحوار فوراً مع خبير متخصص مخصص لمجالك دون تعبئة قوائم طويلة:'
+                : 'Done describing your case? Start a tailored specialist consultation right away:'}
+            </p>
             <button
               type="button"
               onClick={() => onDirectPromptBridge(answers)}
               disabled={!scenario?.trim() && !extraData?.trim() && !answers.subtype}
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#0d2b57] to-[#1a4b8c] px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#0d2b57] to-[#1a4b8c] px-5 py-3 text-xs font-bold text-white shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
             >
               <Wand2 className="h-4 w-4 text-amber-300" />
               {t.runDeepAiBridge}
             </button>
-          )}
+          </div>
+        )}
+      </section>
 
-          <button
-            type="button"
-            onClick={() => onComplete(answers)}
-            disabled={!answers.subtype}
-            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-900 px-5 py-3 text-xs font-bold text-white transition hover:bg-sky-800 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
-          >
-            <Scale className="h-4 w-4 text-amber-300" />
-            {s.showVerdict}
-          </button>
-        </div>
+      {/* Collapsible Structured Readiness Checklist (Optional) */}
+      <div className="mb-6 rounded-3xl border border-slate-200 bg-white/95 p-5 shadow-2xs">
+        <button
+          type="button"
+          onClick={() => setShowChecklist((prev) => !prev)}
+          className="flex w-full items-center justify-between gap-3 text-start"
+        >
+          <div>
+            <h3 className="text-sm font-extrabold text-slate-900 sm:text-base">
+              {lang === 'ar'
+                ? 'أو استخدم قائمة الفحص والحاسبات السريعة (اختياري)'
+                : 'Or use the structured readiness & calculator checklist (optional)'}
+            </h3>
+            <p className="mt-0.5 text-xs text-slate-500">
+              {lang === 'ar'
+                ? 'فحص سريع بالقواعد والحاسبات المدمجة داخل البرنامج بدون ذكاء اصطناعي خارجي.'
+                : 'Instant built-in rule and calculator check without an external AI.'}
+            </p>
+          </div>
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-600">
+            {showChecklist ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+          </span>
+        </button>
+
+        {showChecklist && (
+          <div className="mt-5 space-y-6 border-t border-slate-100 pt-5">
+            {Object.entries(skill.groups).map(([groupId, groupTitle]) => {
+              const qs = visible.filter((q) => q.group === groupId);
+              if (!qs.length) return null;
+              return (
+                <section key={groupId} className="space-y-3">
+                  <h3 className="text-sm font-extrabold text-slate-800">{groupTitle[lang]}</h3>
+                  {qs.map((q) => (
+                    <div
+                      key={q.id}
+                      className="rounded-2xl border border-slate-200 bg-slate-50/40 p-4 shadow-2xs"
+                    >
+                      <p className="mb-3 text-sm font-bold leading-snug text-slate-900">
+                        {q.question[lang]}{' '}
+                        {q.blocking && <span className="text-rose-600">{s.required}</span>}
+                      </p>
+                      {q.type === 'choice' ? (
+                        <>
+                          <ChoiceInput
+                            q={q}
+                            value={answers[q.id]}
+                            lang={lang}
+                            onChange={(v) => setAnswer(q.id, v)}
+                          />
+                          {q.options.find((o) => o.value === answers[q.id])?.alert && (
+                            <div
+                              role="alert"
+                              className="mt-3 rounded-2xl border-2 border-rose-400 bg-rose-50 p-4 text-sm font-bold leading-relaxed text-rose-900"
+                            >
+                              {q.options.find((o) => o.value === answers[q.id]).alert[lang]}
+                            </div>
+                          )}
+                        </>
+                      ) : (
+                        <NumberInput
+                          value={answers[q.id]}
+                          placeholder={s.numberPlaceholder}
+                          onChange={(v) => setAnswer(q.id, v)}
+                        />
+                      )}
+                    </div>
+                  ))}
+                </section>
+              );
+            })}
+
+            <div className="flex flex-col items-stretch justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-3.5 sm:flex-row sm:items-center">
+              <span
+                className={`text-xs font-bold ${
+                  missingEssential ? 'text-amber-700' : 'text-emerald-700'
+                }`}
+              >
+                {missingEssential ? s.missingCount(missingEssential) : s.allEssentialDone}
+              </span>
+
+              <button
+                type="button"
+                onClick={() => onComplete(answers)}
+                disabled={!answers.subtype}
+                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-900 px-5 py-3 text-xs font-bold text-white transition hover:bg-sky-800 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
+              >
+                <Scale className="h-4 w-4 text-amber-300" />
+                {s.showVerdict}
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -59,11 +59,11 @@ export const QUESTIONS = [
   q('lease_monthly', 'money', 'number', 'الإيجار الشهري', 'Monthly lease payment', { blocking: true, positive: true, when: is('lease') }),
   q('lease_km_allowance', 'money', 'number', 'الكيلومترات المسموحة سنوياً في العقد', 'Kilometres allowed per year in the lease', { when: is('lease') }),
   q('usage_km_year', 'money', 'number', 'كم كيلومتراً تقود في السنة تقريباً؟', 'Roughly how many km do you drive a year?', { when: is('lease') }),
-  q('fuel_monthly', 'money', 'number', 'تكلفة الوقود أو الشحن شهرياً', 'Monthly fuel or charging cost', {
-    blocking: true, when: (a) => isBuy(a) || a.subtype === 'lease',
+  q('fuel_monthly', 'money', 'number', 'تكلفة الوقود أو الشحن شهرياً (اختياري)', 'Monthly fuel or charging cost (optional)', {
+    when: (a) => (isBuy(a) && a.subtype !== 'equipment') || a.subtype === 'lease',
   }),
   q('insurance_annual', 'money', 'number', 'التأمين السنوي (اكتب 0 إن لم يوجد)', 'Annual insurance (0 if none)', {
-    blocking: true, when: (a) => isBuy(a) || a.subtype === 'lease',
+    when: (a) => isBuy(a) || a.subtype === 'lease',
   }),
   q('revenue_monthly', 'money', 'number', 'الدخل الشهري المتوقع من المعدة', 'Expected monthly revenue from the equipment', {
     blocking: true, when: is('equipment'),
@@ -76,7 +76,7 @@ export const QUESTIONS = [
   }),
   // Personal budget: not for selling, and not for business equipment (judged on its own cash flow).
   q('net_income_monthly', 'money', 'number', 'صافي دخلك الشهري', 'Your net monthly income', { blocking: true, positive: true, when: personal }),
-  q('existing_debt_monthly', 'money', 'number', 'أقساطك الحالية الشهرية (اكتب 0 إن لم توجد)', 'Current monthly debt payments (0 if none)', { blocking: true, when: personal }),
+  q('existing_debt_monthly', 'money', 'number', 'أقساطك الحالية الشهرية (اكتب 0 إن لم توجد)', 'Current monthly debt payments (0 if none)', { when: personal }),
   q('monthly_expenses', 'money', 'number', 'مصاريف المعيشة الشهرية', 'Monthly living costs', { blocking: true, when: personal }),
   q('liquid_savings', 'money', 'number', 'السيولة المتاحة الآن (شخصية أو للنشاط)', 'Cash available now (personal or business)', { blocking: true, when: (a) => a.subtype !== 'sell' }),
 
@@ -95,7 +95,7 @@ export const QUESTIONS = [
     options: [opt('yes', 'نعم، تحققت', 'Yes, checked'), opt('no', 'لا يطابق', 'It does not match'), opt('unknown', 'لم أتحقق', 'Not checked')],
   }),
   q('damage', 'condition', 'choice', 'ماذا كشف الفحص عن الحوادث؟', 'What did checks show about damage?', {
-    blocking: true, when: isUsed,
+    blocking: true, when: (a) => isUsed(a) && !['planned', 'refused'].includes(a.inspection),
     options: [
       opt('none', 'لا حوادث', 'No accidents'),
       opt('minor_disclosed', 'حادث بسيط أخبرني به البائع', 'A minor accident the seller disclosed'),

@@ -50,10 +50,10 @@ export const QUESTIONS = [
 
   // ── Plan numbers ──
   q('startup_costs', 'plan', 'number', 'تكاليف التأسيس من هذا المبلغ (تجهيز، رخص، معدات، بضاعة أولى)', 'Set-up costs out of that amount (fit-out, licences, equipment, first stock)', {
-    blocking: true, notAbove: 'amount_invested', when: hasPlan,
+    notAbove: 'amount_invested', when: hasPlan,
   }),
-  q('fixed_costs_monthly', 'plan', 'number', 'التكاليف الثابتة الشهرية (إيجار، رواتب، فواتير)', 'Fixed monthly costs (rent, salaries, bills)', {
-    blocking: true, positive: true, when: hasPlan,
+  q('fixed_costs_monthly', 'plan', 'number', 'التكاليف الثابتة الشهرية (إيجار، رواتب، فواتير — 0 إن كان مشروعاً منزلياً/رقمياً)', 'Fixed monthly costs (rent, salaries, bills — 0 if lean/online)', {
+    blocking: true, when: hasPlan,
   }),
   q('variable_cost_pct', 'plan', 'number', 'كم % من كل مبيعات يذهب لتكلفة البضاعة والعمولات؟', 'What % of each sale goes to goods and commissions?', {
     blocking: true, max: 99, when: hasPlan,

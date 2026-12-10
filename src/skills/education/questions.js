@@ -47,14 +47,14 @@ export const QUESTIONS = [
     ],
   }),
   q('regulated_profession', 'recognition', 'choice', 'هل هي مهنة تحتاج ترخيصاً (طب، صيدلة، هندسة، قانون، تمريض...)؟', 'Is it a licensed profession (medicine, pharmacy, engineering, law, nursing...)?', {
-    blocking: true, when: isDegree, options: NO_YES,
+    blocking: true, when: (a) => isDegree(a) && a.subtype !== 'online', options: NO_YES,
   }),
   q('professional_accreditation', 'recognition', 'choice', 'هل تعتمد النقابة أو الجهة المهنية هذا البرنامج تحديداً؟', 'Does the professional body accredit this specific programme?', {
     blocking: true, when: (a) => isDegree(a) && a.regulated_profession === 'yes',
     options: [...YES_NO, opt('unknown', 'لا أعرف', "I don't know")],
   }),
   q('agent', 'recognition', 'choice', 'هل تتعامل مع مكتب أو وسيط للقبول؟', 'Are you using an admissions agent?', {
-    blocking: true, when: is('university', 'postgrad', 'abroad', 'online', 'vocational'),
+    blocking: true, when: is('postgrad', 'abroad', 'online'),
     options: [
       opt('none', 'لا', 'No'),
       opt('agent', 'نعم، بدون ضمانات', 'Yes, with no guarantees'),
@@ -79,7 +79,7 @@ export const QUESTIONS = [
   q('years', 'cost', 'number', 'كم سنة دراسة متبقية؟', 'Years of study remaining', { blocking: true, positive: true, when: isDegree }),
   q('living_annual', 'cost', 'number', 'تكاليف المعيشة والسكن والكتب سنوياً (0 إن كانت لا تتغير)', 'Yearly living, housing and books (0 if unchanged)', { when: isDegree }),
   q('current_salary_annual', 'cost', 'number', 'دخلك السنوي الحالي الذي ستتركه أو يقل أثناء الدراسة (0 إن لم يوجد)', 'The yearly income you give up while studying (0 if none)', {
-    blocking: true, when: hasCurrentIncome,
+    when: hasCurrentIncome,
   }),
   q('expected_salary_annual', 'cost', 'number', 'الراتب السنوي المتوقع بعد التخرج', 'Expected yearly salary after graduating', { blocking: true, positive: true, when: isDegree }),
   q('salary_source', 'cost', 'choice', 'من أين جاء هذا الرقم؟', 'Where does that figure come from?', {
@@ -90,7 +90,7 @@ export const QUESTIONS = [
       opt('estimate', 'تقديري الشخصي', 'My own estimate'),
     ],
   }),
-  q('loan_amount', 'cost', 'number', 'مجموع القروض التي ستأخذها للدراسة (0 إن لم توجد)', 'Total student loans you will take (0 if none)', { blocking: true, when: isDegree }),
+  q('loan_amount', 'cost', 'number', 'مجموع القروض التي ستأخذها للدراسة (0 إن لم توجد)', 'Total student loans you will take (0 if none)', { when: isDegree }),
 
   // ── School fees ──
   q('school_fees_annual', 'school', 'number', 'مجموع مصاريف المدرسة السنوية لكل الأبناء (شاملة النقل والزي والكتب)', 'Total yearly school costs for all children (incl. transport, uniform, books)', {

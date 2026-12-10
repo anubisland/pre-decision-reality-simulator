@@ -80,14 +80,14 @@ export const QUESTIONS = [
     options: [opt('stable', 'راتب ثابت ومستقر', 'Stable salary'), opt('variable', 'متغير / عمل حر', 'Variable / freelance')],
   }),
   q('existing_debt_monthly', 'money', 'number', 'أقساطك الحالية الشهرية كلها (اكتب 0 إن لم توجد)', 'All your current monthly debt payments (0 if none)', {
-    blocking: true, when: (a) => a.subtype !== 'service',
+    when: (a) => a.subtype !== 'service',
   }),
   q('monthly_expenses', 'money', 'number', 'مصاريف المعيشة الشهرية', 'Monthly living costs', { blocking: true }),
   q('liquid_savings', 'money', 'number', 'مدخراتك السائلة الآن', 'Your cash savings now', { blocking: true }),
 
   // ── Terms & papers ──
   q('blank_fields', 'terms', 'choice', 'هل في أي ورقة ستوقّعها خانة فارغة (مبلغ، تاريخ، اسم، صفحة)؟', 'Is any field blank in what you will sign (amount, date, name, page)?', {
-    blocking: true, options: NO_YES_UNKNOWN,
+    blocking: true, when: (a) => a.subtype !== 'lend' || a.written_terms === 'yes', options: NO_YES_UNKNOWN,
   }),
   q('collateral', 'terms', 'choice', 'ما الضمان الذي ستقدمه أو توقّعه؟', 'What security will you give or sign?', {
     blocking: true, // drives the trust-receipt and cheque red lines
