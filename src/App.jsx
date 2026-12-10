@@ -460,6 +460,9 @@ export default function App() {
               className="h-6 w-6 rounded-md"
             />
             <span className="font-bold text-black">{t.byCompany}</span>
+            <span className="rounded-full border border-sky-400/70 bg-white/80 px-2 py-0.5 text-[11px] font-extrabold text-sky-950">
+              v2.2.0
+            </span>
           </div>
           <p className="text-black">{t.footerRights}</p>
         </div>
