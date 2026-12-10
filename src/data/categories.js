@@ -11,6 +11,14 @@ export const CATEGORIES = [
       ar: 'شراء، إيجار، وحدات تحت الإنشاء أو محلات تجارية',
       en: 'Buying, renting, off-plan units, or commercial spaces',
     },
+    storyPrompt: {
+      ar: 'احكِ تفاصيل العقار أو الصفقة (المكان، السعر، المقدم والأقساط، المطور أو المالك، وما الذي يقلقك في العرض)...',
+      en: 'Describe the property deal (location, price, installments, developer/seller, and what concerns you)...',
+    },
+    dataPrompt: {
+      ar: 'بيانات إضافية اختيارية: المساحة، تاريخ التسليم، بنود من العقد، أو وعود قالها المندوب...',
+      en: 'Optional extra details: area, delivery date, contract clauses, or broker promises...',
+    },
     sampleScenario: {
       ar: 'أفكر في شراء شقة تحت الإنشاء بالتقسيط على 8 سنوات بمقدم 10% من مطور عقاري عرض عليّ خصماً فورياً لو حجزت اليوم.',
       en: 'Considering buying an off-plan apartment on an 8-year installment plan with 10% down after the developer offered an instant discount if I book today.',
@@ -77,6 +85,14 @@ export const CATEGORIES = [
       ar: 'قروض بنكية، كفالات، شيكات ضمان، واتفاقيات قانونية',
       en: 'Bank loans, personal guarantees, promissory notes, legal terms',
     },
+    storyPrompt: {
+      ar: 'اشرح العقد أو القرض أو الكفالة بالتفصيل (المبلغ، المدة، الفائدة، الضمانات المطلوبة، والطرف الآخر)...',
+      en: 'Explain the contract, loan, or guarantee (amount, term, rate, collateral, and counterparty)...',
+    },
+    dataPrompt: {
+      ar: 'بيانات إضافية اختيارية: انسخ هنا أي بنود مقلقة من العقد أو تفاصيل الأقساط والشرط الجزائي...',
+      en: 'Optional extra details: paste any concerning contract clauses, payment schedule, or penalty terms...',
+    },
     sampleScenario: {
       ar: 'أوشك على التوقيع كضامن لقرض تجاري لقريب، كما طُلب مني توقيع شيكات ضمان على بياض كإجراء روتيني.',
       en: 'About to co-sign a commercial loan as a personal guarantor, and was asked to sign undated security checks as a "routine formality".',
@@ -130,6 +146,14 @@ export const CATEGORIES = [
     subtitle: {
       ar: 'شراء سيارات جديدة أو مستعملة، أو معدات ثقيلة',
       en: 'Buying new/used cars, fleets, or heavy machinery',
+    },
+    storyPrompt: {
+      ar: 'صف السيارة أو المعدة بالتفصيل (النوع، الموديل، السنة، العداد، السعر، وما لاحظته أو قاله البائع)...',
+      en: 'Describe the vehicle/equipment (make, model, year, mileage, price, and what the seller claimed)...',
+    },
+    dataPrompt: {
+      ar: 'بيانات إضافية اختيارية: نتائج فحص، ملاحظات ميكانيكي، أو مقارنة مع سعر السوق...',
+      en: 'Optional extra details: inspection notes, service history, or market price comparison...',
     },
     sampleScenario: {
       ar: 'أريد شراء سيارة مستعملة موديل 2021 بسعر أقل من السوق بـ 12%، البائع يقول إنها فابريكا بالكامل لكنه يفضل إتمام البيع سريعاً.',
@@ -185,6 +209,14 @@ export const CATEGORIES = [
       ar: 'بدء مشروع، شراكة تجارية، فرنشايز أو استثمار رأس مال',
       en: 'Starting a business, partnerships, franchises, or capital deals',
     },
+    storyPrompt: {
+      ar: 'صف المشروع أو الاستثمار بالتفصيل (فكرة المشروع، رأس المال، الشركاء ونسبهم، ومن سيتولى الإدارة)...',
+      en: 'Describe the venture or investment (business model, capital, partners, and who runs operations)...',
+    },
+    dataPrompt: {
+      ar: 'بيانات إضافية اختيارية: أرقام دراسة الجدوى، الإيجار والرواتب المتوقعة، أو شروط الشراكة المقترحة...',
+      en: 'Optional extra details: projected revenue/costs, equity split, or proposed terms...',
+    },
     sampleScenario: {
       ar: 'عرض عليّ صديق الدخول شريكاً بنسبة 40% في مطعم جديد برأس مال كبير، على أن يتولى هو الإدارة التشغيلية بالكامل بدون عقد شراكة مفصل حتى الآن.',
       en: 'A friend invited me to invest as a 40% silent partner in a new restaurant while they run daily operations, without a formal shareholder agreement yet.',
@@ -239,6 +271,14 @@ export const CATEGORIES = [
       ar: 'قبول عرض عمل، استقالة، أو انتقال وظيفي لبلد آخر',
       en: 'Accepting a job offer, resigning, or relocating for work',
     },
+    storyPrompt: {
+      ar: 'احكِ تفاصيل العرض أو القرار المهني (وضعك الحالي، العرض الجديد، الراتب والمزايا، وسبب ترددك)...',
+      en: 'Describe your career move (current role, new offer, pay/benefits, and what makes you hesitate)...',
+    },
+    dataPrompt: {
+      ar: 'بيانات إضافية اختيارية: بنود من خطاب العرض، فترة التجربة، أو التزاماتك العائلية والمالية...',
+      en: 'Optional extra details: offer letter clauses, probation terms, or family/financial constraints...',
+    },
     sampleScenario: {
       ar: 'حصلت على عرض عمل براتب أعلى بنسبة 30% في شركة ناشئة، لكن الراتب الأساسي منخفض ومعظم الزيادة في صورة عمولات وأسهم غير واضحة.',
       en: 'Received a startup offer with 30% higher headline pay, but low base salary and most upside tied to vague bonuses and unvested equity.',
@@ -292,6 +332,14 @@ export const CATEGORIES = [
     subtitle: {
       ar: 'اختيار تخصص جامعي، مدرسة دولية، أو الدراسة بالخارج',
       en: 'Choosing a major, private school, degree, or study abroad',
+    },
+    storyPrompt: {
+      ar: 'احكِ تفاصيل القرار التعليمي (اسم الجامعة/المدرسة أو التخصص، التكلفة، البلد، وهدفك بعد التخرج)...',
+      en: 'Describe the educational choice (school/university, major, tuition, country, and career goal)...',
+    },
+    dataPrompt: {
+      ar: 'بيانات إضافية اختيارية: شروط المنحة، الخيارات البديلة التي تقارن بينها، أو ميزانيتك السنوية...',
+      en: 'Optional extra details: scholarship terms, competing offers, or annual budget...',
     },
     sampleScenario: {
       ar: 'أفكر في التقديم لبرنامج ماجستير دولي خاص بتكلفة مرتفعة مع وعود بفرص توظيف سريعة بعد التخرج.',
@@ -348,45 +396,53 @@ export const CATEGORIES = [
       ar: 'عمليات اختيارية، اختيار مستشفى أو طبيب، وعلاجات طويلة',
       en: 'Elective surgeries, choosing hospitals/doctors, long-term care',
     },
+    storyPrompt: {
+      ar: 'احكِ حالتك الصحية بالتفصيل أولاً: ما الشكوى والأعراض الحالية؟ هل أجريت عمليات أو علاجات سابقة؟ ما العملية أو الإجراء الذي يقترحه الأطباء؟ وما الذي يقلقك؟',
+      en: 'Tell us your medical situation first: symptoms, prior surgeries/treatments, what procedure is proposed, and your main worries...',
+    },
+    dataPrompt: {
+      ar: 'بيانات طبية إضافية (اختيارية ومهمة): العمر، أمراض مزمنة (سكر/ضغط)، نتائج أشعة أو تحاليل (مثل OCT أو تقرير الطبيب)، حالة العين/العضو الآخر...',
+      en: 'Optional medical data: age, chronic conditions, scan/lab report text, doctor notes, current medications...',
+    },
     sampleScenario: {
-      ar: 'نصحني طبيب بإجراء عملية جراحية اختيارية خلال أسبوعين في مركز خاص، وأشعر بالتردد حول المضاعفات والتكلفة النهائية.',
-      en: 'A doctor recommended an elective procedure within two weeks at a private clinic, and I am unsure about recovery risks and total billing.',
+      ar: 'أجريت عملية مياه بيضاء في عيني اليمنى منذ 3 أشهر وما زالت الرؤية ضعيفة، وأخبرني الأطباء بوجود مشكلة في القرنية ويقترحون زرع قرنية، وأنا متخوف بسبب كبر السن وفشل العملية الأولى.',
+      en: 'Had cataract surgery in my right eye 3 months ago with persistent blurry vision; doctors noted corneal edema and suggested a corneal transplant, and I am worried due to my age and prior outcome.',
     },
     questions: [
       {
+        id: 'med_root',
+        question: {
+          ar: 'هل تم عمل فحوصات وأشعة شاملة تؤكد السبب الدقيق للمشكلة وتستبعد وجود أسباب أخرى؟',
+          en: 'Have thorough diagnostic scans confirmed the exact root cause and ruled out other factors?',
+        },
+        options: [
+          { label: { ar: 'نعم، الفحوصات والأشعة كاملة وواضحة', en: 'Yes, full diagnostic scans are clear' }, riskDelta: -12 },
+          { label: { ar: 'فحص عيادة سريع بدون أشعة متخصصة', en: 'Basic clinic exam without specialized scans' }, riskDelta: 14 },
+          { label: { ar: 'غير متأكد من نتيجة الفحوصات', en: 'Unsure about test findings' }, riskDelta: 18 },
+        ],
+      },
+      {
         id: 'med_second',
         question: {
-          ar: 'هل حصلت على رأي طبي ثانٍ مستقل من استشاري غير مرتبط بنفس المركز؟',
-          en: 'Have you obtained an independent second medical opinion from another specialist?',
+          ar: 'هل حصلت على رأي استشاري ثانٍ مستقل في نفس التخصص الدقيق؟',
+          en: 'Have you obtained an independent second opinion from a sub-specialist?',
         },
         options: [
-          { label: { ar: 'نعم، استشاريان اتفقا على نفس الخطة', en: 'Yes, two independent specialists agreed' }, riskDelta: -15 },
-          { label: { ar: 'سألت طبيباً واحداً فقط حتى الآن', en: 'Only consulted one doctor so far' }, riskDelta: 14 },
-          { label: { ar: 'استشارة سريعة عبر الإنترنت / إعلان', en: 'Quick online consult or promotional clinic' }, riskDelta: 24 },
+          { label: { ar: 'نعم، استشاريان مستقلان اتفقا على الخطة', en: 'Yes, two independent specialists agreed' }, riskDelta: -15 },
+          { label: { ar: 'طبيب واحد فقط أو نفس المركز', en: 'Only one doctor or same clinic' }, riskDelta: 14 },
+          { label: { ar: 'لم أستشر متخصصاً دقيقاً بعد', en: 'Haven’t seen a sub-specialist yet' }, riskDelta: 22 },
         ],
       },
       {
-        id: 'med_cost',
+        id: 'med_urgency',
         question: {
-          ar: 'هل استلمت عرض سعر مكتوباً ومفصلاً يشمل التخدير، الرعاية، وأي مضاعفات؟',
-          en: 'Do you have an itemized written quote covering anesthesia, ICU, and follow-ups?',
+          ar: 'هل الحالة طارئة لا تحتمل التأجيل، أم يمكن التريث ومناقشة البدائل الأقل تدخلاً؟',
+          en: 'Is this medically urgent, or is there time to explore less-invasive options?',
         },
         options: [
-          { label: { ar: 'نعم، عرض مكتوب ومغطى بالتأمين/الميزانية', en: 'Yes, itemized quote & confirmed coverage' }, riskDelta: -8 },
-          { label: { ar: 'رقم تقريبي شفهي فقط', en: 'Only a verbal ballpark estimate' }, riskDelta: 14 },
-          { label: { ar: 'لا أعرف التكلفة النهائية بعد', en: 'Total cost is still unclear' }, riskDelta: 20 },
-        ],
-      },
-      {
-        id: 'med_facility',
-        question: {
-          ar: 'هل المركز/المستشفى مجهز بعناية مركزة وبنك دم لحالات الطوارئ؟',
-          en: 'Does the facility have an on-site ICU and emergency blood bank?',
-        },
-        options: [
-          { label: { ar: 'نعم، مستشفى معتمد كامل التجهيز', en: 'Yes, accredited full-service hospital' }, riskDelta: -10 },
-          { label: { ar: 'مركز جراحة يوم واحد بدون عناية مركزة', en: 'Outpatient clinic without on-site ICU' }, riskDelta: 15 },
-          { label: { ar: 'لم أسأل عن تجهيزات الطوارئ', en: 'Haven’t checked emergency readiness' }, riskDelta: 18 },
+          { label: { ar: 'لدي وقت كافٍ للمقارنة والبدائل', en: 'Have time to compare & explore options' }, riskDelta: -6 },
+          { label: { ar: 'الطبيب يوصي بالإجراء خلال أسابيع', en: 'Recommended within weeks' }, riskDelta: 8 },
+          { label: { ar: 'يوجد ضغط للاستعجال دون شرح كافٍ', en: 'Pressured to rush without clear explanation' }, riskDelta: 18 },
         ],
       },
     ],
@@ -401,6 +457,14 @@ export const CATEGORIES = [
     subtitle: {
       ar: 'الهجرة، الانتقال لبلد جديد، التزامات عائلية طويلة المدى',
       en: 'Immigration, relocating abroad, long-term life commitments',
+    },
+    storyPrompt: {
+      ar: 'احكِ تفاصيل القرار الحياتي الكبير (الانتقال أو الالتزام، وضع الأسرة، الخطة المالية، وأكبر مخاوفك)...',
+      en: 'Describe the major life move (destination/commitment, family context, finances, and top worries)...',
+    },
+    dataPrompt: {
+      ar: 'بيانات إضافية اختيارية: المدخرات المتاحة، فرص العمل/الإقامة، أو التزامات قائمة يصعب تركها...',
+      en: 'Optional extra details: available runway, visa/work status, or existing commitments...',
     },
     sampleScenario: {
       ar: 'أفكر في بيع ممتلكاتي والانتقال مع أسرتي إلى بلد جديد خلال 3 أشهر بناءً على وعد بفرصة عمل غير موثقة بعد.',

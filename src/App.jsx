@@ -48,6 +48,7 @@ export default function App() {
   const [view, setView] = useState('hub'); // 'hub' | 'scanner' | 'bridge' | 'dashboard' | 'archive'
   const [jurisdictionId, setJurisdictionId] = useState('EG');
   const [scenario, setScenario] = useState('');
+  const [extraData, setExtraData] = useState('');
   const [selectedCategoryId, setSelectedCategoryId] = useState('real_estate');
   const [scannerAnswers, setScannerAnswers] = useState([]);
   const [isSimulating, setIsSimulating] = useState(false);
@@ -171,11 +172,23 @@ export default function App() {
   const handleCompleteSkill = (answers) => {
     const result = runSkill(selectedCategoryId, answers, {
       scenario: scenario.trim(),
+      extraData: extraData.trim(),
       jurisdictionId,
       jurisdictionNote: getJurisdictionNote(jurisdictionId, selectedCategoryId),
     });
     setCurrentSimulation(result);
     setView('dashboard');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // Direct jump from SkillIntake straight into the Smart Prompt Bridge with the user's full story & reports
+  const handleDirectSkillPromptBridge = (answers) => {
+    setCurrentSimulation(null);
+    const formatted = Object.entries(answers || {})
+      .filter(([, v]) => v !== undefined && v !== '')
+      .map(([k, v]) => ({ questionText: k, answerText: String(v) }));
+    setScannerAnswers(formatted);
+    setView('bridge');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -234,6 +247,7 @@ export default function App() {
 
   const handleNewDecision = () => {
     setScenario('');
+    setExtraData('');
     setCurrentSimulation(null);
     setView('hub');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -366,15 +380,19 @@ export default function App() {
           </>
         )}
 
-        {/* VIEW 2: RAPID CONTEXT SCANNER */}
+        {/* VIEW 2: LISTEN-FIRST CONTEXT SCANNER */}
         {view === 'scanner' && hasSkill(selectedCategoryId) && (
           <SkillIntake
             lang={lang}
             categoryId={selectedCategoryId}
             jurisdictionId={jurisdictionId}
             scenario={scenario}
+            onScenarioChange={setScenario}
+            extraData={extraData}
+            onExtraDataChange={setExtraData}
             onBack={() => setView('hub')}
             onComplete={handleCompleteSkill}
+            onDirectPromptBridge={handleDirectSkillPromptBridge}
           />
         )}
 
@@ -384,6 +402,9 @@ export default function App() {
             categoryId={selectedCategoryId}
             jurisdictionId={jurisdictionId}
             scenario={scenario}
+            onScenarioChange={setScenario}
+            extraData={extraData}
+            onExtraDataChange={setExtraData}
             isSimulating={isSimulating}
             onBack={() => setView('hub')}
             onComplete={handleCompleteScanner}
@@ -398,6 +419,7 @@ export default function App() {
             categoryId={selectedCategoryId}
             jurisdictionId={jurisdictionId}
             scenario={scenario}
+            extraData={extraData}
             scannerAnswers={scannerAnswers}
             skillSimulation={bridgeSkillSimulation}
             onBack={() => setView(bridgeSkillSimulation ? 'dashboard' : 'scanner')}

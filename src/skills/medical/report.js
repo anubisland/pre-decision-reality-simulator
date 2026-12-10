@@ -79,20 +79,18 @@ const intro = {
 };
 
 const tasks = (portals) => ({
-  ar: `المطلوب:
-1. أسئلة واضحة يطرحها المريض على طبيبه (8 أسئلة) عن البدائل والمخاطر والتعافي والتكلفة.
-2. إن لصق المريض تقريراً طبياً أسفل هذه الرسالة فاشرح مصطلحاته بلغة بسيطة فقط، دون تشخيص أو حكم، وانصحه بمناقشته مع طبيبه.
-3. كيف يتحقق من ترخيص الطبيب والمنشأة (${portals}).
-4. أسئلة للتأمين أو المستشفى لتجنب فواتير مفاجئة.
-5. علامات تضليل أو نصب في العرض إن وجدت (وعود مضمونة، وسطاء، دفع مقدم).
-قيود: لا نصيحة طبية، لا تشخيص، لا أرقام مخترعة. عند أي علامة طوارئ قل: اتصل بالإسعاف فوراً. اكتب بالعربية.`,
-  en: `Tasks:
-1. Clear questions the patient should ask their doctor (8) about alternatives, risks, recovery and cost.
-2. If the patient pasted a medical report below this message, explain its terms in plain language only, with no diagnosis or judgement, and advise discussing it with their doctor.
-3. How to check the doctor's and facility's licence (${portals}).
-4. Questions for the insurer or hospital to avoid surprise bills.
-5. Any misleading or scam signs in the offer (guarantees, brokers, upfront payment).
-Constraints: no medical advice, no diagnosis, no invented figures. At any emergency sign say: call an ambulance now. Answer in English.`,
+  ar: `المطلوب (مع التركيز أولاً وقبل كل شيء على جوهر الحالة الصحية التي رواها المريض وبياناته المرفقة):
+1. صغ 5 إلى 8 أسئلة طبية دقيقة ومخصصة لحالة هذا المريض تحديداً (التشخيص الدقيق، السبب الجذري، أثر العملية السابقة أو العمر، البدائل الأحدث أو الأقل تدخلاً مثل الإجراءات الجزئية مقابل الكلية، ونسب التحسن الواقعية) ليطرحها على استشاري التخصص الدقيق.
+2. إن أرفق المريض تقريراً طبياً أو نتائج فحوصات، اشرح مصطلحاته بلغة واضحة وبسيطة، وحدد النقاط المهمة التي يجب أن يناقشها مع طبيبه.
+3. اذكر أهم المخاطر أو النقاط العمياء الخاصة بهذه الحالة تحديداً (دون إضاعة التحليل في المال والتأمين إذا كان المريض مغطى بالكامل بالتأمين).
+4. اقترح 3 بدائل عملية آمنة قبل القرار (مثل أخذ رأي استشاري تخصص دقيق ثانٍ مستقل، طلب أشعة محددة لاستبعاد أسباب أخرى، أو مناقشة خيار الانتظار والمتابعة).
+5. عند أي علامة طوارئ قل: اتصل بالإسعاف فوراً. قيود: القرار الطبي النهائي بين المريض وطبيبه. اكتب بالعربية.`,
+  en: `Tasks (focus FIRST and foremost on the patient's actual condition, history, and pasted data):
+1. Write 5–8 sharp, case-specific clinical questions tailored directly to this patient's condition, prior surgery/history, age, root-cause scans, and less-invasive/partial alternatives to ask a sub-specialist.
+2. If the patient pasted a medical report or test results, explain its terms in plain language and highlight key points to review with their doctor.
+3. Identify the top case-specific blind spots and recovery realities (do NOT waste analysis on cost/insurance if the patient is fully covered by insurance).
+4. Suggest 3 practical safer next steps before deciding (e.g. independent sub-specialist second opinion, confirming root-cause diagnostics, or comparing surgery vs. watchful waiting).
+5. At any emergency sign say: call emergency services now. Remember: the medical decision stays between patient and doctor. Answer in English.`,
 });
 
 export const buildMedicalPrompt = (ctx) => buildPromptText(

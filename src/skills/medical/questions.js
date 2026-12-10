@@ -20,10 +20,10 @@ export const MAJOR = ['surgery', 'long_treatment', 'ivf', 'abroad', 'cosmetic'];
 
 export const GROUPS = {
   emergency: { ar: 'أولاً: هل هي حالة طارئة؟', en: 'First: is this an emergency?' },
-  basics: { ar: 'نوع القرار', en: 'Decision type' },
-  consent: { ar: 'هل عندك ما تحتاجه لتقرر؟', en: 'Do you have what you need to decide?' },
+  basics: { ar: 'نوع القرار وتاريخ الحالة', en: 'Decision type & clinical context' },
+  consent: { ar: 'فهم التشخيص والبدائل مع طبيبك', en: 'Understanding diagnosis & alternatives' },
   safety: { ar: 'الترخيص والأمان', en: 'Licence & safety' },
-  money: { ar: 'التكلفة والتأمين', en: 'Cost & insurance' },
+  money: { ar: 'التغطية التأمينية والتكلفة', en: 'Coverage & cost' },
   support: { ar: 'التعافي والمتابعة', en: 'Recovery & follow-up' },
 };
 
@@ -53,6 +53,32 @@ export const QUESTIONS = [
       opt('medication', 'دواء أو جهاز طويل المدى', 'A long-term medication or device'),
       opt('ivf', 'علاج الخصوبة أو أطفال الأنابيب', 'Fertility treatment / IVF'),
       opt('tests', 'باقة فحوصات مكلفة', 'An expensive test package'),
+    ],
+  }),
+
+  // ── Clinical context (understand the patient's history before checklists) ──
+  q('prior_procedure', 'basics', 'choice', 'هل سبق إجراء عملية أو علاج لنفس المشكلة (مثلاً عملية سابقة لم تنجح)؟', 'Have you had a prior surgery or treatment for this same condition?', {
+    when: treatment,
+    options: [
+      opt('yes_failed', 'نعم، ولم تحقق النتيجة المطلوبة', 'Yes, and it did not achieve the expected result'),
+      opt('yes_partial', 'نعم، وتحسنت جزئياً فقط', 'Yes, with partial improvement'),
+      opt('no', 'لا، هذه أول مرة', 'No, this is the first time'),
+    ],
+  }),
+  q('age_group', 'basics', 'choice', 'الفئة العمرية للمريض', "Patient's age group", {
+    when: treatment,
+    options: [
+      opt('under_40', 'أقل من 40 سنة', 'Under 40'),
+      opt('40_64', '40 إلى 64 سنة', '40 to 64'),
+      opt('65_plus', '65 سنة فأكثر', '65 or older'),
+    ],
+  }),
+  q('chronic_conditions', 'basics', 'choice', 'هل توجد أمراض مزمنة قد تؤثر على التعافي (كالسكر أو الضغط أو المناعة)؟', 'Any chronic conditions affecting recovery (e.g. diabetes, blood pressure, autoimmune)?', {
+    when: treatment,
+    options: [
+      opt('none', 'لا توجد أمراض مزمنة', 'None'),
+      opt('controlled', 'نعم، لكنها منتظمة تحت المتابعة', 'Yes, well-controlled'),
+      opt('uncontrolled', 'نعم، وغير منتظمة أو غير متأكد', 'Yes, uncontrolled or unsure'),
     ],
   }),
 
@@ -104,12 +130,19 @@ export const QUESTIONS = [
     ],
   }),
 
-  // ── Cost & insurance ──
-  q('written_estimate', 'money', 'choice', 'هل لديك تقدير مكتوب للتكلفة الكاملة؟', 'Do you have a written estimate of the full cost?', { blocking: true, when: decided, options: YES_NO }),
-  q('total_cost', 'money', 'number', 'التكلفة الكاملة المتوقعة (العلاج، التخدير، المستشفى، الفحوص، الأدوية، المتابعة، السفر)', 'Expected full cost (treatment, anaesthesia, hospital, tests, medicines, follow-up, travel)', { blocking: true, when: decided }),
-  q('insurance_covers', 'money', 'number', 'كم يغطي التأمين منها؟ (0 إن لم يوجد)', 'How much of it does insurance cover? (0 if none)', { blocking: true, notAbove: 'total_cost', when: decided }),
+  // ── Cost & insurance (only ask money details if the patient actually pays out-of-pocket) ──
+  q('cost_concern', 'money', 'choice', 'هل التكلفة المالية جزء من قرارك، أم أن التأمين/التغطية الصحية تتحملها بالكامل؟', 'Is financial cost part of your decision, or is it fully covered by insurance/healthcare?', {
+    blocking: true, when: decided,
+    options: [
+      opt('covered_full', 'التأمين أو التغطية الصحية تتحمل التكلفة بالكامل (لا قلق مالي)', 'Fully covered by insurance / healthcare (no cost concern)'),
+      opt('self_or_partial', 'سأدفع جزءاً أو كامل التكلفة من جيبي', 'I will pay part or all out of pocket'),
+    ],
+  }),
+  q('written_estimate', 'money', 'choice', 'هل لديك تقدير مكتوب للتكلفة الكاملة؟', 'Do you have a written estimate of the full cost?', { blocking: true, when: (a) => decided(a) && a.cost_concern === 'self_or_partial', options: YES_NO }),
+  q('total_cost', 'money', 'number', 'التكلفة الكاملة المتوقعة (العلاج، التخدير، المستشفى، الفحوص، الأدوية، المتابعة)', 'Expected full cost (treatment, anaesthesia, hospital, tests, medicines, follow-up)', { blocking: true, when: (a) => decided(a) && a.cost_concern === 'self_or_partial' }),
+  q('insurance_covers', 'money', 'number', 'كم يغطي التأمين منها؟ (0 إن لم يوجد)', 'How much of it does insurance cover? (0 if none)', { blocking: true, notAbove: 'total_cost', when: (a) => decided(a) && a.cost_concern === 'self_or_partial' }),
   q('preauth', 'money', 'choice', 'هل تحتاج موافقة مسبقة من التأمين؟', 'Does your insurer require pre-authorisation?', {
-    blocking: true, when: (a) => decided(a) && Number(a.insurance_covers) > 0,
+    blocking: true, when: (a) => decided(a) && (a.cost_concern === 'covered_full' || Number(a.insurance_covers) > 0),
     options: [
       opt('not_required', 'غير مطلوبة', 'Not required'),
       opt('obtained', 'مطلوبة وحصلت عليها', 'Required and obtained'),
@@ -118,12 +151,12 @@ export const QUESTIONS = [
     ],
   }),
   q('in_network', 'money', 'choice', 'هل الجراح وطبيب التخدير والمستشفى كلهم داخل شبكة تأمينك؟', 'Are the surgeon, anaesthetist and facility all in your insurance network?', {
-    when: (a, j) => decided(a) && j === 'US' && Number(a.insurance_covers) > 0,
+    when: (a, j) => decided(a) && j === 'US' && (a.cost_concern === 'covered_full' || Number(a.insurance_covers) > 0),
     options: [opt('all', 'نعم، كلهم', 'Yes, all'), opt('some_unknown', 'بعضهم أو لا أعرف', 'Some, or not sure'), opt('no', 'لا', 'No')],
   }),
-  q('monthly_income', 'money', 'number', 'دخلك الشهري', 'Your monthly income', { blocking: true, when: decided }),
-  q('recovery_weeks', 'money', 'number', 'كم أسبوعاً ستتوقف عن العمل؟ (0 إن لم تتوقف)', 'Weeks off work (0 if none)', { blocking: true, when: decided }),
-  q('liquid_savings', 'money', 'number', 'مدخراتك السائلة', 'Your cash savings', { blocking: true, when: decided }),
+  q('monthly_income', 'money', 'number', 'دخلك الشهري', 'Your monthly income', { blocking: true, when: (a) => decided(a) && a.cost_concern === 'self_or_partial' }),
+  q('recovery_weeks', 'money', 'number', 'كم أسبوعاً ستتوقف عن العمل؟ (0 إن لم تتوقف)', 'Weeks off work (0 if none)', { blocking: true, when: (a) => decided(a) && a.cost_concern === 'self_or_partial' }),
+  q('liquid_savings', 'money', 'number', 'مدخراتك السائلة', 'Your cash savings', { blocking: true, when: (a) => decided(a) && a.cost_concern === 'self_or_partial' }),
 
   // ── Recovery & follow-up ──
   q('home_support', 'support', 'choice', 'هل يوجد من يساعدك في البيت أثناء التعافي؟', 'Will someone help you at home during recovery?', {

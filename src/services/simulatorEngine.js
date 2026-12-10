@@ -457,6 +457,7 @@ export async function analyzeNegotiationNotes({ notes, currentRiskScore, categor
  */
 export function buildExternalAiPrompt({
   scenario,
+  extraData = '',
   categoryId,
   jurisdictionId = 'EG',
   scannerAnswers = [],
@@ -465,6 +466,7 @@ export function buildExternalAiPrompt({
   const category = getCategoryById(categoryId);
   const jurisdiction = JURISDICTIONS.find((j) => j.id === jurisdictionId) || JURISDICTIONS[0];
   const scenarioText = scenario?.trim() || category.sampleScenario[lang];
+  const extraText = extraData?.trim() || '';
 
   const formattedAnswers =
     scannerAnswers.length > 0
@@ -475,101 +477,97 @@ export function buildExternalAiPrompt({
             return `- ${qText}: ${aText}`;
           })
           .join('\n')
-      : lang === 'ar'
-      ? '- لم يتم إدخال إجابات تشخيصية إضافية'
-      : '- No extra diagnostic answers provided';
+      : '';
 
   if (lang === 'ar') {
-    return `تصرّف بصفتك «محاكي ما قبل القرار» (مستشار متخصص في كشف المخاطر الخفية، النقاط العمياء، وأسئلة الاستجواب قبل التوقيع أو الدفع أو الالتزام).
+    return `تصرّف بصفتك «محاكي ما قبل القرار» (مستشار متخصص في فهم حالة الشخص بعمق أولاً، ثم كشف المخاطر الخفية، البدائل الأقل مخاطرة، وأسئلة الاستجواب الدقيقة قبل اتخاذ القرار).
 
-بيانات الحالة:
+بيانات الحالة الحقيقية كما رواها المستخدم:
 - المجال: ${category.title.ar}
-- الدولة / النطاق القانوني: ${jurisdiction.ar}
-- وصف القرار أو المشكلة بالتفصيل:
+- الدولة / النظام: ${jurisdiction.ar}
+- وصف الحالة والمشكلة بالتفصيل:
 "${scenarioText}"
-
-- إجابات الفحص السريع:
-${formattedAnswers}
-
-المطلوب بدقة:
-1. حلّل هذه الحالة تحديداً (وليس كلاماً عاماً) مع مراعاة قوانين وظروف السوق في (${jurisdiction.ar}).
-2. لا تُصدر أمراً قاطعاً بـ "افعل/لا تفعل" في المسائل الطبية أو القانونية، بل قدّم حكماً تنفيذياً متوازناً يوضح ما يجب التحقق منه قبل القرار.
-3. أعد النتيجة **بصيغة JSON صالحة فقط** بدون أي نص خارج كود JSON، وبنفس البنية التالية بالضبط وباللغة العربية الواضحة:
+${extraText ? `\n- بيانات وتقارير إضافية أرفقها المستخدم:\n"${extraText}"\n` : ''}${formattedAnswers ? `\n- إجابات إضافية:\n${formattedAnswers}\n` : ''}
+قواعد صارمة للتحليل:
+1. ركّز أولاً وقبل كل شيء على **جوهر الحالة أو المرض أو المشكلة نفسها** (التشخيص الدقيق، السبب الجذري، أثر العمر أو التجربة السابقة، البدائل الأحدث أو الأقل تدخلاً، ونسب النجاح والمضاعفات الواقعية).
+2. **لا تضيع التحليل في أسئلة مالية أو تأمين أو تكلفة** ما لم يذكر المستخدم نفسه أن المال أو التكلفة جزء من قلقه.
+3. راعِ ظروف ومعايير الدولة المحددة (${jurisdiction.ar}).
+4. لا تُصدر أمراً قاطعاً بـ "افعل/لا تفعل" في المسائل الطبية أو القانونية، بل قدّم حكماً تنفيذياً متوازناً يوضح بدقة ما يجب فحصه والتحقق منه قبل القرار.
+5. أعد النتيجة **بصيغة JSON صالحة فقط** بدون أي نص خارج كود JSON، وبنفس البنية التالية بالضبط وباللغة العربية الواضحة:
 
 \`\`\`json
 {
   "riskScore": 65,
-  "verdict": "حكم تنفيذي موجز من جملتين يلخص مستوى المخاطرة وأهم خطوة فورية قبل الالتزام.",
+  "verdict": "حكم تنفيذي موجز من جملتين يخص هذه الحالة تحديداً ويوضح أهم خطوة فورية قبل الالتزام.",
   "blackHoles": [
     {
-      "title": "عنوان الثقب الأسود أو المخاطرة الخفية الأولى الخاصة بهذه الحالة",
-      "detail": "شرح واقعي محدد لما قد يحدث أو التكلفة/المضاعفة الخفية.",
+      "title": "عنوان المخاطرة أو النقطة العمياء الأولى الخاصة بهذه الحالة تحديداً",
+      "detail": "شرح واقعي دقيق مبني على تفاصيل قصة المستخدم وبياناته.",
       "impact": "الأثر المتوقع بإيجاز"
     }
   ],
   "interrogation": [
     {
-      "question": "سؤال استجواب حاد ومباشر يطرحه المستخدم على الطرف الآخر (الطبيب/البائع/الشريك/المطور)",
-      "greenFlag": "الإجابة المطمئنة التي تدل على الشفافية والأمان",
-      "redFlag": "الإجابة التي تعني التوقف فوراً والحذر"
+      "question": "سؤال دقيق وحاد يطرحه المستخدم على الطبيب أو الطرف الآخر مبني على تفاصيل حالته",
+      "greenFlag": "الإجابة المطمئنة التي تدل على التمكن والشفافية",
+      "redFlag": "الإجابة التي تعني التوقف وطلب رأي ثانٍ فوراً"
     }
   ],
   "alternatives": [
     {
-      "title": "عنوان البديل الذكي أو بند الأمان الأول",
-      "detail": "خطوة عملية واقعية لتقليل المخاطرة قبل الالتزام."
+      "title": "عنوان البديل الذكي أو الخطوة الوقائية الأولى",
+      "detail": "خطوة عملية واقعية تناسب هذه الحالة تحديداً قبل الالتزام."
     }
   ]
 }
 \`\`\`
 
-ملاحظة هامة: يجب أن تحتوي مصفوفة blackHoles على 5 عناصر بالضبط، و interrogation على 5 أسئلة بالضبط، و alternatives على 3 بدائل بالضبط، و riskScore رقم صحيح بين 5 و 98.`;
+ملاحظة هامة: يجب أن تحتوي blackHoles على 5 عناصر، و interrogation على 5 أسئلة، و alternatives على 3 بدائل، و riskScore رقم صحيح بين 5 و 98.`;
   }
 
-  return `Act as the "Pre-Decision Reality Simulator" — an expert risk analyst specializing in uncovering hidden blind spots, real-world failure modes, and sharp interrogation questions BEFORE someone signs, pays, or commits.
+  return `Act as the "Pre-Decision Reality Simulator" — an expert risk analyst who deeply understands the user's SPECIFIC case first, then exposes real-world blind spots, less-invasive alternatives, and sharp interrogation questions BEFORE they commit.
 
-Case Details:
+User's Actual Case:
 - Category: ${category.title.en}
 - Country / Jurisdiction: ${jurisdiction.en}
-- User's Decision / Situation:
+- User's Full Story / Situation:
 "${scenarioText}"
-
-- Rapid Context Scanner Answers:
-${formattedAnswers}
-
-Instructions:
-1. Tailor EVERY point specifically to this exact scenario and ${jurisdiction.en} laws, fees, and norms (avoid generic filler).
-2. For medical or legal matters, do not give a rigid "do it / don't do it" command—provide a sharp, balanced executive verdict on what must be verified before committing.
-3. Return **ONLY valid JSON** matching this exact schema (no extra commentary outside the JSON block):
+${extraText ? `\n- Additional Data / Reports Provided:\n"${extraText}"\n` : ''}${formattedAnswers ? `\n- Additional Context Answers:\n${formattedAnswers}\n` : ''}
+Strict Rules:
+1. Focus FIRST and foremost on the **core substance of the condition/problem itself** (root cause, diagnosis, impact of age or prior outcomes, modern/less-invasive alternatives, realistic success vs. complication probabilities).
+2. **Do NOT waste points on irrelevant billing, insurance, or salary questions** unless the user specifically raised financial concerns.
+3. Adapt to ${jurisdiction.en} standards and norms.
+4. For medical/legal matters, never issue a rigid "do it / don't do it" command—give a sharp, balanced executive verdict on what must be verified first.
+5. Return **ONLY valid JSON** matching this exact schema (no commentary outside the JSON block):
 
 \`\`\`json
 {
   "riskScore": 65,
-  "verdict": "A concise 2-sentence executive verdict summarizing the real risk and the #1 immediate safeguard.",
+  "verdict": "A concise 2-sentence executive verdict tailored specifically to this case and its #1 safeguard.",
   "blackHoles": [
     {
-      "title": "Specific hidden risk or worst-case scenario #1",
-      "detail": "Concrete real-world explanation of what goes wrong or what hidden cost appears.",
+      "title": "Case-specific hidden risk or blind spot #1",
+      "detail": "Concrete explanation grounded directly in the user's story and data.",
       "impact": "Short impact summary"
     }
   ],
   "interrogation": [
     {
-      "question": "Sharp, unexpected question the user must ask the other party verbatim",
-      "greenFlag": "Reassuring answer showing transparency and safety",
-      "redFlag": "Walk-away / pause answer signaling hidden danger"
+      "question": "Sharp, case-specific question the user must ask the doctor or counterparty verbatim",
+      "greenFlag": "Reassuring answer showing real expertise and transparency",
+      "redFlag": "Walk-away / second-opinion red flag answer"
     }
   ],
   "alternatives": [
     {
-      "title": "Practical safety clause or smart alternative #1",
-      "detail": "Actionable step to de-risk the decision before committing."
+      "title": "Practical safer alternative or verification step #1",
+      "detail": "Actionable step tailored to this exact case before committing."
     }
   ]
 }
 \`\`\`
 
-Important: Include exactly 5 items in blackHoles, exactly 5 items in interrogation, exactly 3 items in alternatives, and an integer riskScore from 5 to 98.`;
+Important: Include exactly 5 items in blackHoles, 5 items in interrogation, 3 items in alternatives, and an integer riskScore from 5 to 98.`;
 }
 
 /**

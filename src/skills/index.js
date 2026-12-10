@@ -111,12 +111,12 @@ export const getSkill = (categoryId) => SKILLS[categoryId];
 const newCaseId = (prefix) => `${prefix}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
 
 /** Runs the skill and returns a dashboard-ready simulation; answers are kept for the bridge. */
-export function runSkill(categoryId, answers, { scenario, jurisdictionId, jurisdictionNote }) {
+export function runSkill(categoryId, answers, { scenario, extraData = '', jurisdictionId, jurisdictionNote }) {
   const skill = SKILLS[categoryId];
   const evaluation = skill.evaluate(answers, jurisdictionId);
   const caseId = newCaseId(skill.casePrefix);
   const sim = skill.toSimulation(evaluation, { caseId, scenario, jurisdictionId, jurisdictionNote });
-  return { ...sim, skillReport: { ...sim.skillReport, answers } };
+  return { ...sim, extraData, skillReport: { ...sim.skillReport, answers } };
 }
 
 /** Rebuilds the prompt from a saved simulation, so it also works from the archive. */
@@ -124,7 +124,15 @@ export function buildSkillPrompt(simulation, jurisdiction, lang) {
   const skill = SKILLS[simulation.categoryId];
   const { answers, caseId } = simulation.skillReport;
   const evaluation = skill.evaluate(answers, simulation.jurisdictionId);
-  return skill.buildPrompt({ caseId, answers, evaluation, jurisdiction, scenario: simulation.scenario, lang });
+  return skill.buildPrompt({
+    caseId,
+    answers,
+    evaluation,
+    jurisdiction,
+    scenario: simulation.scenario,
+    extraData: simulation.extraData || '',
+    lang,
+  });
 }
 
 /** Throws AiReplyError with a code on a bad reply. */

@@ -11,8 +11,8 @@ const ctx = { caseId: 'MD-TEST', scenario: '', jurisdictionId: 'UK', jurisdictio
 const ready = {
   emergency: 'none', explained_diagnosis: 'yes', explained_risks: 'yes', explained_alternatives: 'yes',
   explained_recovery: 'yes', consent_language: 'yes', licence: 'verified', guaranteed: 'no', stop_current: 'no',
-  unapproved: 'no', payment: 'insurer_or_facility', written_estimate: 'yes', total_cost: 2_000, insurance_covers: 0,
-  monthly_income: 3_000, recovery_weeks: 2, liquid_savings: 20_000, home_support: 'yes',
+  unapproved: 'no', payment: 'insurer_or_facility', cost_concern: 'self_or_partial', written_estimate: 'yes',
+  total_cost: 2_000, insurance_covers: 0, monthly_income: 3_000, recovery_weeks: 2, liquid_savings: 20_000, home_support: 'yes',
 };
 
 test('Case 1 — chest pain → emergency only: every other question hidden, emergency label', () => {
@@ -82,4 +82,19 @@ test('Reviewer finding — choosing a doctor is not blocked by questions about a
 test('Reviewer finding — a test package asks why the tests are needed', () => {
   const r = evaluateMedical({ ...ready, subtype: 'tests', explained_tests_reason: 'no' }, 'UK');
   assert.ok(ids(r.redLines).includes('H1_consent_incomplete'));
+});
+
+test('Fully insured US patient is not asked for salary, savings, or out-of-pocket cost', () => {
+  const answers = {
+    emergency: 'none', subtype: 'surgery', explained_diagnosis: 'yes', explained_risks: 'yes',
+    explained_alternatives: 'yes', explained_recovery: 'yes', consent_language: 'yes',
+    second_opinion: 'agrees', licence: 'verified', guaranteed: 'no', unapproved: 'no',
+    stop_current: 'no', payment: 'insurer_or_facility', cost_concern: 'covered_full',
+    preauth: 'obtained', in_network: 'all', home_support: 'yes',
+  };
+  const visIds = visibleQuestions(answers, 'US').map((q) => q.id);
+  assert.ok(!visIds.includes('monthly_income'));
+  assert.ok(!visIds.includes('liquid_savings'));
+  assert.ok(!visIds.includes('total_cost'));
+  assert.equal(evaluateMedical(answers, 'US').status, STATUS.GO);
 });

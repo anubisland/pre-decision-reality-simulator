@@ -39,16 +39,19 @@ const bullets = (items, pick, lang) => items.map((x) => `- ${pick(x)[lang]}`).jo
 /**
  * @param skill { visibleQuestions, metricLines, intro: {ar,en}, tasks: (portals) => {ar,en}, portals: string[], wording? }
  */
-export function buildPromptText(skill, { caseId, answers, evaluation, jurisdiction, scenario, lang }) {
+export function buildPromptText(skill, { caseId, answers, evaluation, jurisdiction, scenario, extraData, lang }) {
   const ar = lang === 'ar';
   const questions = skill.visibleQuestions(answers, jurisdiction.id);
   const portals = skill.portals.join('، ') || '-';
+  const extraBlock = extraData?.trim()
+    ? `\n${ar ? 'بيانات وتقارير إضافية أرفقها المستخدم' : 'Additional data / reports pasted by user'}:\n"${extraData.trim()}"\n`
+    : '';
 
   return `${skill.intro[lang]}
 
 ${ar ? 'رقم الحالة' : 'Case id'}: ${caseId}
 ${ar ? 'الدولة' : 'Country'}: ${jurisdiction[lang]}
-${ar ? 'وصف المستخدم' : "User's description"}: "${scenario || '-'}"
+${ar ? 'وصف المستخدم لحالته بالتفصيل' : "User's detailed description"}: "${scenario || '-'}"${extraBlock}
 
 ${ar ? 'إجابات المستخدم' : 'User answers'}:
 ${answerLines(questions, answers, lang)}

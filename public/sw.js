@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pdrs-anubisland-v6';
+const CACHE_NAME = 'pdrs-anubisland-v7';
 const CORE_ASSETS = [
   './',
   './index.html',

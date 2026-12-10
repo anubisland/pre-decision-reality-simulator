@@ -327,115 +327,115 @@ export const SIMULATION_TEMPLATES = {
     },
     blackHoles: [
       {
-        title: { ar: 'فواتير المضاعفات والإقامة الإضافية غير المشمولة', en: 'Surprise Billing for Complications or Extra Days' },
+        title: { ar: 'تشخيص غير مكتمل أو وجود سبب آخر خفي للمشكلة', en: 'Incomplete Root-Cause Diagnosis' },
         detail: {
-          ar: 'العرض المبدئي غالباً يغطي العملية فقط، بينما ليلة إضافية بالعناية المركزة أو أدوية خاصة قد تضاعف الفاتورة.',
-          en: 'Initial quotes often exclude extra ICU nights, specialist consults, or complication management.',
+          ar: 'إجراء عملية لعلاج عرض واحد دون التأكد بالفحوصات الدقيقة من سلامة الأعضاء/الأنسجة المحيطة قد يؤدي لعدم تحسن الحالة كما هو متوقع.',
+          en: 'Treating one visible issue without ruling out underlying factors via specialized scans can lead to disappointing outcomes.',
         },
-        impact: { ar: 'تضاعف التكلفة المالية فجأة', en: '2x–3x unexpected medical bill' },
+        impact: { ar: 'عملية جراحية دون تحسن حقيقي متوقع', en: 'Procedure without expected improvement' },
       },
       {
-        title: { ar: 'فترة نقاهة أطول بكثير من الوعود التسويقية', en: 'Underestimated Recovery & Downtime' },
+        title: { ar: 'وجود بديل أحدث أو أقل تدخلاً لم يُطرح عليك', en: 'Less-Invasive or Modern Alternative Overlooked' },
         detail: {
-          ar: 'العودة للعمل والحياة الطبيعية قد تستغرق أسابيع أو شهوراً مع جلسات علاج طبيعي غير محسوبة.',
-          en: 'True return to work and mobility may take weeks longer plus unbudgeted physical therapy.',
+          ar: 'بعض الأطباء يوصون بالإجراء التقليدي الذي اعتادوا عليه رغم وجود تقنيات جزئية أو تحفظية أسرع تعافياً وأقل مضاعفات خاصة مع التقدم في السن.',
+          en: 'Doctors sometimes recommend traditional full procedures when partial or conservative techniques carry lower risk and faster recovery.',
         },
-        impact: { ar: 'تعطل عن العمل وضغط نفسي ومادي', en: 'Lost income & prolonged downtime' },
+        impact: { ar: 'مخاطرة جراحية أعلى من اللازم', en: 'Unnecessarily invasive risk' },
       },
       {
-        title: { ar: 'تضارب المصالح في التوصية بالجراحة فوراً', en: 'Over-Treatment / Financial Incentive Bias' },
+        title: { ar: 'فترة نقاهة وتعافٍ أطول وأصعب من التوقعات', en: 'Longer & Harder Recovery Than Expected' },
         detail: {
-          ar: 'بعض المراكز التجارية تفضّل الحل الجراحي السريع رغم وجود بدائل تحفظية أو دوائية فعّالة وأقل خطورة.',
-          en: 'Commercial clinics may push elective surgery when conservative therapy could work safely.',
+          ar: 'التعافي الكامل والالتزام بالقطرات/الأدوية والمتابعات قد يمتد لشهور طويلة ويحتاج دعماً يومياً ومراقبة دقيقة.',
+          en: 'Full stabilization and strict medication/follow-up regimens can span months and require careful daily support.',
         },
-        impact: { ar: 'إجراء غير ضروري لا يمكن التراجع عنه', en: 'Irreversible unnecessary procedure' },
+        impact: { ar: 'تأثير ممتد على جودة الحياة اليومية', en: 'Prolonged impact on daily life' },
       },
       {
-        title: { ar: 'ضعف تجهيزات الطوارئ في العيادات الصغيرة', en: 'Inadequate Emergency Infrastructure' },
+        title: { ar: 'مضاعفات خاصة بالتاريخ المرضي أو العمليات السابقة', en: 'Complications Linked to Prior Procedures or Age' },
         detail: {
-          ar: 'إجراء عملية تحت تخدير كلي في مركز يفتقر لوحدة عناية مركزة أو بنك دم يعرّض المريض لمخاطر النقل الطارئ.',
-          en: 'Undergoing general anesthesia in a clinic without ICU/blood bank adds dangerous transfer delays.',
+          ar: 'وجود عملية سابقة لم تنجح أو أمراض مزمنة (كالسكر أو الضغط) يغيّر نسب النجاح والرفض ويستدعي خطة مخصصة من استشاري تخصص دقيق.',
+          en: 'Prior failed surgeries, age, or chronic conditions alter success and complication rates and require sub-specialist planning.',
         },
-        impact: { ar: 'خطر صحي جسيم في حالات الطوارئ', en: 'Severe emergency safety risk' },
+        impact: { ar: 'احتمال تكرار الفشل أو الحاجة لتدخل إضافي', en: 'Risk of repeat failure or re-intervention' },
       },
       {
-        title: { ar: 'غياب متابعة الطبيب نفسه بعد العملية', en: 'Disappearing Post-Op Follow-Up' },
+        title: { ar: 'مقارنة خطر إجراء العملية مقابل خطر الانتظار', en: 'Risk of Surgery vs. Risk of Waiting' },
         detail: {
-          ar: 'في بعض المراكز يجري الطبيب الشهير العملية ثم يترك المتابعة لمساعدين غير مطلعين على تفاصيل حالتك.',
-          en: 'Senior surgeons sometimes hand off all post-op care to junior staff unfamiliar with your case.',
+          ar: 'أحياناً لا يوضح الطبيب بوضوح: ماذا سيحدث لو لم أجرِ العملية الآن؟ هل الحالة ستتدهور أم ستظل مستقرة؟',
+          en: 'Patients are rarely told clearly what happens if they wait or decline surgery—whether the condition worsens or stays stable.',
         },
-        impact: { ar: 'تأخر اكتشاف المضاعفات المبكرة', en: 'Delayed detection of complications' },
+        impact: { ar: 'قرار تحت الضغط دون رؤية الصورة الكاملة', en: 'Rushed choice without full risk/benefit picture' },
       },
     ],
     interrogation: [
       {
         question: {
-          ar: 'ما هي البدائل غير الجراحية لحالتي، وماذا سيحدث لو أجّلت هذا الإجراء 3 أشهر؟',
-          en: 'What non-surgical alternatives exist, and what happens if I wait 3 months?',
+          ar: 'هل الفحوصات والأشعة المتخصصة أثبتت أن هذا هو السبب الوحيد للمشكلة، وتم استبعاد أي سبب آخر يمنع التحسن بعد العملية؟',
+          en: 'Have specialized scans confirmed this is the sole cause, and ruled out any other issue that could limit recovery?',
         },
         greenFlag: {
-          ar: 'يشرح البدائل بموضوعية ويوضح هل التأجيل آمن أم لا بالأدلة الطبية.',
-          en: 'Objectively explains conservative options and whether waiting is clinically safe.',
+          ar: 'يعرض لك نتائج الأشعة المتخصصة ويشرح بدقة كيف استبعد الأسباب الأخرى.',
+          en: 'Walks you through specialized scan results and clearly explains how other causes were ruled out.',
         },
         redFlag: {
-          ar: 'يخوّفك أو يضغط لحجز غرفة العمليات "هذا الأسبوع قبل انتهاء العرض".',
-          en: 'Uses fear tactics or promotional urgency to book immediately.',
+          ar: 'يجيب بعموميات مثل "نعمل العملية الأول وبعدين نشوف التحسن".',
+          en: 'Gives vague answers like "let’s do the surgery first and see how it improves."',
         },
       },
       {
         question: {
-          ar: 'كم عملية مماثلة تماماً أجريتها شخصياً خلال آخر 12 شهراً، وما نسبة المضاعفات؟',
-          en: 'How many of this exact procedure have you personally performed in the last 12 months, and what is your complication rate?',
+          ar: 'هل توجد طريقة أحدث أو أقل تدخلاً (إجراء جزئي أو علاج تحفظي) تناسب عمري وحالتي أفضل من الإجراء الكلي؟',
+          en: 'Is there a newer, partial, or less-invasive technique better suited for my age and history?',
         },
         greenFlag: {
-          ar: 'يجيب بأرقام واقعية واضحة ويشرح كيف يتعامل مع المضاعفات إن حدثت.',
-          en: 'Gives transparent volume figures and explains complication protocols calmly.',
+          ar: 'يقارن بموضوعية بين الإجراء الكلي والجزئي والبدائل ويوضح لماذا يناسبك أحدهما.',
+          en: 'Objectively compares partial, full, and non-surgical options tailored to your age and history.',
         },
         redFlag: {
-          ar: 'يدّعي أن "نسبة النجاح 100% ولا توجد أي مضاعفات أبداً".',
-          en: 'Claims "100% success rate with zero possible complications."',
+          ar: 'يتجاهل السؤال أو يصر على طريقة واحدة دون شرح سبب استبعاد البدائل.',
+          en: 'Dismisses alternatives without explaining why they don’t apply to your case.',
         },
       },
       {
         question: {
-          ar: 'هل ستجري أنت العملية بنفسك من البداية للنهاية ومن هو طبيب التخدير؟',
-          en: 'Will you personally perform the entire procedure, and who is the anesthesiologist?',
+          ar: 'بناءً على عمري وتاريخي مع العملية السابقة، ما نسبة التحسن الواقعية وما نسبة حدوث مضاعفات أو رفض؟',
+          en: 'Given my age and prior surgery history, what is the realistic improvement rate vs. complication/rejection rate?',
         },
         greenFlag: {
-          ar: 'يؤكد دوره الكامل ويسمح لك بمقابلة طبيب التخدير قبل الإجراء.',
-          en: 'Confirms direct role and arranges a pre-op anesthesia consult.',
+          ar: 'يقدم أرقاماً واقعية مبنية على حالات مشابهة لعمرك وتاريخك الطبي.',
+          en: 'Shares realistic probabilities tailored to patients with your exact age and history.',
         },
         redFlag: {
-          ar: 'يجيب بإجابات غامضة مثل "فريقي كله ممتاز".',
-          en: 'Gives vague answers like "my whole team handles it."',
+          ar: 'يقول "بسيطة ومضمونة 100%" دون مناقشة تاريخك الطبي.',
+          en: 'Says "it’s simple and 100% guaranteed" without addressing your history.',
         },
       },
       {
         question: {
-          ar: 'هل يمكنني الحصول على عرض سعر مكتوب يشمل المستشفى، التخدير، المستلزمات، وزيارات المتابعة؟',
-          en: 'Can I receive a written itemized quote covering facility, anesthesia, implants, and follow-ups?',
+          ar: 'ماذا سيحدث لحالتي بالضبط لو أجّلت العملية 3–6 أشهر أو قررت عدم إجرائها الآن؟',
+          en: 'What specifically happens if I postpone this procedure 3–6 months or choose not to do it right now?',
         },
         greenFlag: {
-          ar: 'يقدم عرضاً مكتوباً واضحاً ويحدد ما هو مشمول وما هو خارج الباقة.',
-          en: 'Provides a written itemized breakdown clearly noting exclusions.',
+          ar: 'يوضح بهدوء هل التأجيل آمن أم يؤدي لتدهور تدريجي بالأدلة الطبية.',
+          en: 'Calmly explains whether waiting is safe or carries specific progression risks.',
         },
         redFlag: {
-          ar: 'يرفض الكتابة أو يقول "حسب ما نحتاجه داخل الغرفة".',
-          en: 'Refuses written estimates or leaves major items open-ended.',
+          ar: 'يمارس ضغطاً نفسياً أو تخويفاً دون شرح علمي واضح.',
+          en: 'Uses fear or urgency without clear clinical reasoning.',
         },
       },
       {
         question: {
-          ar: 'ما خطة الطوارئ لو حدثت مضاعفات ليلاً بعد خروجي للمنزل، ومن أتصل به؟',
-          en: 'What is the 24/7 emergency protocol if complications happen after discharge, and who do I call?',
+          ar: 'كم حالة مماثلة لحالتي (بعد فشل عملية سابقة وفي مثل عمري) أجريتها شخصياً خلال العام الماضي، وما خطة المتابعة؟',
+          en: 'How many cases like mine (after a prior complication and at my age) have you personally performed in the past year, and what is the follow-up plan?',
         },
         greenFlag: {
-          ar: 'يعطيك رقم طوارئ مباشر، علامات إنذار واضحة، وخطة دخول مستشفى معتمد.',
-          en: 'Provides direct emergency contact, clear red-flag symptoms, and hospital admission plan.',
+          ar: 'خبرة واضحة في التخصص الدقيق وخطة متابعة مكتوبة وطويلة المدى.',
+          en: 'Strong sub-specialist track record and a clear long-term follow-up protocol.',
         },
         redFlag: {
-          ar: 'يقول "توجه لأي طوارئ قريبة منك".',
-          en: 'Says "just go to whatever ER is nearest to you."',
+          ar: 'يتوتر من السؤال أو يفتقر لخبرة التخصص الدقيق في الحالات المعقدة.',
+          en: 'Gets defensive or lacks sub-specialist volume in complex cases.',
         },
       },
     ],

@@ -158,10 +158,17 @@ export const UI_TEXT = {
     categoriesHeading: 'أو اختر مجال قرارك (8 مسارات متخصصة)',
     categoriesSubheading: 'كل مسار مزوّد بأسئلة تشخيصية دقيقة وسيناريوهات واقعية مخصصة لبلدك.',
     trySample: 'جرّب مثالاً جاهزاً',
-    // Context Scanner
-    scannerBadge: 'ماسح السياق السريع (60 ثانية)',
-    scannerTitle: '4 أسئلة سريعة لكشف النقاط العمياء',
-    scannerSubtitle: 'إجاباتك تضبط درجة المخاطرة وتخصّص التقرير لحالتك الفعلية.',
+    // Context Scanner (Listen First)
+    scannerBadge: 'الاستماع لحالتك أولاً',
+    scannerTitle: 'احكِ لنا تفاصيل حالتك أو قرارك أولاً',
+    scannerSubtitle:
+      'اكتب أو تحدث بصوتك بحرية كاملة عن وضعك، وأضف أي تقارير أو أرقام أو تاريخ سابق حتى يكون التحليل والأسئلة مفصّلة على حالتك الحقيقية.',
+    caseStoryLabel: '1. احكِ قصتك أو مشكلتك بالتفصيل (مهم جداً)',
+    extraDataLabel: '2. بيانات إضافية / تقارير / أرقام (اختياري)',
+    uploadReportBtn: 'استيراد ملف نصي (.txt)',
+    optionalChecksTitle: '3. أسئلة تشخيصية مساعدة (اختيارية)',
+    optionalChecksSub: 'يمكنك الإجابة عليها أو تركها والانتقال مباشرة للتحليل العميق لحالتك.',
+    storyRequiredHint: 'اكتب أو أمْلِ تفاصيل حالتك أولاً حتى نُعدّ لك تحليلاً حقيقياً مخصصاً لك.',
     backToHub: 'العودة للرئيسية',
     questionProgress: 'سؤال',
     of: 'من',
@@ -292,10 +299,17 @@ export const UI_TEXT = {
     categoriesHeading: 'Or choose your decision track (8 specialized areas)',
     categoriesSubheading: 'Each track includes tailored diagnostic questions and country-aware reality checks.',
     trySample: 'Try a sample scenario',
-    // Context Scanner
-    scannerBadge: 'Rapid Context Scanner (60 Seconds)',
-    scannerTitle: '4 quick questions to expose blind spots',
-    scannerSubtitle: 'Your answers calibrate the Risk Score and customize the reality report.',
+    // Context Scanner (Listen First)
+    scannerBadge: 'We Listen to Your Case First',
+    scannerTitle: 'Tell us your exact situation & details first',
+    scannerSubtitle:
+      'Type or dictate your full story and paste any reports, test results, or numbers so the analysis and questions are built around YOUR real case.',
+    caseStoryLabel: '1. Describe your situation or problem in full',
+    extraDataLabel: '2. Extra data, reports, numbers, or history (optional)',
+    uploadReportBtn: 'Load text file (.txt)',
+    optionalChecksTitle: '3. Optional quick context checks',
+    optionalChecksSub: 'Answer these if helpful, or jump straight to your custom AI deep analysis.',
+    storyRequiredHint: 'Please describe your case first so we can tailor the analysis to you.',
     backToHub: 'Back to Hub',
     questionProgress: 'Question',
     of: 'of',

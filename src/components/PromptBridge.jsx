@@ -84,6 +84,7 @@ export default function PromptBridge({
   categoryId,
   jurisdictionId,
   scenario,
+  extraData,
   scannerAnswers,
   skillSimulation, // set for skill-based cards: prompt and import come from the skill
   onBack,
@@ -123,12 +124,13 @@ export default function PromptBridge({
         ? buildSkillPrompt(skillSimulation, jurisdiction, lang)
         : buildExternalAiPrompt({
             scenario,
+            extraData,
             categoryId,
             jurisdictionId,
             scannerAnswers,
             lang,
           }),
-    [skillSimulation, jurisdiction, scenario, categoryId, jurisdictionId, scannerAnswers, lang]
+    [skillSimulation, jurisdiction, scenario, extraData, categoryId, jurisdictionId, scannerAnswers, lang]
   );
 
   const copyPromptText = async () => {
