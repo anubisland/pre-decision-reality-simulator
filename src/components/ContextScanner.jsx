@@ -9,7 +9,9 @@ import {
   Wand2,
   Mic,
   MicOff,
-  Upload,
+  Paperclip,
+  FileText,
+  X,
   MessageSquarePlus,
   ChevronDown,
   ChevronUp,
@@ -26,6 +28,8 @@ export default function ContextScanner({
   onScenarioChange,
   extraData,
   onExtraDataChange,
+  attachedFiles = [],
+  onAttachedFilesChange,
   isSimulating,
   onBack,
   onComplete,
@@ -52,19 +56,44 @@ export default function ContextScanner({
   };
 
   const handleFileUpload = (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const content = typeof reader.result === 'string' ? reader.result : '';
-      if (content.trim()) {
-        onExtraDataChange(
-          extraData ? `${extraData}\n\n--- ${file.name} ---\n${content}` : content
-        );
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+
+    const newMedia = [];
+    for (const file of files) {
+      const isText =
+        file.type.startsWith('text/') || /\.(txt|md|csv)$/i.test(file.name);
+      if (isText && onExtraDataChange) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const content = typeof reader.result === 'string' ? reader.result : '';
+          if (content.trim()) {
+            onExtraDataChange((prev) =>
+              prev ? `${prev}\n\n--- ${file.name} ---\n${content}` : content
+            );
+          }
+        };
+        reader.readAsText(file);
+      } else {
+        const isImage = file.type.startsWith('image/');
+        newMedia.push({
+          id: `${file.name}_${file.size}_${Date.now()}_${Math.random()}`,
+          name: file.name,
+          isImage,
+          previewUrl: isImage ? URL.createObjectURL(file) : null,
+        });
       }
-    };
-    reader.readAsText(file);
+    }
+
+    if (newMedia.length > 0 && onAttachedFilesChange) {
+      onAttachedFilesChange([...attachedFiles, ...newMedia]);
+    }
     e.target.value = '';
+  };
+
+  const handleRemoveFile = (id) => {
+    if (!onAttachedFilesChange) return;
+    onAttachedFilesChange(attachedFiles.filter((f) => f.id !== id));
   };
 
   const collectOrderedAnswers = () =>
@@ -203,20 +232,62 @@ export default function ContextScanner({
               <input
                 ref={fileInputRef}
                 type="file"
-                accept=".txt,.md,.csv"
+                multiple
+                accept="image/*,.pdf,.txt,.md,.csv"
                 onChange={handleFileUpload}
                 className="hidden"
               />
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-slate-100"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-sky-200 bg-sky-50 px-3 py-1.5 text-xs font-bold text-sky-900 transition hover:bg-sky-100"
               >
-                <Upload className="h-3.5 w-3.5 text-sky-600" />
-                <span>{t.uploadReportBtn}</span>
+                <Paperclip className="h-3.5 w-3.5 text-sky-600" />
+                <span>
+                  {lang === 'ar'
+                    ? 'إرفاق صور (أشعة / تقارير / مستندات) أو PDF'
+                    : 'Attach Photos (Scans / Reports / Docs) or PDF'}
+                </span>
               </button>
             </div>
           </div>
+
+          {attachedFiles.length > 0 && (
+            <div className="mb-3 rounded-2xl border border-amber-200 bg-amber-50/70 p-3">
+              <div className="flex flex-wrap gap-2">
+                {attachedFiles.map((f) => (
+                  <div
+                    key={f.id}
+                    className="flex items-center gap-2 rounded-xl border border-amber-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 shadow-2xs"
+                  >
+                    {f.isImage && f.previewUrl ? (
+                      <img
+                        src={f.previewUrl}
+                        alt={f.name}
+                        className="h-8 w-8 rounded-lg object-cover"
+                      />
+                    ) : (
+                      <FileText className="h-5 w-5 text-amber-600" />
+                    )}
+                    <span className="max-w-[140px] truncate">{f.name}</span>
+                    <button
+                      type="button"
+                      onClick={() => handleRemoveFile(f.id)}
+                      className="rounded-full p-0.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                      aria-label="Remove"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-2 text-[11px] font-medium text-amber-900">
+                {lang === 'ar'
+                  ? 'تم تسجيل مرفقاتك في البرومبت تلقائياً — وعند فتح ChatGPT أو Gemini ارفع هذه الصور هناك عبر أيقونة المشبك 📎 ليقرأها الذكاء الاصطناعي بدقة مع قصتك.'
+                  : 'Your attachments are noted in the prompt — once ChatGPT or Gemini opens, upload these same images/PDFs via the 📎 icon so the AI reads them directly.'}
+              </p>
+            </div>
+          )}
 
           <textarea
             id="extra-data-input"

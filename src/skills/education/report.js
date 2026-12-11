@@ -67,21 +67,21 @@ const intro = {
 };
 
 const tasks = (portals) => ({
-  ar: `المطلوب:
-1. ناقش حكمنا: أقوى حجة ضده، وأي أرقام تبدو غير منطقية.
+  ar: `المطلوب (مع التركيز أولاً وقبل كل شيء على جوهر القرار التعليمي وقصة المستخدم والبيانات/المرفقات التي قدمها):
+1. ركّز على جودة البرنامج واعتماده وملاءمته لهدف المستخدم الفعلي (ولا تضيع التحليل في أسئلة مالية إذا كان مغطى بمنحة أو غير قلق بشأن الرسوم). ناقش حكمنا: أقوى حجة ضده، وأي أرقام تبدو غير منطقية.
 2. إن ذكر المستخدم اسم الجامعة أو المدرسة: هل هي معتمدة ومعروفة؟ وهل لها سمعة "مصنع شهادات"؟ واذكر أين يتحقق بنفسه (${portals}).
 3. مستقبل هذا التخصص في سوق العمل في هذه الدولة، ومتوسط الرواتب (مع ذكر أن معلوماتك قد تكون قديمة).
-4. إن لصق المستخدم خطاب القبول أو سياسة الاسترداد أسفل هذه الرسالة فراجعها.
-5. بدائل أقل تكلفة (2 إلى 3): منح، جامعة حكومية، دراسة جزئية، برنامج معتمد أرخص.
-6. أسئلة يطرحها على الجامعة أو المدرسة (5 أسئلة).
+4. إن لصق المستخدم خطاب القبول أو سياسة الاسترداد أو أرفق مستندات فراجعها بدقة.
+5. بدائل عملية أقوى أو أقل مخاطرة (2 إلى 3): منح، جامعة حكومية، دراسة جزئية، برنامج معتمد أرخص.
+6. أسئلة حادة يطرحها على الجامعة أو المدرسة أو الخريجين (5 أسئلة).
 قيود: لا تخترع اعتمادات أو أرقاماً، وقل "يحتاج تحقق" عند الشك. اكتب بالعربية.`,
-  en: `Tasks:
-1. Challenge our verdict: the strongest argument against it, and any figures that look implausible.
+  en: `Tasks (focus FIRST and foremost on the user's actual educational goal, story, and any pasted/attached documents):
+1. Focus first on programme quality, accreditation, and fit for the user's real goal (do not derail into generic tuition questions if funded by a scholarship or not a concern). Challenge our verdict: the strongest argument against it, and any figures that look implausible.
 2. If the user named the university or school: is it accredited and reputable, or known as a degree mill? Name where to check (${portals}).
 3. The job outlook and typical pay for this field in this country (say your data may be dated).
-4. If the user pasted an admission letter or refund policy below this message, review it.
-5. Cheaper alternatives (2 to 3): scholarships, a public university, part-time study, a cheaper accredited programme.
-6. Questions to ask the university or school (5).
+4. If the user pasted an admission letter, refund policy, or attached documents, review them closely.
+5. Practical stronger or lower-risk alternatives (2 to 3): scholarships, a public university, part-time study, a cheaper accredited programme.
+6. Sharp questions to ask the university, school, or alumni (5).
 Constraints: do not invent accreditations or figures; say "needs verification" when unsure. Answer in English.`,
 });
 

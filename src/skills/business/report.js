@@ -73,20 +73,20 @@ const intro = {
 };
 
 const tasks = (portals) => ({
-  ar: `المطلوب:
-1. ناقش حكمنا: أقوى حجة ضده، وأي أرقام في الخطة تبدو متفائلة أو غير منطقية.
-2. إن لصق المستخدم خطة عمل أو عقد شراكة أسفل هذه الرسالة فراجعه: الحصص، الأدوار، الأرباح، الخروج، حل الخلافات، التحكم في المال.
+  ar: `المطلوب (مع التركيز أولاً وقبل كل شيء على جوهر المشروع أو الشراكة وقصة المستخدم والبيانات/المرفقات):
+1. ركّز على نموذج العمل الفعلي، وهيكلة الشراكة أو الاستثمار، والمخاطر التشغيلية الحقيقية في قصة المستخدم. ناقش حكمنا: أقوى حجة ضده، وأي أرقام في الخطة تبدو متفائلة أو غير منطقية.
+2. إن لصق المستخدم خطة عمل أو عقد شراكة أو أرفق مستندات فراجعها بدقة: الحصص، الأدوار، الأرباح، الخروج، حل الخلافات، التحكم في المال.
 3. إن ذُكر اسم شركة استثمار: هل لها سمعة نصب معروفة؟ واذكر أين يتحقق المستخدم بنفسه (${portals}).
 4. مخاطر إضافية خاصة بهذا النشاط وهذه الدولة (3 إلى 5).
-5. أسئلة محددة يطرحها على الشريك أو البائع أو صاحب العرض (5 أسئلة).
+5. أسئلة محددة وحادة يطرحها على الشريك أو البائع أو صاحب العرض (5 أسئلة).
 6. بدائل أقل خطراً (2 إلى 3): البدء أصغر، تجربة بيع، شراكة بشروط أوضح.
 قيود: لا تخترع أرقاماً أو قوانين، وقل "يحتاج تحقق" عند الشك. لا تقدّم نصيحة استثمارية شخصية. اكتب بالعربية.`,
-  en: `Tasks:
-1. Challenge our verdict: the strongest argument against it, and any plan figures that look optimistic or implausible.
-2. If the user pasted a business plan or partnership agreement below this message, review it: shares, roles, profit split, exit, deadlock, control of money.
+  en: `Tasks (focus FIRST and foremost on the user's actual business/partnership story and any pasted/attached documents):
+1. Focus first on the real business model, governance/partnership structure, and operational blind spots in the user's case. Challenge our verdict: the strongest argument against it, and any plan figures that look optimistic or implausible.
+2. If the user pasted a business plan, partnership agreement, or attached documents, review them closely: shares, roles, profit split, exit, deadlock, control of money.
 3. If an investment firm is named: does it have a known scam reputation? Name where the user can check it (${portals}).
 4. Extra risks specific to this activity and country (3 to 5).
-5. Specific questions to ask the partner, seller or promoter (5).
+5. Sharp, specific questions to ask the partner, seller or promoter (5).
 6. Lower-risk alternatives (2 to 3): start smaller, run a pilot, a partnership with clearer terms.
 Constraints: do not invent numbers or laws; say "needs verification" when unsure. No personal investment advice. Answer in English.`,
 });

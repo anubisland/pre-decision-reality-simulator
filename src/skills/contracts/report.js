@@ -64,19 +64,19 @@ const intro = {
 };
 
 const tasks = (portals) => ({
-  ar: `المطلوب:
-1. ناقش حكمنا: أقوى حجة ضده، وأي مدخلات تبدو غير منطقية.
-2. إن لصق المستخدم بنوداً من العقد أسفل هذه الرسالة فراجعها بنداً بنداً، واقترح صياغة أكثر أماناً: الفائدة والرسوم، التعجيل بالاستحقاق، السداد المبكر، الضمانات والشيكات، التجديد التلقائي، الاختصاص القضائي.
+  ar: `المطلوب (مع التركيز أولاً وقبل كل شيء على جوهر العقد أو الالتزام وقصة المستخدم والبنود/المرفقات):
+1. ركّز على المخاطر القانونية والتعاقدية الفعلية في حالة المستخدم أولاً. ناقش حكمنا: أقوى حجة ضده، وأي مدخلات تبدو غير منطقية.
+2. إن لصق المستخدم بنوداً من العقد أو أرفق صوراً/مستندات فراجعها بنداً بنداً، واقترح صياغة أكثر أماناً: الفائدة والرسوم، التعجيل بالاستحقاق، السداد المبكر، الضمانات والشيكات، التجديد التلقائي، الاختصاص القضائي.
 3. مخاطر إضافية خاصة بهذه الحالة وهذه الدولة (3 إلى 5).
-4. أسئلة محددة يطرحها المستخدم على المُقرض أو البائع أو المقترض (5 أسئلة).
+4. أسئلة محددة وحادة يطرحها المستخدم على المُقرض أو البائع أو الطرف الآخر (5 أسئلة).
 5. بدائل عملية (2 إلى 3): مبلغ أقل، جهة أرخص، ادخار، ضمان محدود بدل مفتوح.
 6. اذكر أي قانون أو حد تعتقد أنه تغيّر.
 قيود: لا تخترع قوانين أو عقوبات أو أرقاماً، وقل "يحتاج تحقق من محامٍ" عند الشك. لا تقدّم نصيحة استثمارية. اذكر الجهات الرسمية بالاسم (${portals}). اكتب بالعربية.`,
-  en: `Tasks:
-1. Challenge our verdict: the strongest argument against it, and any inputs that look implausible.
-2. If the user pasted contract clauses below this message, review them one by one and suggest safer wording: interest and fees, acceleration, early repayment, securities and cheques, auto-renewal, jurisdiction.
+  en: `Tasks (focus FIRST and foremost on the user's actual contract/commitment, story, and any pasted/attached clauses):
+1. Focus first on the concrete legal and contractual traps in the user's actual case. Challenge our verdict: the strongest argument against it, and any inputs that look implausible.
+2. If the user pasted contract clauses or attached documents, review them one by one and suggest safer wording: interest and fees, acceleration, early repayment, securities and cheques, auto-renewal, jurisdiction.
 3. Extra risks specific to this case and country (3 to 5).
-4. Specific questions the user should ask the lender, seller or borrower (5).
+4. Sharp, specific questions the user should ask the lender, seller or counterparty (5).
 5. Practical alternatives (2 to 3): a smaller amount, a cheaper lender, saving first, a capped instead of open guarantee.
 6. Name any law or cap you believe has changed.
 Constraints: do not invent laws, penalties or numbers; say "needs a lawyer to verify" when unsure. No investment advice. Name official bodies (${portals}). Answer in English.`,

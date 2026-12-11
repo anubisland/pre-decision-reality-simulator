@@ -128,7 +128,9 @@ export default function ShareableRiskCard({ lang, simulation }) {
     ctx.font = 'bold 20px Cairo, Plus Jakarta Sans, sans-serif';
     ctx.fillText(t.topWarningLabel, xAnchor, 252);
     drawWrapped(
-      `${topWarning?.title[lang]} — ${topWarning?.detail[lang]}`,
+      topWarning?.detail?.[lang]?.trim()
+        ? `${topWarning.title[lang]} — ${topWarning.detail[lang]}`
+        : `${topWarning?.title?.[lang] || ''}`,
       292,
       width - 210,
       32,

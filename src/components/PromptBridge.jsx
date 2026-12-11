@@ -120,21 +120,32 @@ export default function PromptBridge({
   const selectedAi =
     AI_PROVIDERS.find((p) => p.id === selectedAiId) || AI_PROVIDERS[0];
 
+  const effectiveAttachedNames = useMemo(() => {
+    if (attachedFiles.length > 0) return attachedFiles.map((f) => f.name);
+    if (Array.isArray(skillSimulation?.attachedFileNames) && skillSimulation.attachedFileNames.length > 0) {
+      return skillSimulation.attachedFileNames;
+    }
+    return [];
+  }, [attachedFiles, skillSimulation]);
+
   const generatedPrompt = useMemo(
     () =>
       skillSimulation
-        ? buildSkillPrompt(skillSimulation, jurisdiction, lang)
+        ? buildSkillPrompt(skillSimulation, jurisdiction, lang, {
+            extraData,
+            attachedFileNames: effectiveAttachedNames,
+          })
         : buildExternalAiPrompt({
             scenario,
             extraData,
-            attachedFileNames: attachedFiles.map((f) => f.name),
+            attachedFileNames: effectiveAttachedNames,
             categoryId,
             jurisdictionId,
             scannerAnswers,
             lang,
             mode: promptMode,
           }),
-    [skillSimulation, jurisdiction, scenario, extraData, attachedFiles, categoryId, jurisdictionId, scannerAnswers, lang, promptMode]
+    [skillSimulation, jurisdiction, scenario, extraData, effectiveAttachedNames, categoryId, jurisdictionId, scannerAnswers, lang, promptMode]
   );
 
   const copyPromptText = async () => {
@@ -329,11 +340,11 @@ export default function PromptBridge({
         />
 
         {/* Reminder if user attached photos/PDFs */}
-        {attachedFiles.length > 0 && (
+        {effectiveAttachedNames.length > 0 && (
           <div className="mt-3 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-xs font-semibold text-amber-950">
             {lang === 'ar'
-              ? `📎 تذكير مهم: لديك (${attachedFiles.length}) صور/ملفات مرفقة (${attachedFiles.map((f) => f.name).join('، ')}). بعد فتح ${selectedAi.name} الصق البرومبت ثم ارفع نفس الصور عبر أيقونة المشبك 📎 ليقرأها الذكاء الاصطناعي.`
-              : `📎 Reminder: You attached ${attachedFiles.length} file(s) (${attachedFiles.map((f) => f.name).join(', ')}). Once ${selectedAi.name} opens, paste the prompt and upload those images/PDFs via the 📎 button.`}
+              ? `📎 تذكير مهم: لديك (${effectiveAttachedNames.length}) صور/ملفات مرفقة (${effectiveAttachedNames.join('، ')}). بعد فتح ${selectedAi.name} الصق البرومبت ثم ارفع نفس الصور عبر أيقونة المشبك 📎 ليقرأها الذكاء الاصطناعي.`
+              : `📎 Reminder: You attached ${effectiveAttachedNames.length} file(s) (${effectiveAttachedNames.join(', ')}). Once ${selectedAi.name} opens, paste the prompt and upload those images/PDFs via the 📎 button.`}
           </div>
         )}
 

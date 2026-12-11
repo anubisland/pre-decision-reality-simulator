@@ -7,7 +7,6 @@ import {
   ShieldAlert,
   Mic,
   MicOff,
-  Upload,
   Wand2,
   MessageSquarePlus,
   ChevronDown,
@@ -109,8 +108,8 @@ export default function SkillIntake({
         reader.onload = () => {
           const content = typeof reader.result === 'string' ? reader.result : '';
           if (content.trim()) {
-            onExtraDataChange(
-              extraData ? `${extraData}\n\n--- ${file.name} ---\n${content}` : content
+            onExtraDataChange((prev) =>
+              prev ? `${prev}\n\n--- ${file.name} ---\n${content}` : content
             );
           }
         };
@@ -321,7 +320,7 @@ export default function SkillIntake({
             <button
               type="button"
               onClick={() => onDirectPromptBridge(answers)}
-              disabled={!scenario?.trim() && !extraData?.trim() && !answers.subtype}
+              disabled={!scenario?.trim() && !extraData?.trim() && attachedFiles.length === 0 && !answers.subtype}
               className="inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#0d2b57] to-[#1a4b8c] px-5 py-3 text-xs font-bold text-white shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
             >
               <Wand2 className="h-4 w-4 text-amber-300" />

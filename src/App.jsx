@@ -174,6 +174,7 @@ export default function App() {
     const result = runSkill(selectedCategoryId, answers, {
       scenario: scenario.trim(),
       extraData: extraData.trim(),
+      attachedFileNames: attachedFiles.map((f) => f.name),
       jurisdictionId,
       jurisdictionNote: getJurisdictionNote(jurisdictionId, selectedCategoryId),
     });
@@ -238,6 +239,8 @@ export default function App() {
     setSelectedCategoryId(item.categoryId);
     setJurisdictionId(item.jurisdictionId);
     setScenario(item.scenario || '');
+    setExtraData(item.extraData || '');
+    setAttachedFiles([]);
     setView('dashboard');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -409,6 +412,8 @@ export default function App() {
             onScenarioChange={setScenario}
             extraData={extraData}
             onExtraDataChange={setExtraData}
+            attachedFiles={attachedFiles}
+            onAttachedFilesChange={setAttachedFiles}
             isSimulating={isSimulating}
             onBack={() => setView('hub')}
             onComplete={handleCompleteScanner}
@@ -465,9 +470,6 @@ export default function App() {
               className="h-6 w-6 rounded-md"
             />
             <span className="font-bold text-black">{t.byCompany}</span>
-            <span className="rounded-full border border-sky-400/70 bg-white/80 px-2 py-0.5 text-[11px] font-extrabold text-sky-950">
-              v2.3.0
-            </span>
           </div>
           <p className="text-black">{t.footerRights}</p>
         </div>

@@ -77,20 +77,20 @@ const intro = {
 };
 
 const tasks = () => ({
-  ar: `المطلوب:
-1. ناقش التقييم: أقوى حجة ضده، وأي أرقام تبدو غير منطقية.
+  ar: `المطلوب (مع التركيز أولاً وقبل كل شيء على جوهر القرار الحياتي وقصة المستخدم ووضع أسرته والبيانات/المرفقات):
+1. ركّز على الواقع العملي والأسري والقانوني في قصة المستخدم أولاً (ولا تضيع التحليل في أسئلة مالية روتينية إذا لم يكن المال هو مصدر القلق الرئيسي). ناقش التقييم: أقوى حجة ضده، وأي أرقام تبدو غير منطقية.
 2. للهجرة والانتقال: شروط الإقامة الرسمية الحالية لهذه الدولة (للمستخدم ومرافقيه)، وتكاليف المعيشة الواقعية، مع ذكر أن معلوماتك قد تكون قديمة.
-3. للانفصال: الأسئلة التي يجب طرحها على المحامي (الحضانة، النفقة، السكن، الأوراق) دون أي نصيحة قانونية نهائية.
-4. إن لصق المستخدم عقداً أو اتفاقاً أسفل هذه الرسالة فلخّص بنوده المهمة بلغة بسيطة.
-5. خطوات عملية مرتبة زمنياً (5 خطوات).
+3. للانفصال أو الالتزامات الأسرية: الأسئلة الجوهرية التي يجب طرحها على المحامي أو المختص (الحضانة، النفقة، السكن، الأوراق) دون أي نصيحة قانونية نهائية.
+4. إن لصق المستخدم عقداً أو اتفاقاً أو أرفق مستندات فلخّص بنودها المهمة بلغة بسيطة.
+5. خطوات عملية مرتبة زمنياً وخطة رجوع آمنة (5 خطوات).
 6. اذكر أي قاعدة أو رسم تعتقد أنه تغيّر.
 قيود: لا تخترع قوانين أو أرقاماً، وقل "يحتاج تحقق من مصدر رسمي أو محامٍ" عند الشك. اكتب بالعربية.`,
-  en: `Tasks:
-1. Challenge the assessment: the strongest argument against it, and any figures that look implausible.
+  en: `Tasks (focus FIRST and foremost on the user's actual life move, family context, story, and any pasted/attached documents):
+1. Focus first on the practical, family, and legal reality of the user's specific situation (do not derail into generic finance questions if money is not the core concern). Challenge the assessment: the strongest argument against it, and any figures that look implausible.
 2. For emigration or relocation: the current official residence rules for this country (for the user and dependants) and realistic living costs; say your data may be dated.
-3. For a separation: the questions to ask a lawyer (custody, maintenance, housing, documents), without final legal advice.
-4. If the user pasted a contract or agreement below this message, summarise its key terms simply.
-5. Practical steps in time order (5).
+3. For a separation or family commitment: the essential questions to ask a lawyer or specialist (custody, maintenance, housing, documents), without final legal advice.
+4. If the user pasted a contract, agreement, or attached documents, summarise their key terms simply.
+5. Practical steps in time order including a safe fallback plan (5).
 6. Name any rule or fee you believe has changed.
 Constraints: do not invent laws or figures; say "needs an official source or lawyer to verify" when unsure. Answer in English.`,
 });

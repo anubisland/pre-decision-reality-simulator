@@ -110,27 +110,40 @@ export const getSkill = (categoryId) => SKILLS[categoryId];
 
 const newCaseId = (prefix) => `${prefix}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
 
-/** Runs the skill and returns a dashboard-ready simulation; answers are kept for the bridge. */
-export function runSkill(categoryId, answers, { scenario, extraData = '', jurisdictionId, jurisdictionNote }) {
+/** Runs the skill and returns a dashboard-ready simulation; answers, extraData and attachedFileNames are kept for the bridge. */
+export function runSkill(categoryId, answers, { scenario, extraData = '', attachedFileNames = [], jurisdictionId, jurisdictionNote }) {
   const skill = SKILLS[categoryId];
   const evaluation = skill.evaluate(answers, jurisdictionId);
   const caseId = newCaseId(skill.casePrefix);
   const sim = skill.toSimulation(evaluation, { caseId, scenario, jurisdictionId, jurisdictionNote });
-  return { ...sim, extraData, skillReport: { ...sim.skillReport, answers } };
+  return {
+    ...sim,
+    extraData,
+    attachedFileNames: Array.isArray(attachedFileNames) ? attachedFileNames.filter(Boolean) : [],
+    skillReport: { ...sim.skillReport, answers },
+  };
 }
 
 /** Rebuilds the prompt from a saved simulation, so it also works from the archive. */
-export function buildSkillPrompt(simulation, jurisdiction, lang) {
+export function buildSkillPrompt(simulation, jurisdiction, lang, { extraData = '', attachedFileNames = [] } = {}) {
   const skill = SKILLS[simulation.categoryId];
   const { answers, caseId } = simulation.skillReport;
   const evaluation = skill.evaluate(answers, simulation.jurisdictionId);
+  const resolvedExtra = simulation.extraData || extraData || '';
+  const resolvedAttachments =
+    Array.isArray(simulation.attachedFileNames) && simulation.attachedFileNames.length > 0
+      ? simulation.attachedFileNames
+      : Array.isArray(attachedFileNames)
+      ? attachedFileNames
+      : [];
   return skill.buildPrompt({
     caseId,
     answers,
     evaluation,
     jurisdiction,
     scenario: simulation.scenario,
-    extraData: simulation.extraData || '',
+    extraData: resolvedExtra,
+    attachedFileNames: resolvedAttachments,
     lang,
   });
 }

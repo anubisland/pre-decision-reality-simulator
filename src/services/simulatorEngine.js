@@ -736,6 +736,7 @@ export function parseExternalAiResponse({
   const normalizeBlackHole = (b) => {
     if (typeof b === 'string') {
       const { title, detail } = splitStringPair(b);
+      if (!title) return null;
       return { title: toBi(title), detail: toBi(detail), impact: null };
     }
     if (!b || typeof b !== 'object') return null;
@@ -746,6 +747,7 @@ export function parseExternalAiResponse({
       const fallback = Object.values(b).find((v) => typeof v === 'string' && v.trim());
       if (!fallback) return null;
       const pair = splitStringPair(fallback);
+      if (!pair.title) return null;
       return { title: toBi(pair.title), detail: toBi(pair.detail), impact: null };
     }
     return {
@@ -757,7 +759,9 @@ export function parseExternalAiResponse({
 
   const normalizeInterrogation = (q) => {
     if (typeof q === 'string') {
-      return { question: toBi(q), greenFlag: toBi('—'), redFlag: toBi('—') };
+      const clean = q.trim();
+      if (!clean) return null;
+      return { question: toBi(clean), greenFlag: toBi('—'), redFlag: toBi('—') };
     }
     if (!q || typeof q !== 'object') return null;
     const question = pickFirst(q, ['question', 'q', 'ask', 'prompt', 'title', 'text']);
@@ -774,6 +778,7 @@ export function parseExternalAiResponse({
   const normalizeAlternative = (a) => {
     if (typeof a === 'string') {
       const { title, detail } = splitStringPair(a);
+      if (!title) return null;
       return { title: toBi(title), detail: toBi(detail) };
     }
     if (!a || typeof a !== 'object') return null;

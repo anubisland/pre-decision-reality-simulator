@@ -39,19 +39,26 @@ const bullets = (items, pick, lang) => items.map((x) => `- ${pick(x)[lang]}`).jo
 /**
  * @param skill { visibleQuestions, metricLines, intro: {ar,en}, tasks: (portals) => {ar,en}, portals: string[], wording? }
  */
-export function buildPromptText(skill, { caseId, answers, evaluation, jurisdiction, scenario, extraData, lang }) {
+export function buildPromptText(skill, { caseId, answers, evaluation, jurisdiction, scenario, extraData, attachedFileNames = [], lang }) {
   const ar = lang === 'ar';
   const questions = skill.visibleQuestions(answers, jurisdiction.id);
   const portals = skill.portals.join('، ') || '-';
   const extraBlock = extraData?.trim()
     ? `\n${ar ? 'بيانات وتقارير إضافية أرفقها المستخدم' : 'Additional data / reports pasted by user'}:\n"${extraData.trim()}"\n`
     : '';
+  const hasAttachments = Array.isArray(attachedFileNames) && attachedFileNames.length > 0;
+  const attachmentsBlock = hasAttachments
+    ? `\n${ar
+        ? `صور ومستندات مرفقة سيرفعها المستخدم في هذه المحادثة (${attachedFileNames.length}): ${attachedFileNames.join('، ')}\n(مهم: اقرأ محتوى الصور/المستندات المرفقة بدقة وادمجها في تحليلك.)`
+        : `Photos / documents the user will attach in this chat (${attachedFileNames.length}): ${attachedFileNames.join(', ')}\n(Important: read all attached images/PDFs carefully and incorporate them into your analysis.)`
+      }\n`
+    : '';
 
   return `${skill.intro[lang]}
 
 ${ar ? 'رقم الحالة' : 'Case id'}: ${caseId}
 ${ar ? 'الدولة' : 'Country'}: ${jurisdiction[lang]}
-${ar ? 'وصف المستخدم لحالته بالتفصيل' : "User's detailed description"}: "${scenario || '-'}"${extraBlock}
+${ar ? 'وصف المستخدم لحالته بالتفصيل' : "User's detailed description"}: "${scenario || '-'}"${extraBlock}${attachmentsBlock}
 
 ${ar ? 'إجابات المستخدم' : 'User answers'}:
 ${answerLines(questions, answers, lang)}

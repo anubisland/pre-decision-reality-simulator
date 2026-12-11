@@ -61,3 +61,69 @@ test('Reviewer finding — "false" as a string or a missing field is not shown a
     assert.equal(op.agreesWithVerdict, null, String(v));
   }
 });
+
+test('readSecondOpinion & mergeSecondOpinion handle plain string arrays without blank items', () => {
+  const op = readSecondOpinion(
+    reply({
+      caseId,
+      agreesWithVerdict: true,
+      challenge: 'Verify developer escrow status.',
+      extraRisks: [
+        'Hidden delay penalty: contract caps developer delay fee at 1%.',
+        'Unregistered land title risk',
+      ],
+      questionsToAsk: [
+        'Can I inspect the original ministerial decree?',
+        'Is the handover date guaranteed in writing?',
+      ],
+      alternatives: [
+        'Resale ready unit: avoids construction delay altogether.',
+        'Rent and invest for 12 months',
+      ],
+    }),
+    caseId
+  );
+
+  assert.equal(op.extraRisks.length, 2);
+  assert.equal(op.extraRisks[0].title, 'Hidden delay penalty');
+  assert.match(op.extraRisks[0].detail, /caps developer delay fee/);
+  assert.equal(op.extraRisks[1].title, 'Unregistered land title risk');
+  assert.equal(op.extraRisks[1].detail, '');
+
+  assert.equal(op.questionsToAsk.length, 2);
+  assert.equal(op.questionsToAsk[0].question, 'Can I inspect the original ministerial decree?');
+
+  assert.equal(op.alternatives.length, 2);
+  assert.equal(op.alternatives[0].title, 'Resale ready unit');
+  assert.match(op.alternatives[0].detail, /avoids construction delay/);
+  assert.equal(op.alternatives[1].title, 'Rent and invest for 12 months');
+
+  const merged = mergeSecondOpinion(sim, op);
+  assert.equal(merged.engineMode, 'skill_ai');
+  assert.ok(merged.blackHoles.every((b) => b.title.ar.length > 0 && b.title.en.length > 0));
+  assert.ok(merged.interrogation.every((q) => q.question.ar.length > 0));
+  assert.ok(merged.alternatives.every((a) => a.title.ar.length > 0));
+});
+
+test('readSecondOpinion handles alternate key names (name/description, green_flag/red_flag, option/action)', () => {
+  const op = readSecondOpinion(
+    reply({
+      caseId,
+      agreesWithVerdict: false,
+      challenge: 'Check tax arrears first.',
+      extraRisks: [{ name: 'Unpaid Tax Lien', description: 'Transfers to buyer.', consequence: 'High cost' }],
+      questionsToAsk: [{ q: 'Is tax clearance issued?', green_flag: 'Official receipt', red_flag: 'Verbal promise' }],
+      alternatives: [{ option: 'Escrow Holdback', action: 'Hold 10% until clearance.' }],
+    }),
+    caseId
+  );
+
+  assert.equal(op.extraRisks[0].title, 'Unpaid Tax Lien');
+  assert.equal(op.extraRisks[0].detail, 'Transfers to buyer.');
+  assert.equal(op.extraRisks[0].impact, 'High cost');
+  assert.equal(op.questionsToAsk[0].question, 'Is tax clearance issued?');
+  assert.equal(op.questionsToAsk[0].greenFlag, 'Official receipt');
+  assert.equal(op.questionsToAsk[0].redFlag, 'Verbal promise');
+  assert.equal(op.alternatives[0].title, 'Escrow Holdback');
+  assert.equal(op.alternatives[0].detail, 'Hold 10% until clearance.');
+});

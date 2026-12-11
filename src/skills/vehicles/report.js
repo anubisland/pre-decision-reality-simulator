@@ -66,20 +66,20 @@ const intro = {
 };
 
 const tasks = () => ({
-  ar: `المطلوب:
-1. ناقش حكمنا: أقوى حجة ضده، وأي مدخلات تبدو غير منطقية.
-2. إن ذكر المستخدم الموديل والسنة في الوصف: العيوب المعروفة لهذا الموديل، وهل السعر معقول في هذه الدولة الآن (مع ذكر أن معلوماتك قد تكون قديمة).
-3. إن لصق المستخدم تقرير فحص أسفل هذه الرسالة فاشرحه بلغة بسيطة: ما الخطير، وما يمكن إصلاحه وتكلفته التقريبية.
-4. أسئلة محددة يطرحها على البائع (5 أسئلة).
-5. بدائل عملية (2 إلى 3): موديل أوفر، سنة مختلفة، إيجار، مواصلات.
+  ar: `المطلوب (مع التركيز أولاً وقبل كل شيء على جوهر حالة المركبة أو المعدة وقصة المستخدم وتقارير الفحص المرفقة):
+1. ابدأ بفحص صلب الحالة (الحالة الفنية، العيوب الشائعة للموديل، المخاطر الميكانيكية أو القانونية) ولا تضيع التحليل في أسئلة مالية عامة غير مرتبطة بقلق المستخدم. ناقش حكمنا: أقوى حجة ضده، وأي مدخلات تبدو غير منطقية.
+2. إن ذكر المستخدم الموديل والسنة في الوصف: العيوب المعروفة لهذا الموديل، وتوفر قطع الغيار، وهل السعر معقول في هذه الدولة الآن (مع ذكر أن معلوماتك قد تكون قديمة).
+3. إن لصق المستخدم تقرير فحص أو أرفق صوراً فاشرحها بلغة بسيطة: ما الخطير، وما يمكن إصلاحه وتكلفته التقريبية.
+4. أسئلة محددة وحادة يطرحها على البائع أو مركز الفحص (5 أسئلة).
+5. بدائل عملية (2 إلى 3): موديل أوفر أو أكثر اعتمادية، سنة مختلفة، إيجار، مواصلات.
 6. اذكر أي رسم أو قانون تعتقد أنه تغيّر (جمارك، ترخيص، تأمين).
 قيود: لا تخترع أرقاماً أو قوانين، وقل "يحتاج تحقق" عند الشك. اكتب بالعربية.`,
-  en: `Tasks:
-1. Challenge our verdict: the strongest argument against it, and any inputs that look implausible.
-2. If the user named the model and year: known defects of that model, and whether the price is plausible in this country now (say your data may be dated).
-3. If the user pasted an inspection report below this message, explain it simply: what is serious, what is fixable and roughly at what cost.
-4. Specific questions to ask the seller (5).
-5. Practical alternatives (2 to 3): a cheaper model, another year, leasing, public transport.
+  en: `Tasks (focus FIRST and foremost on the actual vehicle/equipment condition, the user's story, and any attached inspection reports):
+1. Focus first on the core technical/legal reality of this vehicle (mechanical defects, accident/lien risk) without derailing into irrelevant generic budget questions. Challenge our verdict: the strongest argument against it, and any inputs that look implausible.
+2. If the user named the model and year: known defects of that model, parts availability, and whether the price is plausible in this country now (say your data may be dated).
+3. If the user pasted an inspection report or attached photos, explain them simply: what is serious, what is fixable and roughly at what cost.
+4. Sharp, specific questions to ask the seller or inspector (5).
+5. Practical alternatives (2 to 3): a more reliable/cheaper model, another year, leasing, public transport.
 6. Name any fee or law you believe has changed (customs, licensing, insurance).
 Constraints: do not invent numbers or laws; say "needs verification" when unsure. Answer in English.`,
 });

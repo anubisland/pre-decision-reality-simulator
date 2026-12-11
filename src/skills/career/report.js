@@ -65,20 +65,20 @@ const intro = {
 };
 
 const tasks = () => ({
-  ar: `المطلوب:
-1. ناقش حكمنا: أقوى حجة ضده، وأي أرقام تبدو غير منطقية.
-2. إن لصق المستخدم عقد العمل أو خطاب العرض أسفل هذه الرسالة فراجعه: التجربة، الإخطار، عدم المنافسة، الغرامات، المكافأة، الحقوق القانونية في هذه الدولة.
-3. هل الراتب المعروض معقول لهذه الوظيفة في هذه الدولة الآن؟ (اذكر أن معلوماتك قد تكون قديمة.)
-4. نص تفاوض قصير ومهذب يستخدمه المستخدم لتحسين العرض.
-5. علامات نصب توظيف في هذا العرض إن وجدت.
+  ar: `المطلوب (مع التركيز أولاً وقبل كل شيء على جوهر القرار المهني وقصة المستخدم وعرض العمل/المرفقات):
+1. ركّز على طبيعة الدور وبيئة العمل ومخاطر المسار المهني في قصة المستخدم أولاً (ولا تكرر أسئلة روتينية غير مرتبطة بقلقه الحقيقي). ناقش حكمنا: أقوى حجة ضده، وأي أرقام تبدو غير منطقية.
+2. إن لصق المستخدم عقد العمل أو خطاب العرض أو أرفق مستندات فراجعها بدقة: التجربة، الإخطار، عدم المنافسة، الغرامات، المكافأة، الحقوق القانونية في هذه الدولة.
+3. هل الراتب والمزايا المعروضة منطقية لهذه الوظيفة في هذه الدولة الآن؟ (اذكر أن معلوماتك قد تكون قديمة.)
+4. نص تفاوض قصير ومهذب يستخدمه المستخدم لتحسين العرض أو تثبيت الوعود كتابياً.
+5. علامات نصب توظيف أو فخاخ خفية في هذا العرض إن وجدت.
 6. اذكر أي قانون عمل تعتقد أنه تغيّر.
 قيود: لا تخترع قوانين أو أرقاماً، وقل "يحتاج تحقق من محامي عمل" عند الشك. اكتب بالعربية.`,
-  en: `Tasks:
-1. Challenge our verdict: the strongest argument against it, and any figures that look implausible.
-2. If the user pasted the contract or offer letter below this message, review it: probation, notice, non-compete, penalties, bonus, statutory rights in this country.
-3. Is the offered pay plausible for this role in this country now? (Say your data may be dated.)
-4. A short, polite negotiation script the user can use to improve the offer.
-5. Any job-scam signs in this offer.
+  en: `Tasks (focus FIRST and foremost on the user's actual career situation, story, and any pasted/attached offer or contract):
+1. Focus first on the core role, work environment, and career-path risks in the user's story (avoid generic boilerplate unrelated to their real concern). Challenge our verdict: the strongest argument against it, and any figures that look implausible.
+2. If the user pasted the contract, offer letter, or attached documents, review them closely: probation, notice, non-compete, penalties, bonus, statutory rights in this country.
+3. Is the offered compensation plausible for this role in this country now? (Say your data may be dated.)
+4. A short, polite negotiation script the user can use to improve the offer or get verbal promises in writing.
+5. Any job-scam signs or hidden traps in this offer.
 6. Name any labour law you believe has changed.
 Constraints: do not invent laws or numbers; say "needs an employment lawyer to verify" when unsure. Answer in English.`,
 });

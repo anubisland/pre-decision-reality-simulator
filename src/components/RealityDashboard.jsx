@@ -175,30 +175,30 @@ export default function RealityDashboard({
       </div>
 
       {/* Decision File Sub-Tabs */}
-      <div className="no-print flex flex-wrap gap-2 rounded-2xl border border-slate-200/80 bg-white p-1.5 shadow-2xs">
+      <div className="no-print grid grid-cols-1 gap-1.5 rounded-2xl border border-slate-200/80 bg-white p-1.5 shadow-2xs sm:grid-cols-3">
         <button
           type="button"
           onClick={() => setActiveTab('dashboard')}
-          className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition sm:text-sm ${
+          className={`flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-bold transition sm:px-4 sm:text-sm ${
             activeTab === 'dashboard'
               ? 'bg-sky-600 text-white shadow-xs'
               : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
           }`}
         >
-          <LayoutDashboard className="h-4 w-4" />
+          <LayoutDashboard className="h-4 w-4 shrink-0" />
           <span>{t.tabDashboard}</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('copilot')}
-          className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition sm:text-sm ${
+          className={`flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-bold transition sm:px-4 sm:text-sm ${
             activeTab === 'copilot'
               ? 'bg-violet-600 text-white shadow-xs'
               : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
           }`}
         >
-          <MessageSquareText className="h-4 w-4" />
+          <MessageSquareText className="h-4 w-4 shrink-0" />
           <span>{t.tabCopilot}</span>
           {simulation.copilotAnalysis && (
             <span className="rounded-full bg-white/25 px-1.5 py-0.5 text-[10px]">✓</span>
@@ -208,13 +208,13 @@ export default function RealityDashboard({
         <button
           type="button"
           onClick={() => setActiveTab('share')}
-          className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition sm:text-sm ${
+          className={`flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-bold transition sm:px-4 sm:text-sm ${
             activeTab === 'share'
               ? 'bg-emerald-600 text-white shadow-xs'
               : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
           }`}
         >
-          <Share2 className="h-4 w-4" />
+          <Share2 className="h-4 w-4 shrink-0" />
           <span>{t.tabShare}</span>
         </button>
       </div>
@@ -307,31 +307,37 @@ export default function RealityDashboard({
             </div>
 
             <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
-              {simulation.blackHoles.map((hole, idx) => (
-                <div
-                  key={idx}
-                  className="flex flex-col justify-between rounded-2xl border border-rose-200/70 bg-white/85 p-4 shadow-2xs"
-                >
-                  <div>
-                    <div className="mb-2 flex items-start gap-2.5">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-rose-100 text-xs font-extrabold text-rose-800">
-                        {idx + 1}
-                      </span>
-                      <h4 className="text-sm font-bold text-slate-900">{hole.title[lang]}</h4>
+              {simulation.blackHoles.map((hole, idx) => {
+                const detailText = hole.detail?.[lang]?.trim();
+                const impactText = hole.impact?.[lang]?.trim();
+                return (
+                  <div
+                    key={idx}
+                    className="flex flex-col justify-between rounded-2xl border border-rose-200/70 bg-white/85 p-4 shadow-2xs"
+                  >
+                    <div>
+                      <div className={`${detailText ? 'mb-2' : ''} flex items-start gap-2.5`}>
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-rose-100 text-xs font-extrabold text-rose-800">
+                          {idx + 1}
+                        </span>
+                        <h4 className="text-sm font-bold text-slate-900">{hole.title?.[lang]}</h4>
+                      </div>
+                      {detailText && (
+                        <p className="text-xs leading-relaxed text-slate-600">
+                          {detailText}
+                        </p>
+                      )}
                     </div>
-                    <p className="text-xs leading-relaxed text-slate-600">
-                      {hole.detail[lang]}
-                    </p>
+                    {impactText && (
+                      <div className="mt-3 pt-2.5 border-t border-rose-100">
+                        <span className="inline-block rounded-lg bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-800">
+                          {impactText}
+                        </span>
+                      </div>
+                    )}
                   </div>
-                  {hole.impact && (
-                    <div className="mt-3 pt-2.5 border-t border-rose-100">
-                      <span className="inline-block rounded-lg bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-800">
-                        {hole.impact[lang]}
-                      </span>
-                    </div>
-                  )}
-                </div>
-              ))}
+                );
+              })}
             </div>
           </section>
 
@@ -352,6 +358,10 @@ export default function RealityDashboard({
             <div className="space-y-3.5">
               {simulation.interrogation.map((item, idx) => {
                 const isChecked = Boolean(checkedQuestions[idx]);
+                const greenText = item.greenFlag?.[lang]?.trim();
+                const redText = item.redFlag?.[lang]?.trim();
+                const hasGreen = Boolean(greenText && greenText !== '—');
+                const hasRed = Boolean(redText && redText !== '—');
                 return (
                   <div
                     key={idx}
@@ -362,7 +372,7 @@ export default function RealityDashboard({
                     <button
                       type="button"
                       onClick={() => toggleQuestion(idx)}
-                      className="mb-3 flex w-full items-start gap-3 text-start"
+                      className={`${hasGreen || hasRed ? 'mb-3' : ''} flex w-full items-start gap-3 text-start`}
                     >
                       <span
                         className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border text-xs font-extrabold transition ${
@@ -378,31 +388,37 @@ export default function RealityDashboard({
                           isChecked ? 'text-slate-500 line-through' : 'text-slate-900'
                         }`}
                       >
-                        “{item.question[lang]}”
+                        “{item.question?.[lang]}”
                       </span>
                     </button>
 
-                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                      <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/70 p-3">
-                        <div className="mb-1 flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-800">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
-                          {t.greenFlag}
-                        </div>
-                        <p className="text-xs leading-relaxed text-emerald-950">
-                          {item.greenFlag[lang]}
-                        </p>
-                      </div>
+                    {(hasGreen || hasRed) && (
+                      <div className={`grid grid-cols-1 gap-2.5 ${hasGreen && hasRed ? 'sm:grid-cols-2' : ''}`}>
+                        {hasGreen && (
+                          <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/70 p-3">
+                            <div className="mb-1 flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-800">
+                              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                              {t.greenFlag}
+                            </div>
+                            <p className="text-xs leading-relaxed text-emerald-950">
+                              {greenText}
+                            </p>
+                          </div>
+                        )}
 
-                      <div className="rounded-xl border border-rose-200/80 bg-rose-50/70 p-3">
-                        <div className="mb-1 flex items-center gap-1.5 text-[11px] font-extrabold text-rose-800">
-                          <XCircle className="h-3.5 w-3.5 text-rose-600" />
-                          {t.redFlag}
-                        </div>
-                        <p className="text-xs leading-relaxed text-rose-950">
-                          {item.redFlag[lang]}
-                        </p>
+                        {hasRed && (
+                          <div className="rounded-xl border border-rose-200/80 bg-rose-50/70 p-3">
+                            <div className="mb-1 flex items-center gap-1.5 text-[11px] font-extrabold text-rose-800">
+                              <XCircle className="h-3.5 w-3.5 text-rose-600" />
+                              {t.redFlag}
+                            </div>
+                            <p className="text-xs leading-relaxed text-rose-950">
+                              {redText}
+                            </p>
+                          </div>
+                        )}
                       </div>
-                    </div>
+                    )}
                   </div>
                 );
               })}
@@ -424,18 +440,25 @@ export default function RealityDashboard({
             </div>
 
             <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3">
-              {simulation.alternatives.map((alt, idx) => (
-                <div
-                  key={idx}
-                  className="rounded-2xl border border-emerald-200/80 bg-white/90 p-4 shadow-2xs"
-                >
-                  <span className="mb-2 inline-flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-100 text-xs font-extrabold text-emerald-800">
-                    {idx + 1}
-                  </span>
-                  <h4 className="mb-1.5 text-sm font-bold text-slate-900">{alt.title[lang]}</h4>
-                  <p className="text-xs leading-relaxed text-slate-600">{alt.detail[lang]}</p>
-                </div>
-              ))}
+              {simulation.alternatives.map((alt, idx) => {
+                const altDetail = alt.detail?.[lang]?.trim();
+                return (
+                  <div
+                    key={idx}
+                    className="rounded-2xl border border-emerald-200/80 bg-white/90 p-4 shadow-2xs"
+                  >
+                    <span className="mb-2 inline-flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-100 text-xs font-extrabold text-emerald-800">
+                      {idx + 1}
+                    </span>
+                    <h4 className={`${altDetail ? 'mb-1.5' : ''} text-sm font-bold text-slate-900`}>
+                      {alt.title?.[lang]}
+                    </h4>
+                    {altDetail && (
+                      <p className="text-xs leading-relaxed text-slate-600">{altDetail}</p>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </section>
 
