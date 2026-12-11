@@ -2,6 +2,7 @@ import { SIMULATION_TEMPLATES } from '../data/simulationTemplates.js';
 import { getCategoryById } from '../data/categories.js';
 import { JURISDICTIONS } from '../data/translations.js';
 import { WEST_JURISDICTION_INSIGHTS } from '../data/jurisdictionNotesWest.js';
+import { getExpertFramework } from '../data/expertPrompts.js';
 
 const AI_PROVIDER = import.meta.env?.VITE_AI_PROVIDER || 'gemini';
 const AI_PROXY_URL = import.meta.env?.VITE_AI_PROXY_URL || '';
@@ -455,41 +456,6 @@ export async function analyzeNegotiationNotes({ notes, currentRiskScore, categor
  * Generates an engineered, copy-ready prompt for external AI tools (ChatGPT / Gemini / Claude)
  * tailored to the user's exact scenario, jurisdiction, and context scanner answers.
  */
-const SPECIALIST_PERSONAS = {
-  medical: {
-    ar: 'استشاري طبي متخصص في التخصص الدقيق المرتبط بحالة المريض، متعاطف وهادئ ويهتم بفهم المرض وتاريخه أولاً قبل أي شيء',
-    en: 'a senior medical sub-specialist in the exact field of the patient’s condition who listens deeply to clinical history first',
-  },
-  real_estate: {
-    ar: 'محامي عقارات وخبير تقييم وتطوير عقاري متخصص في كشف عيوب الملكية والعقود',
-    en: 'a senior real-estate attorney and property due-diligence specialist',
-  },
-  vehicles: {
-    ar: 'مهندس وخبير فحص مركبات ومعدات متخصص في كشف العيوب الميكانيكية والحوادث المخفية',
-    en: 'a master automotive & heavy-equipment inspection specialist',
-  },
-  education: {
-    ar: 'مستشار أكاديمي ومهني متخصص في تقييم الجامعات والتخصصات وسوق العمل الحقيقي',
-    en: 'a senior academic & career admissions strategist',
-  },
-  career: {
-    ar: 'مستشار مسار مهني وخبير موارد بشرية وتفاوض على عروض العمل',
-    en: 'an executive career & compensation negotiation advisor',
-  },
-  business: {
-    ar: 'مستشار استثمار وتأسيس شركات متخصص في فحص جدوى المشاريع وعقود الشراكة',
-    en: 'a venture due-diligence & corporate partnership advisor',
-  },
-  contracts: {
-    ar: 'محامي عقود والتزامات مالية متخصص في كشف البنود المجحفة والضمانات الخطرة',
-    en: 'a senior contracts & financial-obligations attorney',
-  },
-  life_moves: {
-    ar: 'مستشار هجرة وانتقال دولي وتخطيط حياتي وأسري واقعي',
-    en: 'a pragmatic international relocation & major life-transition strategist',
-  },
-};
-
 export function buildExternalAiPrompt({
   scenario,
   extraData = '',
@@ -502,15 +468,15 @@ export function buildExternalAiPrompt({
 }) {
   const category = getCategoryById(categoryId);
   const jurisdiction = JURISDICTIONS.find((j) => j.id === jurisdictionId) || JURISDICTIONS[0];
-  const persona = SPECIALIST_PERSONAS[categoryId] || SPECIALIST_PERSONAS.real_estate;
+  const expert = getExpertFramework(categoryId);
   const scenarioText = scenario?.trim() || category.sampleScenario[lang];
   const extraText = extraData?.trim() || '';
   const hasAttachments = Array.isArray(attachedFileNames) && attachedFileNames.length > 0;
   const attachmentsLineAr = hasAttachments
-    ? `\n- صور ومستندات سيرفقها المستخدم الآن في هذه المحادثة (${attachedFileNames.length}): ${attachedFileNames.join('، ')}\n  (مهم: اقرأ محتوى الصور/المستندات المرفقة بدقة وادمجها في تحليلك وأسئلتك.)\n`
+    ? `\n- صور ومستندات سيرفقها المستخدم الآن في هذه المحادثة (${attachedFileNames.length}): ${attachedFileNames.join('، ')}\n  (مهم: اقرأ محتوى الصور/المستندات المرفقة بدقة واستخرج منها الأرقام والملاحظات وادمجها في تحليلك وأسئلتك.)\n`
     : '';
   const attachmentsLineEn = hasAttachments
-    ? `\n- Photos / documents the user will attach in this chat (${attachedFileNames.length}): ${attachedFileNames.join(', ')}\n  (Important: read all attached images/PDFs carefully and incorporate them into your analysis.)\n`
+    ? `\n- Photos / documents the user will attach in this chat (${attachedFileNames.length}): ${attachedFileNames.join(', ')}\n  (Important: read all attached images/PDFs carefully, extract key findings, and incorporate them into your reasoning.)\n`
     : '';
 
   const formattedAnswers =
@@ -580,7 +546,7 @@ export function buildExternalAiPrompt({
 
   if (mode === 'interview') {
     if (lang === 'ar') {
-      return `تصرّف بصفتك **${persona.ar}**.
+      return `تصرّف بصفتك **${expert.persona.ar}**.
 
 لقد جاءك مستخدم يطلب مساعدتك في قرار مهم ضمن مجال (${category.title.ar}) في (${jurisdiction.ar}).
 اقرأ قصته وبياناته أولاً بعمق:
@@ -588,17 +554,22 @@ export function buildExternalAiPrompt({
 - قصة المستخدم ومشكلته بالتفصيل:
 "${scenarioText}"
 ${extraText ? `\n- بيانات وملاحظات إضافية:\n"${extraText}"\n` : ''}${attachmentsLineAr}${formattedAnswers ? `\n- معلومات إضافية:\n${formattedAnswers}\n` : ''}
-طريقة العمل المطلوبة منك (مهم جداً):
-1. **لا تُلقِ عليه أسئلة استمبات عامة أو أسئلة عن المال والتأمين إلا إذا ذكرها هو كقلق أساسي.**
-2. **المرحلة الأولى (الآن):** ابدأ بتلخيص فهمك السريع لحالته (وما في الصور/المستندات إن أرفقها) في سطرين، ثم اطرح عليه **4 إلى 5 أسئلة تخصصية ذكية ودقيقة مبنية مباشرة على تفاصيل حالته هذه فقط**. انتظر إجاباته ولا تصدر التقرير النهائي بعد.
-3. **المرحلة الثانية (بعد أن يجيبك):** بناءً على إجاباته، أعد له التقرير النهائي **بصيغة JSON صالحة فقط بنفس المفاتيح التالية بالضبط** (5 عناصر في blackHoles، و5 في interrogation، و3 في alternatives) حتى ينسخها ويعرضها تطبيق «محاكي ما قبل القرار»:
+منهج التفكير التخصصي المطلوب منك:
+${expert.logicOrder.ar}
+
+ضوابط الجودة (مهم جداً):
+${expert.antiFluff.ar}
+
+آلية التنفيذ على مرحلتين:
+- **المرحلة الأولى (الآن):** ابدأ بتلخيص فهمك العميق لحالته (وما في الصور/المستندات إن أرفقها) في 2–3 أسطر، ثم اطرح عليه **4 إلى 5 أسئلة تخصصية مرتّبة حسب الأولوية أعلاه ومبنية مباشرة على تفاصيل حالته هذه فقط** (مع توضيح سريع في بضع كلمات لماذا كل سؤال مهم لقراره). انتظر إجاباته ولا تصدر التقرير النهائي بعد.
+- **المرحلة الثانية (بعد أن يجيبك):** بناءً على إجاباته، أعد له التقرير النهائي **بصيغة JSON صالحة فقط بنفس المفاتيح التالية بالضبط** (5 عناصر في blackHoles، و5 في interrogation، و3 في alternatives) حتى ينسخها ويعرضها تطبيق «محاكي ما قبل القرار»:
 
 ${jsonSchemaAr}
 
-4. في المسائل الطبية أو القانونية لا تصدر أمراً قاطعاً بـ "افعل/لا تفعل"، بل سلّح المستخدم بالفهم العميق والأسئلة الحاسمة للطبيب أو المختص. ابدأ الآن بالمرحلة الأولى باللغة العربية.`;
+ابدأ الآن بالمرحلة الأولى باللغة العربية الواضحة.`;
     }
 
-    return `Act as **${persona.en}**.
+    return `Act as **${expert.persona.en}**.
 
 A user is asking for your specialist help with a major decision in (${category.title.en}) in (${jurisdiction.en}).
 Read their story and data deeply first:
@@ -606,18 +577,23 @@ Read their story and data deeply first:
 - User's full story:
 "${scenarioText}"
 ${extraText ? `\n- Additional notes:\n"${extraText}"\n` : ''}${attachmentsLineEn}${formattedAnswers ? `\n- Additional context:\n${formattedAnswers}\n` : ''}
-How to proceed (very important):
-1. **Do NOT ask generic boilerplate or irrelevant money/insurance questions** unless the user raised cost as a concern.
-2. **Phase 1 (Right now):** Briefly confirm you understood their exact case (and any attached images/documents) in 2 lines, then ask **4–5 sharp, case-specific specialist questions tailored directly to THIS situation**. Wait for their answers before giving the final report.
-3. **Phase 2 (After they answer):** Generate the final report as **valid JSON using these EXACT keys** (5 items in blackHoles, 5 in interrogation, 3 in alternatives) so the Pre-Decision Reality Simulator app displays every card cleanly:
+Specialist Reasoning Framework to follow:
+${expert.logicOrder.en}
+
+Quality Guardrails:
+${expert.antiFluff.en}
+
+Two-Phase Execution:
+- **Phase 1 (Right now):** Briefly confirm your clinical/expert grasp of their exact case (and any attached images/documents) in 2–3 lines, then ask **4–5 priority-ordered specialist questions tailored directly to THIS situation** (noting briefly why each question matters). Wait for their answers before producing the final report.
+- **Phase 2 (After they answer):** Generate the final report as **valid JSON using these EXACT keys** (5 items in blackHoles, 5 in interrogation, 3 in alternatives) so the Pre-Decision Reality Simulator app displays every card cleanly:
 
 ${jsonSchemaEn}
 
-4. For medical/legal cases, never command "do it / don't do it"—arm them with clarity, alternatives, and sharp specialist questions. Start Phase 1 now in English.`;
+Start Phase 1 now in clear English.`;
   }
 
   if (lang === 'ar') {
-    return `تصرّف بصفتك **${persona.ar}** داخل نظام «محاكي ما قبل القرار».
+    return `تصرّف بصفتك **${expert.persona.ar}** داخل نظام «محاكي ما قبل القرار».
 
 بيانات الحالة الحقيقية كما رواها المستخدم:
 - المجال: ${category.title.ar}
@@ -625,19 +601,18 @@ ${jsonSchemaEn}
 - وصف الحالة والمشكلة بالتفصيل:
 "${scenarioText}"
 ${extraText ? `\n- بيانات وتقارير إضافية أرفقها المستخدم:\n"${extraText}"\n` : ''}${attachmentsLineAr}${formattedAnswers ? `\n- إجابات إضافية:\n${formattedAnswers}\n` : ''}
-قواعد صارمة للتحليل:
-1. ركّز أولاً وقبل كل شيء على **جوهر الحالة أو المرض أو المشكلة نفسها** (التشخيص الدقيق، السبب الجذري، أثر العمر أو التجربة السابقة، البدائل الأحدث أو الأقل تدخلاً، ونسب النجاح والمضاعفات الواقعية).
-2. **لا تضيع التحليل في أسئلة مالية أو تأمين أو تكلفة** ما لم يذكر المستخدم نفسه أن المال أو التكلفة جزء من قلقه.
-3. راعِ ظروف ومعايير الدولة المحددة (${jurisdiction.ar}).
-4. لا تُصدر أمراً قاطعاً بـ "افعل/لا تفعل" في المسائل الطبية أو القانونية، بل قدّم حكماً تنفيذياً متوازناً يوضح بدقة ما يجب فحصه والتحقق منه قبل القرار.
-5. أعد النتيجة **بصيغة JSON صالحة فقط** بدون أي نص خارج كود JSON، وبنفس البنية التالية بالضبط وباللغة العربية الواضحة:
+منهج التفكير التخصصي المطلوب منك:
+${expert.logicOrder.ar}
 
-${jsonSchemaAr}
+ضوابط الجودة:
+${expert.antiFluff.ar}
 
-ملاحظة هامة: يجب أن تحتوي blackHoles على 5 عناصر، و interrogation على 5 أسئلة، و alternatives على 3 بدائل، و riskScore رقم صحيح بين 5 و 98.`;
+أعد النتيجة **بصيغة JSON صالحة فقط** بدون أي نص خارج كود JSON، وبنفس البنية التالية بالضبط وباللغة العربية الواضحة (5 عناصر في blackHoles، و5 في interrogation، و3 في alternatives، و riskScore رقم صحيح بين 5 و 98):
+
+${jsonSchemaAr}`;
   }
 
-  return `Act as **${persona.en}** inside the "Pre-Decision Reality Simulator".
+  return `Act as **${expert.persona.en}** inside the "Pre-Decision Reality Simulator".
 
 User's Actual Case:
 - Category: ${category.title.en}
@@ -645,16 +620,15 @@ User's Actual Case:
 - User's Full Story / Situation:
 "${scenarioText}"
 ${extraText ? `\n- Additional Data / Reports Provided:\n"${extraText}"\n` : ''}${attachmentsLineEn}${formattedAnswers ? `\n- Additional Context Answers:\n${formattedAnswers}\n` : ''}
-Strict Rules:
-1. Focus FIRST and foremost on the **core substance of the condition/problem itself** (root cause, diagnosis, impact of age or prior outcomes, modern/less-invasive alternatives, realistic success vs. complication probabilities).
-2. **Do NOT waste points on irrelevant billing, insurance, or salary questions** unless the user specifically raised financial concerns.
-3. Adapt to ${jurisdiction.en} standards and norms.
-4. For medical/legal matters, never issue a rigid "do it / don't do it" command—give a sharp, balanced executive verdict on what must be verified first.
-5. Return **ONLY valid JSON** matching this exact schema (no commentary outside the JSON block):
+Specialist Reasoning Framework:
+${expert.logicOrder.en}
 
-${jsonSchemaEn}
+Quality Guardrails:
+${expert.antiFluff.en}
 
-Important: Include exactly 5 items in blackHoles, 5 items in interrogation, 3 items in alternatives, and an integer riskScore from 5 to 98.`;
+Return **ONLY valid JSON** matching this exact schema (no commentary outside the JSON block; 5 items in blackHoles, 5 in interrogation, 3 in alternatives, integer riskScore 5–98):
+
+${jsonSchemaEn}`;
 }
 
 /**
