@@ -497,21 +497,21 @@ export function buildExternalAiPrompt({
   "blackHoles": [
     {
       "title": "عنوان المخاطرة أو النقطة العمياء الأولى الخاصة بهذه الحالة تحديداً",
-      "detail": "شرح واقعي دقيق مبني على تفاصيل قصة المستخدم وبياناته.",
+      "detail": "شرح واقعي مكثّف من جملة إلى جملتين مبني على تفاصيل قصة المستخدم وبياناته.",
       "impact": "الأثر المتوقع بإيجاز"
     }
   ],
   "interrogation": [
     {
-      "question": "سؤال دقيق وحاد يطرحه المستخدم على الطبيب أو الطرف الآخر مبني على تفاصيل حالته",
-      "greenFlag": "الإجابة المطمئنة التي تدل على التمكن والشفافية",
-      "redFlag": "الإجابة التي تعني التوقف وطلب رأي ثانٍ فوراً"
+      "question": "سؤال دقيق وحاد يطرحه المستخدم على الطرف الآخر أو الجهة المعنية مبني على تفاصيل حالته",
+      "greenFlag": "الإجابة المطمئنة في جملة واحدة واضحة",
+      "redFlag": "الإجابة التي تعني التوقف فوراً في جملة واحدة واضحة"
     }
   ],
   "alternatives": [
     {
       "title": "عنوان البديل الذكي أو الخطوة الوقائية الأولى",
-      "detail": "خطوة عملية واقعية تناسب هذه الحالة تحديداً قبل الالتزام."
+      "detail": "خطوة عملية واقعية مكثّفة من جملة إلى جملتين تناسب هذه الحالة تحديداً."
     }
   ]
 }
@@ -524,25 +524,33 @@ export function buildExternalAiPrompt({
   "blackHoles": [
     {
       "title": "Case-specific hidden risk or blind spot #1",
-      "detail": "Concrete explanation grounded directly in the user's story and data.",
+      "detail": "Crisp 1–2 sentence explanation grounded directly in the user's story and data.",
       "impact": "Short impact summary"
     }
   ],
   "interrogation": [
     {
-      "question": "Sharp, case-specific question the user must ask the doctor or counterparty verbatim",
-      "greenFlag": "Reassuring answer showing real expertise and transparency",
-      "redFlag": "Walk-away / second-opinion red flag answer"
+      "question": "Sharp, case-specific question the user must ask the counterparty verbatim",
+      "greenFlag": "1-sentence reassuring answer showing real expertise and transparency",
+      "redFlag": "1-sentence walk-away / second-opinion red flag answer"
     }
   ],
   "alternatives": [
     {
       "title": "Practical safer alternative or verification step #1",
-      "detail": "Actionable step tailored to this exact case before committing."
+      "detail": "Crisp 1–2 sentence actionable step tailored to this exact case."
     }
   ]
 }
 \`\`\``;
+
+  const calibrationAr = `معايرة درجة المخاطرة والإيجاز (مهم جداً):
+- سلم riskScore (لا تبالغ في التشاؤم إذا كانت الحالة سليمة): منخفض (<38: قرار آمن نسبياً مع احتياطات بسيطة)، متوسط (38–61: توجد نقاط تحتاج توضيحاً قبل الالتزام)، مرتفع (62–79: مخاطر ملموسة تستوجب التوقف والتحقق)، حرج (80–98: خطر مباشر على المال أو الصحة أو الحرية).
+- الإيجاز للموبايل: اجعل كل حقل (detail / greenFlag / redFlag) مكثّفاً ومباشراً في جملة إلى جملتين كحد أقصى دون حشو، ونبّه عند ذكر أي رسوم أو قوانين للتحقق من أحدث تحديث رسمي لها.`;
+
+  const calibrationEn = `Risk Calibration & Mobile Conciseness (strict):
+- riskScore scale (do NOT inflate risk on sound decisions): Low (<38: relatively safe with minor checks), Moderate (38–61: gaps to clarify first), High (62–79: material risks requiring verification), Critical (80–98: severe immediate danger).
+- Mobile readability: keep every detail, greenFlag, and redFlag crisp (1–2 sentences max, zero fluff), and note verifying current official fees/regulations where cited.`;
 
   if (mode === 'interview') {
     if (lang === 'ar') {
@@ -559,6 +567,8 @@ ${expert.logicOrder.ar}
 
 ضوابط الجودة (مهم جداً):
 ${expert.antiFluff.ar}
+
+${calibrationAr}
 
 آلية التنفيذ على مرحلتين:
 - **المرحلة الأولى (الآن):** ابدأ بتلخيص فهمك العميق لحالته (وما في الصور/المستندات إن أرفقها) في 2–3 أسطر، ثم اطرح عليه **4 إلى 5 أسئلة تخصصية مرتّبة حسب الأولوية أعلاه ومبنية مباشرة على تفاصيل حالته هذه فقط** (مع توضيح سريع في بضع كلمات لماذا كل سؤال مهم لقراره). انتظر إجاباته ولا تصدر التقرير النهائي بعد.
@@ -582,6 +592,8 @@ ${expert.logicOrder.en}
 
 Quality Guardrails:
 ${expert.antiFluff.en}
+
+${calibrationEn}
 
 Two-Phase Execution:
 - **Phase 1 (Right now):** Briefly confirm your clinical/expert grasp of their exact case (and any attached images/documents) in 2–3 lines, then ask **4–5 priority-ordered specialist questions tailored directly to THIS situation** (noting briefly why each question matters). Wait for their answers before producing the final report.
@@ -607,6 +619,8 @@ ${expert.logicOrder.ar}
 ضوابط الجودة:
 ${expert.antiFluff.ar}
 
+${calibrationAr}
+
 أعد النتيجة **بصيغة JSON صالحة فقط** بدون أي نص خارج كود JSON، وبنفس البنية التالية بالضبط وباللغة العربية الواضحة (5 عناصر في blackHoles، و5 في interrogation، و3 في alternatives، و riskScore رقم صحيح بين 5 و 98):
 
 ${jsonSchemaAr}`;
@@ -625,6 +639,8 @@ ${expert.logicOrder.en}
 
 Quality Guardrails:
 ${expert.antiFluff.en}
+
+${calibrationEn}
 
 Return **ONLY valid JSON** matching this exact schema (no commentary outside the JSON block; 5 items in blackHoles, 5 in interrogation, 3 in alternatives, integer riskScore 5–98):
 
