@@ -133,12 +133,23 @@ export default function App() {
       ? inferCategoryFromText(scenario)
       : selectedCategoryId;
     setSelectedCategoryId(inferred);
+    setExtraData('');
+    setAttachedFiles([]);
+    setScannerAnswers([]);
+    setCurrentSimulation(null);
     setView('scanner');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSelectCategory = (catId) => {
+    if (catId !== selectedCategoryId) {
+      setScenario('');
+    }
     setSelectedCategoryId(catId);
+    setExtraData('');
+    setAttachedFiles([]);
+    setScannerAnswers([]);
+    setCurrentSimulation(null);
     setView('scanner');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -146,6 +157,10 @@ export default function App() {
   const handleUseSample = (cat) => {
     setSelectedCategoryId(cat.id);
     setScenario(cat.sampleScenario[lang]);
+    setExtraData('');
+    setAttachedFiles([]);
+    setScannerAnswers([]);
+    setCurrentSimulation(null);
     setView('scanner');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -388,6 +403,7 @@ export default function App() {
         {/* VIEW 2: LISTEN-FIRST CONTEXT SCANNER */}
         {view === 'scanner' && hasSkill(selectedCategoryId) && (
           <SkillIntake
+            key={selectedCategoryId}
             lang={lang}
             categoryId={selectedCategoryId}
             jurisdictionId={jurisdictionId}
