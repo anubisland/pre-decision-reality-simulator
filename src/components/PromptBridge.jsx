@@ -85,6 +85,7 @@ export default function PromptBridge({
   jurisdictionId,
   scenario,
   extraData,
+  attachedFiles = [],
   scannerAnswers,
   skillSimulation, // set for skill-based cards: prompt and import come from the skill
   onBack,
@@ -126,13 +127,14 @@ export default function PromptBridge({
         : buildExternalAiPrompt({
             scenario,
             extraData,
+            attachedFileNames: attachedFiles.map((f) => f.name),
             categoryId,
             jurisdictionId,
             scannerAnswers,
             lang,
             mode: promptMode,
           }),
-    [skillSimulation, jurisdiction, scenario, extraData, categoryId, jurisdictionId, scannerAnswers, lang, promptMode]
+    [skillSimulation, jurisdiction, scenario, extraData, attachedFiles, categoryId, jurisdictionId, scannerAnswers, lang, promptMode]
   );
 
   const copyPromptText = async () => {
@@ -325,6 +327,15 @@ export default function PromptBridge({
           value={generatedPrompt}
           className="w-full rounded-2xl border border-sky-200 bg-white/95 p-3.5 text-xs leading-relaxed text-slate-700 focus:outline-none"
         />
+
+        {/* Reminder if user attached photos/PDFs */}
+        {attachedFiles.length > 0 && (
+          <div className="mt-3 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-xs font-semibold text-amber-950">
+            {lang === 'ar'
+              ? `📎 تذكير مهم: لديك (${attachedFiles.length}) صور/ملفات مرفقة (${attachedFiles.map((f) => f.name).join('، ')}). بعد فتح ${selectedAi.name} الصق البرومبت ثم ارفع نفس الصور عبر أيقونة المشبك 📎 ليقرأها الذكاء الاصطناعي.`
+              : `📎 Reminder: You attached ${attachedFiles.length} file(s) (${attachedFiles.map((f) => f.name).join(', ')}). Once ${selectedAi.name} opens, paste the prompt and upload those images/PDFs via the 📎 button.`}
+          </div>
+        )}
 
         {/* 1-Click Copy & Open Action */}
         <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:items-center">

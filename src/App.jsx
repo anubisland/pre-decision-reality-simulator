@@ -49,6 +49,7 @@ export default function App() {
   const [jurisdictionId, setJurisdictionId] = useState('EG');
   const [scenario, setScenario] = useState('');
   const [extraData, setExtraData] = useState('');
+  const [attachedFiles, setAttachedFiles] = useState([]);
   const [selectedCategoryId, setSelectedCategoryId] = useState('real_estate');
   const [scannerAnswers, setScannerAnswers] = useState([]);
   const [isSimulating, setIsSimulating] = useState(false);
@@ -248,6 +249,7 @@ export default function App() {
   const handleNewDecision = () => {
     setScenario('');
     setExtraData('');
+    setAttachedFiles([]);
     setCurrentSimulation(null);
     setView('hub');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -390,6 +392,8 @@ export default function App() {
             onScenarioChange={setScenario}
             extraData={extraData}
             onExtraDataChange={setExtraData}
+            attachedFiles={attachedFiles}
+            onAttachedFilesChange={setAttachedFiles}
             onBack={() => setView('hub')}
             onComplete={handleCompleteSkill}
             onDirectPromptBridge={handleDirectSkillPromptBridge}
@@ -420,6 +424,7 @@ export default function App() {
             jurisdictionId={jurisdictionId}
             scenario={scenario}
             extraData={extraData}
+            attachedFiles={attachedFiles}
             scannerAnswers={scannerAnswers}
             skillSimulation={bridgeSkillSimulation}
             onBack={() => setView(bridgeSkillSimulation ? 'dashboard' : 'scanner')}
@@ -461,7 +466,7 @@ export default function App() {
             />
             <span className="font-bold text-black">{t.byCompany}</span>
             <span className="rounded-full border border-sky-400/70 bg-white/80 px-2 py-0.5 text-[11px] font-extrabold text-sky-950">
-              v2.2.0
+              v2.3.0
             </span>
           </div>
           <p className="text-black">{t.footerRights}</p>

@@ -1,10 +1,10 @@
-import { SIMULATION_TEMPLATES } from '../data/simulationTemplates';
-import { getCategoryById } from '../data/categories';
-import { JURISDICTIONS } from '../data/translations';
-import { WEST_JURISDICTION_INSIGHTS } from '../data/jurisdictionNotesWest';
+import { SIMULATION_TEMPLATES } from '../data/simulationTemplates.js';
+import { getCategoryById } from '../data/categories.js';
+import { JURISDICTIONS } from '../data/translations.js';
+import { WEST_JURISDICTION_INSIGHTS } from '../data/jurisdictionNotesWest.js';
 
-const AI_PROVIDER = import.meta.env.VITE_AI_PROVIDER || 'gemini';
-const AI_PROXY_URL = import.meta.env.VITE_AI_PROXY_URL || '';
+const AI_PROVIDER = import.meta.env?.VITE_AI_PROVIDER || 'gemini';
+const AI_PROXY_URL = import.meta.env?.VITE_AI_PROXY_URL || '';
 
 export function isLiveAiConfigured() {
   // Only a server-side proxy: any VITE_ variable is bundled into the public page, so no key may live here.
@@ -493,6 +493,7 @@ const SPECIALIST_PERSONAS = {
 export function buildExternalAiPrompt({
   scenario,
   extraData = '',
+  attachedFileNames = [],
   categoryId,
   jurisdictionId = 'EG',
   scannerAnswers = [],
@@ -504,6 +505,13 @@ export function buildExternalAiPrompt({
   const persona = SPECIALIST_PERSONAS[categoryId] || SPECIALIST_PERSONAS.real_estate;
   const scenarioText = scenario?.trim() || category.sampleScenario[lang];
   const extraText = extraData?.trim() || '';
+  const hasAttachments = Array.isArray(attachedFileNames) && attachedFileNames.length > 0;
+  const attachmentsLineAr = hasAttachments
+    ? `\n- صور ومستندات سيرفقها المستخدم الآن في هذه المحادثة (${attachedFileNames.length}): ${attachedFileNames.join('، ')}\n  (مهم: اقرأ محتوى الصور/المستندات المرفقة بدقة وادمجها في تحليلك وأسئلتك.)\n`
+    : '';
+  const attachmentsLineEn = hasAttachments
+    ? `\n- Photos / documents the user will attach in this chat (${attachedFileNames.length}): ${attachedFileNames.join(', ')}\n  (Important: read all attached images/PDFs carefully and incorporate them into your analysis.)\n`
+    : '';
 
   const formattedAnswers =
     scannerAnswers.length > 0
@@ -516,55 +524,7 @@ export function buildExternalAiPrompt({
           .join('\n')
       : '';
 
-  if (mode === 'interview') {
-    if (lang === 'ar') {
-      return `تصرّف بصفتك **${persona.ar}**.
-
-لقد جاءك مستخدم يطلب مساعدتك في قرار مهم ضمن مجال (${category.title.ar}) في (${jurisdiction.ar}).
-اقرأ قصته وبياناته أولاً بعمق:
-
-- قصة المستخدم ومشكلته بالتفصيل:
-"${scenarioText}"
-${extraText ? `\n- بيانات وتقارير إضافية أرفقها:\n"${extraText}"\n` : ''}${formattedAnswers ? `\n- معلومات إضافية:\n${formattedAnswers}\n` : ''}
-طريقة العمل المطلوبة منك (مهم جداً):
-1. **لا تُلقِ عليه أسئلة استمبات عامة أو أسئلة عن المال والتأمين إلا إذا ذكرها هو كقلق أساسي.**
-2. **المرحلة الأولى (الآن):** ابدأ بتلخيص فهمك السريع لحالته في سطرين، ثم اطرح عليه **4 إلى 5 أسئلة تخصصية ذكية ودقيقة مبنية مباشرة على تفاصيل حالته هذه فقط** (لتفهم جوهر المشكلة والبدائل والظروف الخاصة به). انتظر إجاباته ولا تصدر التقرير النهائي بعد.
-3. **المرحلة الثانية (بعد أن يجيبك):** بناءً على إجاباته، أعد له التقرير النهائي **بصيغة JSON صالحة** (بالمفاتيح: riskScore, verdict, blackHoles [5], interrogation [5 مع greenFlag و redFlag], alternatives [3]) حتى ينسخها ويعود بها إلى تطبيق «محاكي ما قبل القرار».
-4. في المسائل الطبية أو القانونية لا تصدر أمراً قاطعاً بـ "افعل/لا تفعل"، بل سلّح المستخدم بالفهم العميق والأسئلة الحاسمة للطبيب أو المختص. ابدأ الآن بالمرحلة الأولى باللغة العربية.`;
-    }
-
-    return `Act as **${persona.en}**.
-
-A user is asking for your specialist help with a major decision in (${category.title.en}) in (${jurisdiction.en}).
-Read their story and data deeply first:
-
-- User's full story:
-"${scenarioText}"
-${extraText ? `\n- Additional data / reports:\n"${extraText}"\n` : ''}${formattedAnswers ? `\n- Additional context:\n${formattedAnswers}\n` : ''}
-How to proceed (very important):
-1. **Do NOT ask generic boilerplate or irrelevant money/insurance questions** unless the user raised cost as a concern.
-2. **Phase 1 (Right now):** Briefly confirm you understood their exact case in 2 lines, then ask **4–5 sharp, case-specific specialist questions tailored directly to THIS situation** to uncover what really matters. Wait for their answers before giving the final report.
-3. **Phase 2 (After they answer):** Generate the final report as **valid JSON** (keys: riskScore, verdict, blackHoles [5], interrogation [5 with greenFlag & redFlag], alternatives [3]) so they can paste it back into the Pre-Decision Reality Simulator app.
-4. For medical/legal cases, never command "do it / don't do it"—arm them with clarity, alternatives, and sharp specialist questions. Start Phase 1 now in English.`;
-  }
-
-  if (lang === 'ar') {
-    return `تصرّف بصفتك **${persona.ar}** داخل نظام «محاكي ما قبل القرار».
-
-بيانات الحالة الحقيقية كما رواها المستخدم:
-- المجال: ${category.title.ar}
-- الدولة / النظام: ${jurisdiction.ar}
-- وصف الحالة والمشكلة بالتفصيل:
-"${scenarioText}"
-${extraText ? `\n- بيانات وتقارير إضافية أرفقها المستخدم:\n"${extraText}"\n` : ''}${formattedAnswers ? `\n- إجابات إضافية:\n${formattedAnswers}\n` : ''}
-قواعد صارمة للتحليل:
-1. ركّز أولاً وقبل كل شيء على **جوهر الحالة أو المرض أو المشكلة نفسها** (التشخيص الدقيق، السبب الجذري، أثر العمر أو التجربة السابقة، البدائل الأحدث أو الأقل تدخلاً، ونسب النجاح والمضاعفات الواقعية).
-2. **لا تضيع التحليل في أسئلة مالية أو تأمين أو تكلفة** ما لم يذكر المستخدم نفسه أن المال أو التكلفة جزء من قلقه.
-3. راعِ ظروف ومعايير الدولة المحددة (${jurisdiction.ar}).
-4. لا تُصدر أمراً قاطعاً بـ "افعل/لا تفعل" في المسائل الطبية أو القانونية، بل قدّم حكماً تنفيذياً متوازناً يوضح بدقة ما يجب فحصه والتحقق منه قبل القرار.
-5. أعد النتيجة **بصيغة JSON صالحة فقط** بدون أي نص خارج كود JSON، وبنفس البنية التالية بالضبط وباللغة العربية الواضحة:
-
-\`\`\`json
+  const jsonSchemaAr = `\`\`\`json
 {
   "riskScore": 65,
   "verdict": "حكم تنفيذي موجز من جملتين يخص هذه الحالة تحديداً ويوضح أهم خطوة فورية قبل الالتزام.",
@@ -589,27 +549,9 @@ ${extraText ? `\n- بيانات وتقارير إضافية أرفقها الم�
     }
   ]
 }
-\`\`\`
+\`\`\``;
 
-ملاحظة هامة: يجب أن تحتوي blackHoles على 5 عناصر، و interrogation على 5 أسئلة، و alternatives على 3 بدائل، و riskScore رقم صحيح بين 5 و 98.`;
-  }
-
-  return `Act as **${persona.en}** inside the "Pre-Decision Reality Simulator".
-
-User's Actual Case:
-- Category: ${category.title.en}
-- Country / Jurisdiction: ${jurisdiction.en}
-- User's Full Story / Situation:
-"${scenarioText}"
-${extraText ? `\n- Additional Data / Reports Provided:\n"${extraText}"\n` : ''}${formattedAnswers ? `\n- Additional Context Answers:\n${formattedAnswers}\n` : ''}
-Strict Rules:
-1. Focus FIRST and foremost on the **core substance of the condition/problem itself** (root cause, diagnosis, impact of age or prior outcomes, modern/less-invasive alternatives, realistic success vs. complication probabilities).
-2. **Do NOT waste points on irrelevant billing, insurance, or salary questions** unless the user specifically raised financial concerns.
-3. Adapt to ${jurisdiction.en} standards and norms.
-4. For medical/legal matters, never issue a rigid "do it / don't do it" command—give a sharp, balanced executive verdict on what must be verified first.
-5. Return **ONLY valid JSON** matching this exact schema (no commentary outside the JSON block):
-
-\`\`\`json
+  const jsonSchemaEn = `\`\`\`json
 {
   "riskScore": 65,
   "verdict": "A concise 2-sentence executive verdict tailored specifically to this case and its #1 safeguard.",
@@ -634,7 +576,83 @@ Strict Rules:
     }
   ]
 }
-\`\`\`
+\`\`\``;
+
+  if (mode === 'interview') {
+    if (lang === 'ar') {
+      return `تصرّف بصفتك **${persona.ar}**.
+
+لقد جاءك مستخدم يطلب مساعدتك في قرار مهم ضمن مجال (${category.title.ar}) في (${jurisdiction.ar}).
+اقرأ قصته وبياناته أولاً بعمق:
+
+- قصة المستخدم ومشكلته بالتفصيل:
+"${scenarioText}"
+${extraText ? `\n- بيانات وملاحظات إضافية:\n"${extraText}"\n` : ''}${attachmentsLineAr}${formattedAnswers ? `\n- معلومات إضافية:\n${formattedAnswers}\n` : ''}
+طريقة العمل المطلوبة منك (مهم جداً):
+1. **لا تُلقِ عليه أسئلة استمبات عامة أو أسئلة عن المال والتأمين إلا إذا ذكرها هو كقلق أساسي.**
+2. **المرحلة الأولى (الآن):** ابدأ بتلخيص فهمك السريع لحالته (وما في الصور/المستندات إن أرفقها) في سطرين، ثم اطرح عليه **4 إلى 5 أسئلة تخصصية ذكية ودقيقة مبنية مباشرة على تفاصيل حالته هذه فقط**. انتظر إجاباته ولا تصدر التقرير النهائي بعد.
+3. **المرحلة الثانية (بعد أن يجيبك):** بناءً على إجاباته، أعد له التقرير النهائي **بصيغة JSON صالحة فقط بنفس المفاتيح التالية بالضبط** (5 عناصر في blackHoles، و5 في interrogation، و3 في alternatives) حتى ينسخها ويعرضها تطبيق «محاكي ما قبل القرار»:
+
+${jsonSchemaAr}
+
+4. في المسائل الطبية أو القانونية لا تصدر أمراً قاطعاً بـ "افعل/لا تفعل"، بل سلّح المستخدم بالفهم العميق والأسئلة الحاسمة للطبيب أو المختص. ابدأ الآن بالمرحلة الأولى باللغة العربية.`;
+    }
+
+    return `Act as **${persona.en}**.
+
+A user is asking for your specialist help with a major decision in (${category.title.en}) in (${jurisdiction.en}).
+Read their story and data deeply first:
+
+- User's full story:
+"${scenarioText}"
+${extraText ? `\n- Additional notes:\n"${extraText}"\n` : ''}${attachmentsLineEn}${formattedAnswers ? `\n- Additional context:\n${formattedAnswers}\n` : ''}
+How to proceed (very important):
+1. **Do NOT ask generic boilerplate or irrelevant money/insurance questions** unless the user raised cost as a concern.
+2. **Phase 1 (Right now):** Briefly confirm you understood their exact case (and any attached images/documents) in 2 lines, then ask **4–5 sharp, case-specific specialist questions tailored directly to THIS situation**. Wait for their answers before giving the final report.
+3. **Phase 2 (After they answer):** Generate the final report as **valid JSON using these EXACT keys** (5 items in blackHoles, 5 in interrogation, 3 in alternatives) so the Pre-Decision Reality Simulator app displays every card cleanly:
+
+${jsonSchemaEn}
+
+4. For medical/legal cases, never command "do it / don't do it"—arm them with clarity, alternatives, and sharp specialist questions. Start Phase 1 now in English.`;
+  }
+
+  if (lang === 'ar') {
+    return `تصرّف بصفتك **${persona.ar}** داخل نظام «محاكي ما قبل القرار».
+
+بيانات الحالة الحقيقية كما رواها المستخدم:
+- المجال: ${category.title.ar}
+- الدولة / النظام: ${jurisdiction.ar}
+- وصف الحالة والمشكلة بالتفصيل:
+"${scenarioText}"
+${extraText ? `\n- بيانات وتقارير إضافية أرفقها المستخدم:\n"${extraText}"\n` : ''}${attachmentsLineAr}${formattedAnswers ? `\n- إجابات إضافية:\n${formattedAnswers}\n` : ''}
+قواعد صارمة للتحليل:
+1. ركّز أولاً وقبل كل شيء على **جوهر الحالة أو المرض أو المشكلة نفسها** (التشخيص الدقيق، السبب الجذري، أثر العمر أو التجربة السابقة، البدائل الأحدث أو الأقل تدخلاً، ونسب النجاح والمضاعفات الواقعية).
+2. **لا تضيع التحليل في أسئلة مالية أو تأمين أو تكلفة** ما لم يذكر المستخدم نفسه أن المال أو التكلفة جزء من قلقه.
+3. راعِ ظروف ومعايير الدولة المحددة (${jurisdiction.ar}).
+4. لا تُصدر أمراً قاطعاً بـ "افعل/لا تفعل" في المسائل الطبية أو القانونية، بل قدّم حكماً تنفيذياً متوازناً يوضح بدقة ما يجب فحصه والتحقق منه قبل القرار.
+5. أعد النتيجة **بصيغة JSON صالحة فقط** بدون أي نص خارج كود JSON، وبنفس البنية التالية بالضبط وباللغة العربية الواضحة:
+
+${jsonSchemaAr}
+
+ملاحظة هامة: يجب أن تحتوي blackHoles على 5 عناصر، و interrogation على 5 أسئلة، و alternatives على 3 بدائل، و riskScore رقم صحيح بين 5 و 98.`;
+  }
+
+  return `Act as **${persona.en}** inside the "Pre-Decision Reality Simulator".
+
+User's Actual Case:
+- Category: ${category.title.en}
+- Country / Jurisdiction: ${jurisdiction.en}
+- User's Full Story / Situation:
+"${scenarioText}"
+${extraText ? `\n- Additional Data / Reports Provided:\n"${extraText}"\n` : ''}${attachmentsLineEn}${formattedAnswers ? `\n- Additional Context Answers:\n${formattedAnswers}\n` : ''}
+Strict Rules:
+1. Focus FIRST and foremost on the **core substance of the condition/problem itself** (root cause, diagnosis, impact of age or prior outcomes, modern/less-invasive alternatives, realistic success vs. complication probabilities).
+2. **Do NOT waste points on irrelevant billing, insurance, or salary questions** unless the user specifically raised financial concerns.
+3. Adapt to ${jurisdiction.en} standards and norms.
+4. For medical/legal matters, never issue a rigid "do it / don't do it" command—give a sharp, balanced executive verdict on what must be verified first.
+5. Return **ONLY valid JSON** matching this exact schema (no commentary outside the JSON block):
+
+${jsonSchemaEn}
 
 Important: Include exactly 5 items in blackHoles, 5 items in interrogation, 3 items in alternatives, and an integer riskScore from 5 to 98.`;
 }
@@ -697,6 +715,94 @@ export function parseExternalAiResponse({
     return { ar: str, en: str };
   };
 
+  // Helper: normalize either a plain string ("Title: detail") or an object with arbitrary key aliases
+  const splitStringPair = (str) => {
+    const clean = String(str || '').trim();
+    if (!clean) return { title: '', detail: '' };
+    const sepMatch = clean.match(/^(.{4,90}?)[\s]*[:：—–-][\s]+(.+)$/);
+    if (sepMatch) {
+      return { title: sepMatch[1].trim(), detail: sepMatch[2].trim() };
+    }
+    return { title: clean, detail: '' };
+  };
+
+  const pickFirst = (obj, keys) => {
+    for (const k of keys) {
+      if (obj && typeof obj[k] === 'string' && obj[k].trim()) return obj[k].trim();
+    }
+    return '';
+  };
+
+  const normalizeBlackHole = (b) => {
+    if (typeof b === 'string') {
+      const { title, detail } = splitStringPair(b);
+      return { title: toBi(title), detail: toBi(detail), impact: null };
+    }
+    if (!b || typeof b !== 'object') return null;
+    const title = pickFirst(b, ['title', 'name', 'heading', 'scenario', 'risk', 'point', 'summary']);
+    const detail = pickFirst(b, ['detail', 'description', 'explanation', 'details', 'body', 'text', 'reason']);
+    const impact = pickFirst(b, ['impact', 'consequence', 'severity', 'effect', 'outcome']);
+    if (!title && !detail) {
+      const fallback = Object.values(b).find((v) => typeof v === 'string' && v.trim());
+      if (!fallback) return null;
+      const pair = splitStringPair(fallback);
+      return { title: toBi(pair.title), detail: toBi(pair.detail), impact: null };
+    }
+    return {
+      title: toBi(title || detail),
+      detail: toBi(title ? detail : ''),
+      impact: impact ? toBi(impact) : null,
+    };
+  };
+
+  const normalizeInterrogation = (q) => {
+    if (typeof q === 'string') {
+      return { question: toBi(q), greenFlag: toBi('—'), redFlag: toBi('—') };
+    }
+    if (!q || typeof q !== 'object') return null;
+    const question = pickFirst(q, ['question', 'q', 'ask', 'prompt', 'title', 'text']);
+    const green = pickFirst(q, ['greenFlag', 'green_flag', 'green', 'good', 'reassuring', 'goodAnswer', 'safeAnswer']);
+    const red = pickFirst(q, ['redFlag', 'red_flag', 'red', 'bad', 'warning', 'badAnswer', 'stopAnswer']);
+    if (!question) return null;
+    return {
+      question: toBi(question),
+      greenFlag: toBi(green || '—'),
+      redFlag: toBi(red || '—'),
+    };
+  };
+
+  const normalizeAlternative = (a) => {
+    if (typeof a === 'string') {
+      const { title, detail } = splitStringPair(a);
+      return { title: toBi(title), detail: toBi(detail) };
+    }
+    if (!a || typeof a !== 'object') return null;
+    const title = pickFirst(a, ['title', 'name', 'heading', 'option', 'alternative', 'clause', 'step']);
+    const detail = pickFirst(a, ['detail', 'description', 'explanation', 'details', 'action', 'text', 'body']);
+    if (!title && !detail) {
+      const fallback = Object.values(a).find((v) => typeof v === 'string' && v.trim());
+      if (!fallback) return null;
+      const pair = splitStringPair(fallback);
+      return { title: toBi(pair.title), detail: toBi(pair.detail) };
+    }
+    return {
+      title: toBi(title || detail),
+      detail: toBi(title ? detail : ''),
+    };
+  };
+
+  const normalizedBlackHoles = parsed.blackHoles
+    .slice(0, 6)
+    .map(normalizeBlackHole)
+    .filter(Boolean);
+  const normalizedInterrogation = parsed.interrogation
+    .slice(0, 6)
+    .map(normalizeInterrogation)
+    .filter(Boolean);
+  const normalizedAlternatives = Array.isArray(parsed.alternatives)
+    ? parsed.alternatives.slice(0, 5).map(normalizeAlternative).filter(Boolean)
+    : [];
+
   return {
     id: `sim_ai_${Date.now()}`,
     createdAt: new Date().toISOString(),
@@ -709,23 +815,11 @@ export function parseExternalAiResponse({
     verdict: verdictText ? toBi(verdictText) : template.verdicts.medium,
     jurisdictionNote,
     detectedTriggers: [],
-    blackHoles: parsed.blackHoles.slice(0, 6).map((b) => ({
-      title: toBi(b.title),
-      detail: toBi(b.detail),
-      impact: b.impact ? toBi(b.impact) : null,
-    })),
-    interrogation: parsed.interrogation.slice(0, 6).map((q) => ({
-      question: toBi(q.question),
-      greenFlag: toBi(q.greenFlag),
-      redFlag: toBi(q.redFlag),
-    })),
+    blackHoles: normalizedBlackHoles.length > 0 ? normalizedBlackHoles : template.blackHoles,
+    interrogation:
+      normalizedInterrogation.length > 0 ? normalizedInterrogation : template.interrogation,
     alternatives:
-      Array.isArray(parsed.alternatives) && parsed.alternatives.length > 0
-        ? parsed.alternatives.slice(0, 5).map((a) => ({
-            title: toBi(a.title),
-            detail: toBi(a.detail),
-          }))
-        : template.alternatives,
+      normalizedAlternatives.length > 0 ? normalizedAlternatives : template.alternatives,
     copilotAnalysis: null,
   };
 }
