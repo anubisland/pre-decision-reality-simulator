@@ -128,3 +128,7 @@ This repository includes a ready-to-use GitHub Actions workflow at `.github/work
 ├── package.json
 └── vite.config.js
 ```
+
+## Hosting
+
+Also served at https://decision.elwazir.org (self-hosted). Deploy with `scripts/deploy_elwazir.sh` (builds, then rsyncs `dist/` over Cloudflare Access SSH). GitHub Pages deploy is unchanged.
