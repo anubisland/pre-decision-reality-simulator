@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pdrs-anubisland-v4.0.0';
+const CACHE_NAME = 'pdrs-anubisland-v4.0.1';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -41,7 +41,9 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => cached);
+        // Offline: serve the cached copy, or the app shell for page navigations
+        // (e.g. a URL with a query string that was never cached).
+        .catch(() => cached || (event.request.mode === 'navigate' ? caches.match('./index.html') : undefined));
       return cached || networkFetch;
     })
   );
