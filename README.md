@@ -1,6 +1,6 @@
 # محاكي ما قبل القرار | Pre-Decision Reality Simulator
 
-**Developed by Anubisland**
+**Developed by Anubisland** · Live: https://decision.elwazir.org/
 
 A production-ready, bilingual (**Arabic RTL default** & **English LTR**) Progressive Web App (PWA) designed to protect users from costly regrets by simulating real-world risks, uncovering hidden blind spots, and generating sharp interrogation questions **before** signing contracts, paying money, or making life-changing commitments.
 
@@ -43,7 +43,7 @@ Both custom designs have been separated, trimmed with transparent rounded corner
 
 ### 1. Install dependencies
 ```bash
-npm install
+npm ci
 ```
 
 ### 2. Run in development mode
@@ -53,6 +53,7 @@ npm run dev
 
 ### 3. Build for production
 ```bash
+npm test
 npm run build
 npm run preview
 ```
@@ -131,4 +132,4 @@ This repository includes a ready-to-use GitHub Actions workflow at `.github/work
 
 ## Hosting
 
-Also served at https://decision.elwazir.org (self-hosted). Deploy with `scripts/deploy_elwazir.sh` (builds, then rsyncs `dist/` over Cloudflare Access SSH). GitHub Pages deploy is unchanged.
+Primary URL: https://decision.elwazir.org (self-hosted static site behind Cloudflare). Deploy with `scripts/deploy_elwazir.sh` (builds, then rsyncs `dist/` over Cloudflare Access SSH). GitHub Pages deploy is unchanged.
